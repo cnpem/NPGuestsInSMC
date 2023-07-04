@@ -1,4 +1,4 @@
-# <ins>N</ins>ano-<ins>P</ins>article Guests <ins>in</ins> <ins>S</ins>upra<ins>M</ins>olecular <ins>C</ins>ages Analysis
+# <ins>N</ins>ano-<ins>P</ins>article <ins>Guests</ins> <ins>in</ins> <ins>S</ins>upra<ins>M</ins>olecular <ins>C</ins>ages Analysis
 
 ![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/jvsguerra/NPGuestsInSMC)
 ![GitHub](https://img.shields.io/github/license/jvsguerra/NPGuestsInSMC)
