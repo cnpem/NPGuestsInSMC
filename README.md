@@ -1,9 +1,11 @@
-# <ins>S</ins>upra<ins>M</ins>olecular <ins>C</ins>ages <ins>Benchmarking</ins>
+# <ins>N</ins>ano-<ins>P</ins>article Guests in <ins>S</ins>upra<ins>M</ins>olecular <ins>C</ins>ages Analysis
 
-![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/LBC-LNBio/SMC-Benchmarking) 
-![GitHub](https://img.shields.io/github/license/LBC-LNBio/SMC-Benchmarking)
+![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/jvsguerra/NPGuetsInSMC)
+![GitHub](https://img.shields.io/github/license/jvsguerra/NPGuetsInSMC)
 
-A set of well-known supramolecular cages were selected from the literature to evaluate and validate cavity detection methods in the supramolecular cage context.
+A set of well-known supramolecular cages with nano-particle (NP) guests are the subject in this study.
+
+Here, we are estimating the van der Waals (vdW) volume of the NP guests.
 
 ## System requirements
 
