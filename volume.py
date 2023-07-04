@@ -26,7 +26,7 @@ if __name__ == "__main__":
     # vdW radii dictionary (PyMOL v2.5.0)
     # REFERENCE: The PyMOL Molecular Graphics System, Version 2.0 Schrödinger, LLC.
     # NOTE: https://pymolwiki.org/index.php/Category:Uncategorized
-    # radii = {'GEN': {"C": 1.7, "H": 1.2, "N": 1.55, "O": 1.52, "B":1.85, "F":1.47, "CL": 1.75, "CO":1.8}}
+    # radii = {'GEN': {"C": 1.7, "H": 1.2, "N": 1.55, "O": 1.52, "B": 1.85, "F": 1.47, "CL": 1.75, "CO": 1.8}}
 
     # vdW radii dictionary (ChimeraX)
     # REFERENCE: UCSF ChimeraX: Structure visualization for researchers, educators, and developers. Pettersen EF, Goddard TD, Huang CC, Meng EC, Couch GS, Croll TI, Morris JH, Ferrin TE. Protein Sci. 2021 Jan;30(1):70-82.
