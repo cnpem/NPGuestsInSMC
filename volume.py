@@ -47,10 +47,14 @@ if __name__ == "__main__":
     #     {"GEN": {"C": 1.61}},  # C70
     # ]
 
+    # Create results/guests directory
+    os.makedirs(os.path.join("results", "guests"), exist_ok=True)
+
     # Loading molecule and calculating volume
     volume = {}
     for guest in pdbs:
-        print(f"> {os.path.basename(guest)}")
+        basename = os.path.basename(guest).replace('.pdb', '')
+        print(f"> {basename}")
 
         # Loading molecule
         molecule = pyKVFinder.Molecule(guest, radii=radii)
@@ -59,7 +63,10 @@ if __name__ == "__main__":
         molecule.vdw(step=0.1)
 
         # Calculate volume
-        volume[os.path.basename(guest).replace('.pdb', '')] = molecule.volume()
+        volume[basename] = molecule.volume()
+
+        # Save guests' vdW surface
+        molecule.export(os.path.join("results", "guests", f"{basename}.vdW.pdb"))
 
     # Convert to pandas
     volumes = pandas.DataFrame(volume, index=["vdW"]).T
