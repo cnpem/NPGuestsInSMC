@@ -1,2 +1,2 @@
 toml==0.10.2
-pyKVFinder==0.6.2
+pyKVFinder==0.6.11

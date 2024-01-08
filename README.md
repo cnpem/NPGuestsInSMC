@@ -19,7 +19,7 @@ sudo apt install python3 python3-pip
 
 - [toml](https://pypi.org/project/toml) (v0.10.2): a Python library for parsing and creating TOML.
 
-- [pyKVFinder](https://pypi.org/project/pyKVFinder) (v0.6.2): a Python package for detecting and characterizing biomolecular cavities.
+- [pyKVFinder](https://pypi.org/project/pyKVFinder) (v0.6.11): a Python package for detecting and characterizing biomolecular cavities.
 
 To install toml and pyKVFinder, run:
 
