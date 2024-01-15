@@ -25,7 +25,7 @@ smc = PackmolStructure(
 # Load nanoparticle atoms into PackmolStructure object
 # NOTE: You must set an appropriate number of atoms to fill the cavity and define a sphere that contains the whole supramolecular cage
 np_atom = PackmolStructure(
-    os.path.join("data", "Co.pdb"), number=700, instructions=["inside sphere 0. 0. 0. 14."]
+    os.path.join("data", "Co.pdb"), number=780, instructions=["inside sphere 0. 0. 0. 14."]
 )
 
 # Create a CavityDetector with detection parameters appropriate for the supramolecular cage

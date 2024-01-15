@@ -21,6 +21,8 @@ sudo apt install python3 python3-pip
 
 - [pyKVFinder](https://pypi.org/project/pyKVFinder) (v0.6.11): a Python package for detecting and characterizing biomolecular cavities.
 
+- [AtomPacker](https://github.com/jvsguerra/AtomPacker) (v0.1.1): a Python package for packing nanoparticle atoms into a supramolecular cage.
+
 To install toml and pyKVFinder, run:
 
 ```bash
@@ -29,8 +31,16 @@ pip3 install -r requirements.txt
 
 ## Analysis
 
-```bash
+1. Using AtomPacker:
 
+```bash
+python run_atom_packer.py
+```
+
+2. Using ASE:
+    
+```bash
+python run_ase.py
 ```
 
 ## License
