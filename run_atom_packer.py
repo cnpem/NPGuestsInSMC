@@ -36,7 +36,7 @@ cd = CavityDetector(step=0.6, probe_in=4.0, probe_out=12.0, removal_distance=1.8
 ap = AtomPacker(smc, np_atom, np_atom_radius=1.26, cavity_detector=cd, basedir="results/NP-1")
 
 # Run Packing algorithm with 10 replicates
-ap.packing(replicates=100)
+ap.packing(replicates=10)
 
 # Show number of packed atoms
 print(ap.summary)
