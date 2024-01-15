@@ -23,7 +23,7 @@ _citation_year
 1 10.1039/C8CC10078K 2019
 _audit_update_record             
 ;
-2016-11-06 deposited with the CCDC.	2023-11-21 downloaded from the CCDC.
+2016-11-06 deposited with the CCDC.	2024-01-08 downloaded from the CCDC.
 ;
 
 _audit_creation_method           SHELXL-97

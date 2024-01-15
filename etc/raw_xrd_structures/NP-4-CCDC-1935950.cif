@@ -30,7 +30,7 @@ China
 ;
 _audit_update_record             
 ;
-2019-09-27 deposited with the CCDC.	2023-11-21 downloaded from the CCDC.
+2019-09-27 deposited with the CCDC.	2024-01-08 downloaded from the CCDC.
 ;
 
 _audit_creation_method           SHELXL-2014/7
