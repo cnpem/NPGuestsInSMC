@@ -1,42 +1,91 @@
 import os
+import warnings
 from AtomPacker import PackmolStructure, CavityDetector, AtomPacker
 
+warnings.filterwarnings("ignore")
+
+
 # Atom radii (empirical) [1]
-# Au: 1.35 Å 
+# Au: 1.35 Å
 # Pd: 1.40 Å
 # Co: 1.35 Å
+# Pt: 1.35 Å
 
 # Covalent radii [2]
 # Au: 1.36 Å
 # Pd: 1.39 Å
 # Co: 1.26 Å (low spin); 1.50 Å (high spin)
+# Pt: 1.36 Å
 
 # [1] J.C. Slater, J. Chem. Phys. 1964, 39, 3199. https://winter.group.shef.ac.uk/webelements/periodicity/atom_radius_emp/
 # [2] Beatriz Cordero, Verónica Gómez, Ana E. Platero-Prats, Marc Revés, Jorge Echeverría, Eduard Cremades, Flavia Barragán and Santiago Alvarez, in "Covalent radii revisited", Dalton Trans., 2008, [DOI: 10.1039/b801115j]. https://winter.group.shef.ac.uk/webelements/periodicity/covalent_rad_2008/
 
 
-# Load supramolecular cage into PackmolStructure object
-smc = PackmolStructure(
-    os.path.join("data", "NP-1-CCDC-1552521.pdb"),
-    number=1,
-    instructions=["center", "fixed 0. 0. 0. 0. 0. 0."],
-)
+# CONSTANT PARAMETERS
+REPLICATES = 10
 
-# Load nanoparticle atoms into PackmolStructure object
-# NOTE: You must set an appropriate number of atoms to fill the cavity and define a sphere that contains the whole supramolecular cage
-np_atom = PackmolStructure(
-    os.path.join("data", "Co.pdb"), number=780, instructions=["inside sphere 0. 0. 0. 14."]
-)
 
-# Create a CavityDetector with detection parameters appropriate for the supramolecular cage
-cd = CavityDetector(step=0.6, probe_in=4.0, probe_out=12.0, removal_distance=1.8, volume_cutoff=200.0, vdw=None)
+for (
+    smc_file,
+    np_file,
+    number,
+    instructions,
+    (s, pi, po, rd, vc),
+    np_atom_radius,
+    basedir,
+) in [
+    # [SMC filename, NP filename, number of packed atoms, instructions, (step, probe_in, probe_out, removal_distance, volume_cutoff), np atom radius]
+    [
+        "data/NP-1-CCDC-1552521.pdb",
+        "data/Co.pdb",
+        700,
+        ["inside sphere 0. 0. 0. 14."],
+        (0.6, 4.0, 12.0, 1.8, 200.0),
+        1.26,
+        "test/results/NP-1",
+    ],
+    [
+        "data/NP-2-CCDC-1511483.pdb",
+        "data/Pt.pdb",
+        100,
+        ["inside sphere 0. 0. 0. 10."],
+        (0.6, 3.3, 12.0, 1.8, 200.0),
+        1.36,
+        "test/results/NP-2",
+    ],
+]:
+    # Load supramolecular cage into PackmolStructure object
+    smc = PackmolStructure(
+        smc_file,
+        number=1,
+        instructions=["center", "fixed 0. 0. 0. 0. 0. 0."],
+    )
 
-# Create the AtomPacked object
-# NOTE: For Cobalt, atom radius is 1.26 Å
-ap = AtomPacker(smc, np_atom, np_atom_radius=1.26, cavity_detector=cd, basedir="results/NP-1")
+    # Load nanoparticle atoms into PackmolStructure object
+    # NOTE: You must set an appropriate number of atoms to fill the cavity and define a sphere that contains the whole supramolecular cage
+    np_atom = PackmolStructure(
+        np_file,
+        number=number,
+        instructions=instructions,
+    )
 
-# Run Packing algorithm with 10 replicates
-ap.packing(replicates=10)
+    # Create a CavityDetector with detection parameters appropriate for the supramolecular cage
+    cd = CavityDetector(
+        step=s,
+        probe_in=pi,
+        probe_out=po,
+        removal_distance=rd,
+        volume_cutoff=vc,
+        vdw=None,
+    )
 
-# Show number of packed atoms
-print(ap.summary)
+    # Create the AtomPacked object
+    ap = AtomPacker(
+        smc, np_atom, np_atom_radius=np_atom_radius, cavity_detector=cd, basedir=basedir
+    )
+
+    # Run Packing algorithm with 10 replicates
+    ap.packing(replicates=REPLICATES, verbose=True)
+
+    # Show number of packed atoms
+    print(ap.summary)
