@@ -42,16 +42,16 @@ for (
         ["inside sphere 0. 0. 0. 14."],
         (0.6, 4.0, 12.0, 1.8, 200.0),
         1.26,
-        "test/results/NP-1",
+        "results/NP-1",
     ],
     [
         "data/NP-2-CCDC-1511483.pdb",
         "data/Pt.pdb",
-        100,
+        150,
         ["inside sphere 0. 0. 0. 10."],
         (0.6, 3.3, 12.0, 1.8, 200.0),
         1.36,
-        "test/results/NP-2",
+        "results/NP-2",
     ],
 ]:
     # Load supramolecular cage into PackmolStructure object
