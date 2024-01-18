@@ -24,7 +24,7 @@ warnings.filterwarnings("ignore")
 # CONSTANT PARAMETERS
 REPLICATES = 10
 
-
+# Loop through supramolecular cages
 for (
     smc_file,
     np_file,
@@ -34,7 +34,8 @@ for (
     np_atom_radius,
     basedir,
 ) in [
-    # [SMC filename, NP filename, number of packed atoms, instructions, (step, probe_in, probe_out, removal_distance, volume_cutoff), np atom radius]
+    # [SMC filename, NP filename, number of packed atoms, instructions, (step, probe_in, probe_out, removal_distance, volume_cutoff), np atom radius, basedir]
+    # NP-1: 10.1002/anie.201712372
     [
         "data/NP-1-CCDC-1552521.pdb",
         "data/Co.pdb",
@@ -44,6 +45,7 @@ for (
         1.26,
         "results/NP-1",
     ],
+    # NP-2: 10.1021/jacs.6b11218
     [
         "data/NP-2-CCDC-1511483.pdb",
         "data/Pt.pdb",
