@@ -1,0 +1,112 @@
+% !BIB program = biber 
+\documentclass{article}
+
+%% Encoding
+\usepackage[T1]{fontenc}
+\usepackage[latin1,utf8]{inputenc}
+
+\usepackage[english]{babel} % English language hyphenation
+
+% % Numbering
+% \numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+% \numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+% \numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+
+% \newcommand{\@CNPEM}{Brazilian Center for Research in Energy and Materials}
+% \newcommand{\@LNBio}{Brazilian Biosciences National Laboratory}
+
+% \def\logos{
+%   \noindent
+%   \begin{center}
+%   \begin{tabular}{cc}
+%     \raisebox{-.5\height}{\includegraphics[width=2.5cm]{images/logo-unicamp.png}}
+%     &
+%     \begin{minipage}{.7\textwidth}
+%       \raggedright
+%       \textbf{\@CNPEM} \\
+%       \vspace{0.2cm}
+%       \textbf{\@LNBio} \\
+%     \end{minipage}
+%     &
+%     \raisebox{-.45\height}{\scalebox{1.11}{\LogoIcUnicampWithName}}
+%   \end{tabular}
+%   \end{center}
+% }
+
+%% Document margins
+\usepackage{geometry} % Required for adjusting page dimensions and margins
+\geometry{
+    paper=a4paper,
+    top=30mm, % Top margin
+    bottom=20mm, % Bottom margin
+    left=30mm, % Left margin
+    right=20mm, % Right margin
+    % showframe, % Uncomment to show how the type block is set on the page
+}
+
+% %% Transform section references
+% \makeatletter
+% \renewcommand*{\p@section}{\S\,}
+% \renewcommand*{\p@subsection}{\S\,}
+% \makeatother
+
+%% Shorthands
+\usepackage{xspace}
+\makeatletter
+\DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
+\def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
+
+\def\eg{e.g\onedot} \def\Eg{E.g\onedot}
+\def\ie{i.e\onedot} \def\Ie{I.e\onedot}
+\def\cf{cf\onedot} \def\Cf{Cf\onedot}
+\def\etc{etc\onedot} \def\vs{vs\onedot}
+\def\wrt{w.r.t\onedot} \def\dof{d.o.f\onedot}
+\def\etal{et al.\onedot}
+\makeatother
+
+%%%
+% Other packages start here (see the examples below)
+%%
+\usepackage{caption}
+
+%% Figures
+\usepackage{graphicx}
+\graphicspath{{images/}}
+
+%% References
+% Include bibliography file
+\usepackage[
+backend=biber, 
+style=ieee, 
+natbib=true,
+]{biblatex}
+\addbibresource{\jobname.bib}
+
+%% Math
+\usepackage{amsmath}
+
+%% Enumerate
+\usepackage{enumitem}
+
+\begin{document}
+
+% \logos
+
+% Put the topic of the assignment here
+\title{Ultrafine nanoparticles confined in organic molecular cages}
+% Put your name here 
+\author{João Victor da Silva Guerra
+% \thanks{117410, 156188 and 211893. j117410@dac.unicamp.br, leonardo.alves.melo.1995@gmail.com, and marcos.mota@ic.unicamp.br}
+}
+
+\maketitle
+
+\makeindex
+
+\section{Organic molecular cages}
+
+\section{Atom packing}
+
+\printbibliography
+
+\end{document}
