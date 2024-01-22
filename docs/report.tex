@@ -1,56 +1,43 @@
 % !BIB program = biber 
 \documentclass{article}
 
-%% Encoding
-\usepackage[T1]{fontenc}
-\usepackage[latin1,utf8]{inputenc}
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
 
-\usepackage[english]{babel} % English language hyphenation
+% English language hyphenation
+\usepackage[english]{babel} 
 
-% % Numbering
-% \numberwithin{equation}{section} % Number equations within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
-% \numberwithin{figure}{section} % Number figures within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
-% \numberwithin{table}{section} % Number tables within sections (i.e. 1.1, 1.2, 2.1, 2.2 instead of 1, 2, 3, 4)
+% Math packages
+\usepackage{amsmath, amsfonts, amsthm} 
 
-% \newcommand{\@CNPEM}{Brazilian Center for Research in Energy and Materials}
-% \newcommand{\@LNBio}{Brazilian Biosciences National Laboratory}
+% Indent first paragraph
+\usepackage{indentfirst}
 
-% \def\logos{
-%   \noindent
-%   \begin{center}
-%   \begin{tabular}{cc}
-%     \raisebox{-.5\height}{\includegraphics[width=2.5cm]{images/logo-unicamp.png}}
-%     &
-%     \begin{minipage}{.7\textwidth}
-%       \raggedright
-%       \textbf{\@CNPEM} \\
-%       \vspace{0.2cm}
-%       \textbf{\@LNBio} \\
-%     \end{minipage}
-%     &
-%     \raisebox{-.45\height}{\scalebox{1.11}{\LogoIcUnicampWithName}}
-%   \end{tabular}
-%   \end{center}
-% }
+% Figures
+\usepackage{float}
+\usepackage{graphicx}
+\graphicspath{{./images/}}
 
-%% Document margins
-\usepackage{geometry} % Required for adjusting page dimensions and margins
-\geometry{
-    paper=a4paper,
-    top=30mm, % Top margin
-    bottom=20mm, % Bottom margin
-    left=30mm, % Left margin
-    right=20mm, % Right margin
-    % showframe, % Uncomment to show how the type block is set on the page
+% Captions
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Context sensitive quotation facilities
+\usepackage{csquotes}
+
+% Enumerate
+\usepackage{enumitem}
+
+% Chemical formulas package
+\usepackage{chemformula}
+
+% \tableofcontents
+\addto\captionsenglish{% Replace "english" with the language you use
+  \renewcommand{\contentsname}{Table of Contents}
 }
 
-% %% Transform section references
-% \makeatletter
-% \renewcommand*{\p@section}{\S\,}
-% \renewcommand*{\p@subsection}{\S\,}
-% \makeatother
-
-%% Shorthands
+% Shorthands
 \usepackage{xspace}
 \makeatletter
 \DeclareRobustCommand\onedot{\futurelet\@let@token\@onedot}
@@ -64,46 +51,127 @@
 \def\etal{et al.\onedot}
 \makeatother
 
-%%%
-% Other packages start here (see the examples below)
-%%
-\usepackage{caption}
+% Hyperlinks styling
+\usepackage{hyperref}
+% Hyperlink setup
+\hypersetup{
+  colorlinks   = true, % Colours links instead of ugly boxes
+  urlcolor     = blue, % Colour for external hyperlinks
+  linkcolor    = blue, % Colour of internal links
+  citecolor    = blue, % Colour of citations
+  linktocpage  = true, % Link only on page numbers
+}
+% PDF metadata
+\hypersetup{
+  pdftitle     = {Ultrafine nanoparticles confined in organic molecular cages},
+  pdfauthor    = {João Victor da Silva Guerra},
+  pdfproducer  = {Latex with hyperref},
+  pdfcreator   = {pdflatex}
+}
 
-%% Figures
-\usepackage{graphicx}
-\graphicspath{{images/}}
-
-%% References
-% Include bibliography file
+% Bibliography
 \usepackage[
-backend=biber, 
-style=ieee, 
-natbib=true,
+    backend=biber, 
+    style=ieee, 
+    natbib=true,
 ]{biblatex}
 \addbibresource{\jobname.bib}
 
-%% Math
-\usepackage{amsmath}
+%----------------------------------------------------------------------------------------
+%	DOCUMENT MARGINS
+%----------------------------------------------------------------------------------------
 
-%% Enumerate
-\usepackage{enumitem}
+\usepackage{geometry} % Required for adjusting page dimensions and margins
+\geometry{
+    paper=a4paper,
+    top=30mm, % Top margin
+    bottom=20mm, % Bottom margin
+    left=30mm, % Left margin
+    right=20mm, % Right margin
+    % showframe, % Uncomment to show how the type block is set on the page
+}
+
+%----------------------------------------------------------------------------------------
+%	FONTS
+%----------------------------------------------------------------------------------------
+
+% Required for inputting international characters
+\usepackage[T1]{fontenc}
+% Use 8-bit encoding
+\usepackage[latin1,utf8]{inputenc}
+
+% Fonts
+\usepackage{lmodern}
+
+% Title Page
+\long\def\reporttitle{%
+    \begin{titlepage}
+        % Logo
+        \begin{center}
+            \begin{minipage}{0.9\textwidth}%
+            \includegraphics[width=\textwidth]{lnbio-cnpem-logo.png}%
+            \end{minipage}
+        \end{center}
+        \vskip 0.5em
+        
+        % Title
+        {\centering \LARGE Ultrafine nanoparticles confined in organic molecular cages \par}
+        \vskip 1em
+
+        % Author
+        {\centering \large João Victor da Silva Guerra\par}
+        \vskip 1em
+
+        % Date
+        {\centering \large \today\par}
+        \vskip 0.5em
+
+        % Horizontal line
+        \hline 
+
+        % Do not break page
+        \let\endtitlepage\relax
+    \end{titlepage}
+}
 
 \begin{document}
 
-% \logos
+% Make title
+\reporttitle
 
-% Put the topic of the assignment here
-\title{Ultrafine nanoparticles confined in organic molecular cages}
-% Put your name here 
-\author{João Victor da Silva Guerra
-% \thanks{117410, 156188 and 211893. j117410@dac.unicamp.br, leonardo.alves.melo.1995@gmail.com, and marcos.mota@ic.unicamp.br}
-}
+% Table of Contents
+\tableofcontents
+\vskip 0.5em
+\hline 
 
-\maketitle
+\section{Supramolecular cages}
 
-\makeindex
-
-\section{Organic molecular cages}
+\begin{figure}
+    \centering
+  
+    \begin{subfigure}{0.4\textwidth}
+      \includegraphics[width=\textwidth]{image1}
+      \caption{Caption 1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.4\textwidth}
+      \includegraphics[width=\textwidth]{image2}
+      \caption{Caption 2}
+    \end{subfigure}
+  
+    \begin{subfigure}{0.4\textwidth}
+      \includegraphics[width=\textwidth]{image3}
+      \caption{Caption 3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.4\textwidth}
+      \includegraphics[width=\textwidth]{image4}
+      \caption{Caption 4}
+    \end{subfigure}
+  
+    \caption{Overall caption for the multipanel figure.}
+    \label{fig:multipanel}
+  \end{figure}
 
 \section{Atom packing}
 

@@ -108,7 +108,7 @@ for (
     [
         "data/NP-6-CCDC-1990895-multimer.pdb",
         "data/Pd.pdb",
-        90,
+        80,
         ["inside sphere 0. 0. 0. 14."],
         (0.6, 2.3, 12.0, 2.4, 200.0),
         1.39,
