@@ -63,7 +63,7 @@
 }
 % PDF metadata
 \hypersetup{
-  pdftitle     = {Ultrafine nanoparticles confined in organic molecular cages},
+  pdftitle     = {Ultrafine nanoparticles confined in supramolecular cages},
   pdfauthor    = {João Victor da Silva Guerra},
   pdfproducer  = {Latex with hyperref},
   pdfcreator   = {pdflatex}
@@ -72,10 +72,19 @@
 % Bibliography
 \usepackage[
     backend=biber, 
-    style=ieee, 
+    style=chem-acs, 
     natbib=true,
 ]{biblatex}
 \addbibresource{\jobname.bib}
+
+% Acronyms
+\usepackage[
+  printonlyused,
+  nohyperlinks,
+  withpage,
+]{acronym}
+
+
 
 %----------------------------------------------------------------------------------------
 %	DOCUMENT MARGINS
@@ -115,7 +124,7 @@
         \vskip 0.5em
         
         % Title
-        {\centering \LARGE Ultrafine nanoparticles confined in organic molecular cages \par}
+        {\centering \LARGE Ultrafine nanoparticles confined in supramolecular cages \par}
         \vskip 1em
 
         % Author
@@ -146,34 +155,67 @@
 
 \section{Supramolecular cages}
 
-\begin{figure}
-    \centering
-  
-    \begin{subfigure}{0.4\textwidth}
-      \includegraphics[width=\textwidth]{image1}
-      \caption{Caption 1}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.4\textwidth}
-      \includegraphics[width=\textwidth]{image2}
-      \caption{Caption 2}
-    \end{subfigure}
-  
-    \begin{subfigure}{0.4\textwidth}
-      \includegraphics[width=\textwidth]{image3}
-      \caption{Caption 3}
-    \end{subfigure}
-    \hfill
-    \begin{subfigure}{0.4\textwidth}
-      \includegraphics[width=\textwidth]{image4}
-      \caption{Caption 4}
-    \end{subfigure}
-  
-    \caption{Overall caption for the multipanel figure.}
-    \label{fig:multipanel}
-  \end{figure}
+Supramolecular cages (\eg, coordination cages \cite{np1,np2}, organic molecular cages \cite{np3,np4,np6}, and cryptands \cite{np5}) have tunable pore sizes and controllable pore environments would facilitate them to act as functional molecular microreactors or to entrap various \acp{NP} to form nanomaterials with enhanced catalytic properties. Furthermore, the heteroatom donors on the framework would eﬀectively prevent the aggregation and migration of catalytically active \acsp{NP} in solid state, which consequently makes the \acsp{NP}@cages composite catalysts be highly active and reusable. In this report, we delve into the exploration of ultrafine \acsp{NP} encapsulated within six distinct supramolecular cages (Figure \ref{fig:smcs}), each exhibiting unique characteristics and functionalities.
 
-\section{Atom packing}
+\begin{figure}[h]
+    \centering
+
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{np1.png}
+        \caption{CIAC-106 (CCDC: 1552521) \cite{np1}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{np2.png}
+        \caption{CIAC-121 (CCDC: 1515483) \cite{np2}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{np3.png}
+        \caption{1 (CCDC: 1515347) \cite{np3}}
+    \end{subfigure}
+
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{np4.png}
+        \caption{MTC1 (CCDC: 1935950) \cite{np4}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{np5.png}
+        \caption{PzC (CCDC: 1883646) \cite{np5}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{np6.png}
+        \caption{PPOC (CCDC: 1990895) \cite{np6}}
+    \end{subfigure}
+
+    \caption{Structures of supramolecular cages that confines ultrafine metalic nanoparticles.}
+    \label{fig:smcs}
+\end{figure}
+
+The \textbf{CIAC-106} cage (Figure \ref{fig:smcs}a) is a porous coordination cage applied to catalytic activity of \ac{Co} nanoclusters. By encapsulating \acs{Co} nanoclusters in soluble CIAC-106 remarkable differences in catalytic performance are observed. The \textbf{CIAC-121} cage (Figure \ref{fig:smcs}b) is a trigonal prismatic coordination cage designed to solvothermally synthesize stable and ultrafine \ac{Pt} nanoclusters. The \textbf{1} cage (Figure \ref{fig:smcs}c) is a porous organic cage that loads \ac{Ag} nanoparticles. The \acs{Ag}@1 serves as a highly efficient heterogeneous catalyst for the selective reduction of nitroarenes to azo species under visible-light irradiation, illustrating the diverse applications achievable through organic molecular cages. The \textbf{\ac{MCT1}} (Figure \ref{fig:smcs}d) is capable of selective fluorescence sensing towards divalent Pd ions, showcasing ultrafine Pd nanoparticles with remarkable catalytic activities in sequential reactions. The \textbf{PzC} cage (Figure \ref{fig:smcs}e) is a macrobicyclic cryptand featuring a long rigid cavity for controlled synthesis and stabilization of ultrafine \ac{Pd} nanoparticles. The \textbf{PPOC} cage (Figure \ref{fig:smcs}f) is a porous organic cage that encapsulates \ac{Pt} nanoparticles. The \acs{Pt}@PPOC composite is a highly efficient heterogeneous catalyst for the hydrogenation of nitroarenes.
+
+\section{Methodology}
+
+\subsection{Approach 1: Maximum number of atoms}
+
+\subsection{Approach 2: Atom packing without a lattice}
+
+\subsection{Approach 3: Atom packing with a lattice}
+
+\section{Results & Discussion}
+
+\section{Glossary}
+
+\begin{acronym} \itemsep=-8pt
+    \acro{Ag}[Ag]{Silver}
+    \acro{Co}[Co]{Cobalt}
+    \acro{MCT1}[MCT1]{Multifunctional tubular organic cage}
+    \acro{NP}[NP]{Nanoparticle}
+    \acro{Pd}[Pd]{Palladium}
+    \acro{Pt}[Pt]{Platinum}
+\end{acronym}
 
 \printbibliography
 
