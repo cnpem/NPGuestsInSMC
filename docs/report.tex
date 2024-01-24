@@ -32,7 +32,8 @@
 % Chemical formulas package
 \usepackage{chemformula}
 
-% \tableofcontents
+% Table 
+\usepackage[toc]{appendix}
 \addto\captionsenglish{% Replace "english" with the language you use
   \renewcommand{\contentsname}{Table of Contents}
 }
@@ -237,48 +238,30 @@ This approach involves placing lattices within the supramolecular cages using th
 
 Since the supramolecular cages have different morphology and topology from biomolecules, it was necessary to adjust cavity detection parameters, namely: probe in size, probe out size, removal distance length, and volume cutoff for pyKVFinder software (Table \ref{tab:cavity-detection-parameters}). All parameters that were not cited were kept at their default values.
 
-\begin{table}[h]
-    \centering
-    \caption{Cavity detection parameters.}
-    \scalebox{0.85}{ 
-        \begin{tabular}{ccccc}
-            \hline
-            \textbf{Supramolecular cage} & \textbf{Probe In ($\AA$)} & \textbf{Probe Out ($\AA$)} & \textbf{Removal Distance ($\AA$)} & \textbf{Volume Cutoff ($\AA^3$)} \\ \hline
-            \textbf{CIAC-106}      & 4.0 & 12.0 & 1.8 & 200.0 \\
-            \textbf{CIAC-121}      & 3.3 & 12.0 & 1.8 & 200.0 \\
-            \textbf{1}             & 1.4 & 12.0 & 1.2 & 5.0   \\
-            \textbf{MTC1}          & 1.4 & 12.0 & 2.4 & 200.0 \\
-            \textbf{PzC}           & 1.4 & 12.0 & 1.8 & 200.0 \\
-            \textbf{PzC dimer}     & 1.4 & 12.0 & 2.4 & 200.0 \\
-            \textbf{PPOC multimer} & 2.3 & 12.0 & 2.4 & 200.0 \\ \hline
-        \end{tabular}
-    }
-    
-    \label{tab:cavity-detection-parameters}
-\end{table}
-
 \section{Results & Discussion}
 
-The number of atoms that can be encapsulated within the supramolecular cages is shown in Table \ref{tab:results}.
+Table \ref{tab:results} presents the encapsulation capacity and size characteristics of \acsp{NC} within the supramolecular cages. This table summarizes the nanoparticle packing details, including the \acs{NC} type, radius ($R_{\text{NP}}$), cavity volume ($V_{\text{cav}}$), and sizes obtained through different approaches ($NC_{\text{size}}$). The corresponding reference sizes ($NC_{\text{size}_{\text{ref}}}$) from literature sources are also provided for comparison. The comprehensive dataset for this analysis is accessible at \url{https://github/jvsguerra/NPGuestsInSMC}.
+
+Figure \ref{fig:np-packed-in-smcs} illustrates examples of \acsp{NC} enclosed within cavities of the supramolecular cages. A packing approach resembling a lattice structure could potentially yield \acsp{NC} comparable to those reported in the literature \cite{np1,np2,np3,np4,np5,np6}. However, this approach is in the early stages of development and requires further refinement. Additionally, the internal cavity of PPOC, with a volume of $78\text{\AA}^3$, proves inadequate for encapsulating Pd \acsp{NC}, lacking accessible openings for Pd atoms (data not shown).
 
 \begin{table}[h]
     \centering
     \caption{Summary of nanoparticles packing in supramolecular cages.}
-    \scalebox{0.9}{
-        \begin{tabular}{cccccccll}
+    \scalebox{0.8}{
+        \begin{tabular}{cccccccccc}
             \hline
-            \textbf{Supramolecular cage} & \textbf{\acs{NP}} & \textbf{$R_{NP} (\AA)$} & \textbf{$V_{cav}$ ($\AA^3$)} & \textbf{$N_{1}$} & \textbf{$N_{2}$} & \textbf{$NC_{size}_2 (nm)$} & \textbf{$N_{3}$} & \textbf{$NC_{size}_3 (nm)$} \\ \hline
-            \textbf{CIAC-106}      & Co & 1.26 & 2383.56 & 285 & 176±3 & 1.71±0.04 &  & \\
-            \textbf{CIAC-121}      & Pt & 1.36 & 696.17  & 67  & 41±2  & 1.23±0.03 &  & \\
-            \textbf{1}             & Ag & 1.45 & 152.93  & 12  & 7±1   & 0.53±0.04 &  & \\
-            \textbf{MTC1}          & Pd & 1.39 & 212.33  & 19  & 12±1  & 0.97±0.07 &  & \\
-            \textbf{PzC}           & Pd & 1.39 & 814.75  & 73  & 29±2  & 1.47±0.06 &  & \\
-            \textbf{PzC dimer}     & Pd & 1.39 & 1422.36 & 127 & 68±3  & 2.28±0.07 &  & \\
-            \textbf{PPOC multimer} & Pd & 1.39 & 543.89  & 49  & 22±2  & 1.11±0.07 &  & \\ \hline
+            \textbf{Supramolecular cage} & \textbf{\acs{NP}} & \textbf{$R_{NP} (\AA)$} & \textbf{$V_{cav}$ ($\AA^3$)} & \textbf{$N_{1}$} & \textbf{$N_{2}$} & \textbf{$NC_{size}_2$ (nm)} & \textbf{$N_{3}$} & \textbf{$NC_{size}_3$ (nm)} & \textbf{$NC_{\text{size}_{\text{ref}}}$ (nm)} \\ \hline
+            \textbf{CIAC-106}      & Co & 1.26 & 2383.56 & 285 & 176±3 & 1.71±0.04 & ? & ? & 2.5 \cite{np1} \\
+            \textbf{CIAC-121}      & Pt & 1.36 & 696.17  & 67  & 41±2  & 1.23±0.03 & ? & ? & 1.4 \cite{np2} \\
+            \textbf{1}             & Ag & 1.45 & 152.93  & 12  & 7±1   & 0.53±0.04 & ? & ? & 2.33 \cite{np3} \\
+            \textbf{MTC1}          & Pd & 1.39 & 212.33  & 19  & 12±1  & 0.97±0.07 & ? & ? & 1.9±0.4 \cite{np4} \\
+            \textbf{PzC}           & Pd & 1.39 & 814.75  & 73  & 29±2  & 1.47±0.06 & ? & ? & 2.2±0.2 \cite{np5} \\
+            \textbf{PzC dimer}     & Pd & 1.39 & 1422.36 & 127 & 68±3  & 2.28±0.07 & ? & ? & 2.2±0.2 \cite{np5} \\
+            \textbf{PPOC multimer} & Pd & 1.39 & 543.89  & 49  & 22±2  & 1.11±0.07 & ? & ? & 1.7±0.3 \cite{np6} \\ \hline
         \end{tabular}
     } \\
     \vspace{0.1cm} \centering \scriptsize{NP: Nanoparticle. $R_{NP}$: Nanoparticle radius. $V_{cav}$: Cavity volume. \\ $N_i$: Number of atoms from approach $i$. $NC_{size}_i$: \acl{NC} size from approach $i$.} \\
-    
+
     \label{tab:results}
 \end{table}
 
@@ -302,6 +285,74 @@ The number of atoms that can be encapsulated within the supramolecular cages is 
 
 \printbibliography
 
-% \break \section*{Supplementary Material}
+\appendix
+
+\break \section{Supplementary Information}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\begin{table}[h]
+    \centering
+    \caption{Cavity detection parameters.}
+    \scalebox{0.85}{ 
+        \begin{tabular}{ccccc}
+            \hline
+            \textbf{Supramolecular cage} & \textbf{Probe In ($\AA$)} & \textbf{Probe Out ($\AA$)} & \textbf{Removal Distance ($\AA$)} & \textbf{Volume Cutoff ($\AA^3$)} \\ \hline
+            \textbf{CIAC-106}      & 4.0 & 12.0 & 1.8 & 200.0 \\
+            \textbf{CIAC-121}      & 3.3 & 12.0 & 1.8 & 200.0 \\
+            \textbf{1}             & 1.4 & 12.0 & 1.2 & 5.0   \\
+            \textbf{MTC1}          & 1.4 & 12.0 & 2.4 & 200.0 \\
+            \textbf{PzC}           & 1.4 & 12.0 & 1.8 & 200.0 \\
+            \textbf{PzC dimer}     & 1.4 & 12.0 & 2.4 & 200.0 \\
+            \textbf{PPOC multimer} & 2.3 & 12.0 & 2.4 & 200.0 \\ \hline
+        \end{tabular}
+    }
+    \label{tab:cavity-detection-parameters}
+\end{table}
+
+\begin{figure}[h]
+    \centering
+
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Co@CIAC-106.png}
+        \caption{Co@CIAC-106 ($N_2=176$) \cite{np1}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Pt@CIAC-121.png}
+        \caption{Pt@CIAC-121 ($N_2=41$) \cite{np2}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Ag@1.png}
+        \caption{Ag@1 ($N_2=7$) \cite{np3}}
+    \end{subfigure}
+
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Pd@MTC1.png}
+        \caption{Pd@MTC1 ($N_2=12$) \cite{np4}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Pd@PzC.png}
+        \caption{Pd@PzC ($N_2=29$) \cite{np5}}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.32\textwidth}
+        \includegraphics[width=\textwidth]{Pd@PzC_2.png}
+        \caption{Pd@(PzC)_2 \ ($N_2=68$) \cite{np5}}
+    \end{subfigure}
+
+    \begin{subfigure}{0.8\textwidth}
+        \includegraphics[width=\textwidth]{Pd@PPOC_n.png}
+        \caption{Pd@(PPOC)_{10} \ ($N_2=22$) \cite{np6}}
+    \end{subfigure}
+
+    \caption{Metallic atoms packed within the supramolecular cages, using AtomPacker package.}
+    \label{fig:np-packed-in-smcs}
+\end{figure}
 
 \end{document}
