@@ -140,7 +140,7 @@ if not os.path.exists("results"):
             step=s,
             probe_in=pi,
             probe_out=po,
-            removal_NC size=rd,
+            removal_distance=rd,
             volume_cutoff=vc,
             vdw=None,
         )
@@ -227,16 +227,18 @@ for NP in NPs.keys():
                         y = float(line[38:46])
                         z = float(line[46:54])
                         atoms.append([x, y, z])
-    
+
         # Get maximum distance between two packed atoms within the supramolecular cage
         atoms = np.asarray(atoms)
-        dist = np.linalg.norm(atoms[:, np.newaxis, :] - atoms[np.newaxis, :, :], axis=-1).max()
+        dist = np.linalg.norm(
+            atoms[:, np.newaxis, :] - atoms[np.newaxis, :, :], axis=-1
+        ).max()
         distances.append(dist)
-    
+
     # Save to data
     data.loc[:, "NC size"] = distances
     data.to_csv(f"results/{NP}/AcceptablePackings.csv")
-    
+
     # Get maximum distance between two packed atoms within the supramolecular cage
     NPs[NP]["NC size"]["max"] = data["NC size"].max()
     NPs[NP]["NC size"]["min"] = data["NC size"].min()
