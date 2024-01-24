@@ -17,13 +17,26 @@ sudo apt install python3 python3-pip
 
 ## Python requirements
 
-- [toml](https://pypi.org/project/toml) (v0.10.2): a Python library for parsing and creating TOML.
+- [AtomPacker](https://github.com/jvsguerra/AtomPacker) (v0.1.1): a Python package for packing nanoparticle atoms into a supramolecular cage.
+
+- [NumPy](https://pypi.org/project/numpy) (v1.21.2): a Python package for scientific computing with Python.
 
 - [pyKVFinder](https://pypi.org/project/pyKVFinder) (v0.6.11): a Python package for detecting and characterizing biomolecular cavities.
 
-- [AtomPacker](https://github.com/jvsguerra/AtomPacker) (v0.1.1): a Python package for packing nanoparticle atoms into a supramolecular cage.
+- [Pandas](https://pypi.org/project/pandas) (v1.26.3): a Python package for data analysis.
 
-To install toml and pyKVFinder, run:
+- [toml](https://pypi.org/project/toml) (v0.10.2): a Python library for parsing and creating TOML.
+
+To install AtomPacker, run:
+
+```bash
+git clone https://github.com/jvsguerra/AtomPacker.git
+cd AtomPacker
+bash build-packmol.sh
+pip install .
+```
+
+To install NumPy, pyKVFinder, Pandas and toml, run:
 
 ```bash
 pip3 install -r requirements.txt
