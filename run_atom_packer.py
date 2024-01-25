@@ -29,7 +29,7 @@ warnings.filterwarnings("ignore")
 REPLICATES = 1000
 
 # Step 1: AtomPacker execution
-if not os.path.exists("results"):
+if not os.path.exists("results/AtomPacker"):
     # Loop through supramolecular cages
     for (
         smc_file,
@@ -50,7 +50,7 @@ if not os.path.exists("results"):
             ["inside sphere 0. 0. 0. 14."],
             (0.6, 4.0, 12.0, 1.8, 200.0),
             1.26,
-            "results/NP-1",
+            "results/AtomPacker/NP-1",
         ],
         # NP-2: 10.1021/jacs.6b11218
         # NOTE: V=696.17 Å^3 Nmax=66.07 atoms
@@ -61,7 +61,7 @@ if not os.path.exists("results"):
             ["inside sphere 0. 0. 0. 10."],
             (0.6, 3.3, 12.0, 1.8, 200.0),
             1.36,
-            "results/NP-2",
+            "results/AtomPacker/NP-2",
         ],
         # NP-3: 10.1039.c8cc10078k
         # NOTE: V=152.93 Å^3 Nmax=11.97 atoms
@@ -72,7 +72,7 @@ if not os.path.exists("results"):
             ["inside sphere 0. 0. 0. 10."],
             (0.6, 1.4, 12.0, 1.2, 5.0),
             1.45,
-            "results/NP-3",
+            "results/AtomPacker/NP-3",
         ],
         # NP-4: 10.1002/anie.201908703
         # NOTE: V=212.33 Å^3 Nmax=18.87 atoms
@@ -83,7 +83,7 @@ if not os.path.exists("results"):
             ["inside sphere 0. 0. 0. 10."],
             (0.6, 1.4, 12.0, 2.4, 200.0),
             1.39,
-            "results/NP-4",
+            "results/AtomPacker/NP-4",
         ],
         # NP-5: 10.1021/acs.inorgchem.8b03015
         # NOTE: V=814.75 Å^3 Nmax=72.42 atoms
@@ -94,7 +94,7 @@ if not os.path.exists("results"):
             ["inside sphere 0. 0. 0. 10."],
             (0.6, 1.4, 12.0, 1.8, 200.0),
             1.39,
-            "results/NP-5",
+            "results/AtomPacker/NP-5",
         ],
         # NP-5-dimer: 10.1021/acs.inorgchem.8b03015
         # NOTE: V=1422.36 Å^3 Nmax=126.43 atoms
@@ -105,7 +105,7 @@ if not os.path.exists("results"):
             ["inside sphere 0. 0. 0. 16."],
             (0.6, 1.4, 12.0, 2.4, 200.0),
             1.39,
-            "results/NP-5-dimer",
+            "results/AtomPacker/NP-5-dimer",
         ],
         # NP-6: 10.1021/acsami.0c16765
         # NOTE: V=543.89 Å^3 Nmax=48.34 atoms
@@ -116,7 +116,7 @@ if not os.path.exists("results"):
             ["inside sphere 0. 0. 0. 14."],
             (0.6, 2.3, 12.0, 2.4, 200.0),
             1.39,
-            "results/NP-6",
+            "results/AtomPacker/NP-6",
         ],
     ]:
         print(f"Running {smc_file} with {np_file}...")
@@ -200,7 +200,7 @@ NPs = {
 
 for NP in NPs.keys():
     print(f"[==> {NP}")
-    raw = pd.read_csv(f"results/{NP}/PackedAtoms.csv", index_col=0)
+    raw = pd.read_csv(f"results/AtomPacker/{NP}/PackedAtoms.csv", index_col=0)
 
     # Get acceptable packings
     data = raw[raw["Number of clashs"] == 0]
@@ -237,7 +237,7 @@ for NP in NPs.keys():
 
     # Save to data
     data.loc[:, "NC size"] = distances
-    data.to_csv(f"results/{NP}/AcceptablePackings.csv")
+    data.to_csv(f"results/AtomPacker/{NP}/AcceptablePackings.csv")
 
     # Get maximum distance between two packed atoms within the supramolecular cage
     NPs[NP]["NC size"]["max"] = data["NC size"].max()
@@ -251,6 +251,6 @@ nc_size_dict = {key: value["NC size"] for key, value in NPs.items()}
 
 # Save summaries to file
 n2 = pd.DataFrame.from_dict(n2_dict, orient="index")
-n2.to_csv(f"results/N_2_summary.csv")
+n2.to_csv(f"results/AtomPacker/N_2_summary.csv")
 nc_size = pd.DataFrame.from_dict(nc_size_dict, orient="index")
-nc_size.to_csv(f"results/NC_size_summary.csv")
+nc_size.to_csv(f"results/AtomPacker/NC_size_summary.csv")
