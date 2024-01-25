@@ -227,13 +227,15 @@ In this approach, metallic atoms are placed within the supramolecular cages with
 
 Due to the sensitivity of sphere packing to the initial configuration, multiple replicates (\ie, 1000) are conducted to ensure a reliable estimation of the encapsulated atoms. Replicates that present any clashes would be excluded to estimate the number of atoms encapsulated within the supramolecular cage. Here, we calculate the number of atoms and the size distributions of the \acsp{NC}. The number of atoms is calculated as the mean number of atoms from the acceptable replicates. The \acs{NC} size is maximum distance between packed atoms within the supramolecular cages from the acceptable replicates. 
 
-\subsection{Approach 3 [Work in Progress]: Atom packing with a lattice}
-
-This approach involves placing lattices within the supramolecular cages using the ASE package \cite{ase}. A lattice is freely placed within the cavity using packmol software \cite{packmol}. Similar to Approach 2, the cavity is detected, and atoms outside the region are removed. This method is under development and will be further refined.
-
-\subsection{Cavity detection}
+\subsubsection{Cavity detection}
 
 Since the supramolecular cages have different morphology and topology from biomolecules, it was necessary to adjust cavity detection parameters, namely: probe in size, probe out size, removal distance length, and volume cutoff for pyKVFinder software (Table \ref{tab:cavity-detection-parameters}). All parameters that were not cited were kept at their default values.
+
+\subsection{Approach 3 [Work in Progress]: Atom packing with a lattice}
+
+This approach involves constructing lattices of the metallic atoms using the ASE package \cite{ase}. The lattice type (\ie, \acs{fcc} or \acs{hcp}) is specified along with the number of layers in different directions (\ie, 100, 110, and 111). Subsequently, each lattice is placed freely within the supramolecular cage, using the packmol software \cite{packmol}. Among all the lattices that are successfully encapsulated within the supramolecular cage, the one(s) with the greatest number of atoms is (are) selected. The \acsp{NC} size is determined as the maximum distance between atoms in the lattice within the supramolecular cages.
+
+% Approach 3.2: This approach involves constructing lattices of the metallic atoms using the ASE package \cite{ase}. The lattice type (\ie, fcc or hcp) is specified along with the number of layers in different directions (\ie, 100, 110, and 111). Subsequently, each lattice is superposed onto the supramolecular cage. Similar to Approach 2, cavity detection is performed, and atoms outside the designated region are eliminated. This methodology is currently in progress and will undergo further refinement.
 
 \section{Results & Discussion}
 
