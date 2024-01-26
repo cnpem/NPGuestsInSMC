@@ -162,7 +162,7 @@ if not os.path.exists("results/AtomPacker"):
 else:
     print("results directory already exists, skipping packing...")
 
-# Step: Summarizing AtomPacker results
+# Step 2: Summarizing AtomPacker results
 print(f"Summarizing...")
 
 # N_2: Number of atoms in Approach 2 (AtomPacker)
@@ -218,10 +218,10 @@ for NP in NPs.keys():
 
     for pdb in pdbs:
         atoms = []
-        with open(f"results/{NP}/{pdb}", "r") as f:
+        with open(f"results/AtomPacker/{NP}/{pdb}", "r") as f:
             lines = f.readlines()
             for line in lines:
-                if line.startswith("HETATM"):
+                if line.startswith("HETATM") or line.startswith("ATOM"):
                     if line[17:20].strip() == "R1":
                         x = float(line[30:38])
                         y = float(line[38:46])
