@@ -168,6 +168,10 @@ for (
     # Show number of packed atoms
     print(ap.summary)
 
+    # Remove temporary files
+    os.remove(f"{basedir}/packmol.stdout")
+    os.remove(f"{basedir}/packmol.inp")
+
 print("Summarizing...")
 
 # N: Number of atoms in Approach 2
