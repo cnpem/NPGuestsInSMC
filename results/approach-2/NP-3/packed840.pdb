@@ -1,0 +1,357 @@
+HEADER    
+TITLE     MDANALYSIS FRAME 0: Created by PDBWriter
+REMARK     Packmol generated pdb file
+REMARK     Home-Page: http://m3g.iqm.unicamp.br/packmol
+CRYST1    1.000    1.000    1.000  90.00  90.00  90.00 P 1           1
+REMARK     285 UNITARY VALUES FOR THE UNIT CELL AUTOMATICALLY SET
+REMARK     285 BY MDANALYSIS PDBWRITER BECAUSE UNIT CELL INFORMATION
+REMARK     285 WAS MISSING.
+REMARK     285 PROTEIN DATA BANK CONVENTIONS REQUIRE THAT
+REMARK     285 CRYST1 RECORD IS INCLUDED, BUT THE VALUES ON
+REMARK     285 THIS RECORD ARE MEANINGLESS.
+ATOM      1  C1  R0  A   1       1.852  -0.887   4.786  1.00  0.00      A    C  
+ATOM      2  C1  R0  A   1      -1.852   0.888   4.786  1.00  0.00      A    C  
+ATOM      3  C1  R0  A   1       0.888  -4.786   1.852  1.00  0.00      A    C  
+ATOM      4  C1  R0  A   1       4.786  -1.852   0.888  1.00  0.00      A    C  
+ATOM      5  C1  R0  A   1       4.786   1.853  -0.888  1.00  0.00      A    C  
+ATOM      6  C1  R0  A   1      -0.888  -4.786  -1.852  1.00  0.00      A    C  
+ATOM      7  C1  R0  A   1      -4.786   1.853   0.888  1.00  0.00      A    C  
+ATOM      8  C1  R0  A   1      -0.888   4.786   1.852  1.00  0.00      A    C  
+ATOM      9  C1  R0  A   1      -4.786  -1.852  -0.888  1.00  0.00      A    C  
+ATOM     10  C1  R0  A   1       0.888   4.786  -1.852  1.00  0.00      A    C  
+ATOM     11  C1  R0  A   1       1.852   0.888  -4.786  1.00  0.00      A    C  
+ATOM     12  C1  R0  A   1      -1.852  -0.887  -4.786  1.00  0.00      A    C  
+ATOM     13  N1  R0  A   1       0.888  -1.148   5.572  1.00  0.00      A    N  
+ATOM     14  N1  R0  A   1      -0.888   1.149   5.572  1.00  0.00      A    N  
+ATOM     15  N1  R0  A   1       1.149  -5.571   0.888  1.00  0.00      A    N  
+ATOM     16  N1  R0  A   1       5.572  -0.887   1.149  1.00  0.00      A    N  
+ATOM     17  N1  R0  A   1       5.572   0.888  -1.149  1.00  0.00      A    N  
+ATOM     18  N1  R0  A   1      -1.149  -5.571  -0.888  1.00  0.00      A    N  
+ATOM     19  N1  R0  A   1      -5.572   0.888   1.149  1.00  0.00      A    N  
+ATOM     20  N1  R0  A   1      -1.149   5.572   0.888  1.00  0.00      A    N  
+ATOM     21  N1  R0  A   1      -5.572  -0.887  -1.149  1.00  0.00      A    N  
+ATOM     22  N1  R0  A   1       1.149   5.572  -0.888  1.00  0.00      A    N  
+ATOM     23  N1  R0  A   1       0.888   1.149  -5.572  1.00  0.00      A    N  
+ATOM     24  N1  R0  A   1      -0.888  -1.148  -5.572  1.00  0.00      A    N  
+ATOM     25  O1  R0  A   1       0.283  -3.190   4.070  1.00  0.00      A    O  
+ATOM     26  O1  R0  A   1      -0.283   3.190   4.070  1.00  0.00      A    O  
+ATOM     27  O1  R0  A   1       3.190  -4.070   0.283  1.00  0.00      A    O  
+ATOM     28  O1  R0  A   1       4.070  -0.283   3.190  1.00  0.00      A    O  
+ATOM     29  O1  R0  A   1       4.070   0.284  -3.190  1.00  0.00      A    O  
+ATOM     30  O1  R0  A   1      -3.190  -4.070  -0.283  1.00  0.00      A    O  
+ATOM     31  O1  R0  A   1      -4.070   0.284   3.190  1.00  0.00      A    O  
+ATOM     32  O1  R0  A   1      -3.190   4.070   0.283  1.00  0.00      A    O  
+ATOM     33  O1  R0  A   1      -4.070  -0.283  -3.190  1.00  0.00      A    O  
+ATOM     34  O1  R0  A   1       3.190   4.070  -0.283  1.00  0.00      A    O  
+ATOM     35  O1  R0  A   1       0.283   3.190  -4.070  1.00  0.00      A    O  
+ATOM     36  O1  R0  A   1      -0.283  -3.190  -4.070  1.00  0.00      A    O  
+ATOM     37  C2  R0  A   1       2.195  -1.718   3.607  1.00  0.00      A    C  
+ATOM     38  C2  R0  A   1      -2.195   1.718   3.607  1.00  0.00      A    C  
+ATOM     39  C2  R0  A   1       1.718  -3.607   2.195  1.00  0.00      A    C  
+ATOM     40  C2  R0  A   1       3.607  -2.195   1.718  1.00  0.00      A    C  
+ATOM     41  C2  R0  A   1       3.607   2.196  -1.718  1.00  0.00      A    C  
+ATOM     42  C2  R0  A   1      -1.718  -3.607  -2.195  1.00  0.00      A    C  
+ATOM     43  C2  R0  A   1      -3.607   2.196   1.718  1.00  0.00      A    C  
+ATOM     44  C2  R0  A   1      -1.718   3.608   2.195  1.00  0.00      A    C  
+ATOM     45  C2  R0  A   1      -3.607  -2.195  -1.718  1.00  0.00      A    C  
+ATOM     46  C2  R0  A   1       1.718   3.608  -2.195  1.00  0.00      A    C  
+ATOM     47  C2  R0  A   1       2.195   1.718  -3.607  1.00  0.00      A    C  
+ATOM     48  C2  R0  A   1      -2.195  -1.718  -3.607  1.00  0.00      A    C  
+ATOM     49  C3  R0  A   1       1.412  -2.844   3.299  1.00  0.00      A    C  
+ATOM     50  C3  R0  A   1      -1.412   2.844   3.299  1.00  0.00      A    C  
+ATOM     51  C3  R0  A   1       2.844  -3.299   1.412  1.00  0.00      A    C  
+ATOM     52  C3  R0  A   1       3.299  -1.412   2.844  1.00  0.00      A    C  
+ATOM     53  C3  R0  A   1       3.299   1.412  -2.844  1.00  0.00      A    C  
+ATOM     54  C3  R0  A   1      -2.844  -3.299  -1.412  1.00  0.00      A    C  
+ATOM     55  C3  R0  A   1      -3.299   1.412   2.844  1.00  0.00      A    C  
+ATOM     56  C3  R0  A   1      -2.844   3.299   1.412  1.00  0.00      A    C  
+ATOM     57  C3  R0  A   1      -3.299  -1.412  -2.844  1.00  0.00      A    C  
+ATOM     58  C3  R0  A   1       2.844   3.299  -1.412  1.00  0.00      A    C  
+ATOM     59  C3  R0  A   1       1.412   2.844  -3.299  1.00  0.00      A    C  
+ATOM     60  C3  R0  A   1      -1.412  -2.844  -3.299  1.00  0.00      A    C  
+ATOM     61  C4  R0  A   1       0.716  -0.286   6.698  1.00  0.00      A    C  
+ATOM     62  C4  R0  A   1      -0.716   0.286   6.698  1.00  0.00      A    C  
+ATOM     63  C4  R0  A   1       0.286  -6.698   0.716  1.00  0.00      A    C  
+ATOM     64  C4  R0  A   1       6.698  -0.716   0.286  1.00  0.00      A    C  
+ATOM     65  C4  R0  A   1       6.698   0.716  -0.286  1.00  0.00      A    C  
+ATOM     66  C4  R0  A   1      -0.286  -6.698  -0.716  1.00  0.00      A    C  
+ATOM     67  C4  R0  A   1      -6.698   0.716   0.286  1.00  0.00      A    C  
+ATOM     68  C4  R0  A   1      -0.286   6.698   0.716  1.00  0.00      A    C  
+ATOM     69  C4  R0  A   1      -6.698  -0.716  -0.286  1.00  0.00      A    C  
+ATOM     70  C4  R0  A   1       0.286   6.698  -0.716  1.00  0.00      A    C  
+ATOM     71  C4  R0  A   1       0.716   0.286  -6.698  1.00  0.00      A    C  
+ATOM     72  C4  R0  A   1      -0.716  -0.286  -6.698  1.00  0.00      A    C  
+ATOM     73  C5  R0  A   1       0.816  -0.992   8.026  1.00  0.00      A    C  
+ATOM     74  C5  R0  A   1      -0.816   0.992   8.026  1.00  0.00      A    C  
+ATOM     75  C5  R0  A   1       0.992  -8.025   0.816  1.00  0.00      A    C  
+ATOM     76  C5  R0  A   1       8.026  -0.815   0.992  1.00  0.00      A    C  
+ATOM     77  C5  R0  A   1       8.026   0.816  -0.992  1.00  0.00      A    C  
+ATOM     78  C5  R0  A   1      -0.992  -8.025  -0.816  1.00  0.00      A    C  
+ATOM     79  C5  R0  A   1      -8.026   0.816   0.992  1.00  0.00      A    C  
+ATOM     80  C5  R0  A   1      -0.992   8.026   0.816  1.00  0.00      A    C  
+ATOM     81  C5  R0  A   1      -8.026  -0.815  -0.992  1.00  0.00      A    C  
+ATOM     82  C5  R0  A   1       0.992   8.026  -0.816  1.00  0.00      A    C  
+ATOM     83  C5  R0  A   1       0.816   0.992  -8.026  1.00  0.00      A    C  
+ATOM     84  C5  R0  A   1      -0.816  -0.992  -8.026  1.00  0.00      A    C  
+ATOM     85  C6  R0  A   1       0.549  -0.345   9.194  1.00  0.00      A    C  
+ATOM     86  C6  R0  A   1      -0.549   0.346   9.194  1.00  0.00      A    C  
+ATOM     87  C6  R0  A   1       0.346  -9.194   0.549  1.00  0.00      A    C  
+ATOM     88  C6  R0  A   1       9.194  -0.549   0.346  1.00  0.00      A    C  
+ATOM     89  C6  R0  A   1       9.194   0.550  -0.346  1.00  0.00      A    C  
+ATOM     90  C6  R0  A   1      -0.346  -9.194  -0.549  1.00  0.00      A    C  
+ATOM     91  C6  R0  A   1      -9.194   0.550   0.346  1.00  0.00      A    C  
+ATOM     92  C6  R0  A   1      -0.346   9.194   0.549  1.00  0.00      A    C  
+ATOM     93  C6  R0  A   1      -9.194  -0.549  -0.346  1.00  0.00      A    C  
+ATOM     94  C6  R0  A   1       0.346   9.194  -0.549  1.00  0.00      A    C  
+ATOM     95  C6  R0  A   1       0.549   0.346  -9.194  1.00  0.00      A    C  
+ATOM     96  C6  R0  A   1      -0.549  -0.345  -9.194  1.00  0.00      A    C  
+ATOM     97  H1  R0  A   1       2.369  -0.137   4.960  1.00  0.00      A    H  
+ATOM     98  H1  R0  A   1      -2.369   0.137   4.960  1.00  0.00      A    H  
+ATOM     99  H1  R0  A   1       0.137  -4.960   2.369  1.00  0.00      A    H  
+ATOM    100  H1  R0  A   1       4.960  -2.369   0.137  1.00  0.00      A    H  
+ATOM    101  H1  R0  A   1       4.960   2.370  -0.137  1.00  0.00      A    H  
+ATOM    102  H1  R0  A   1      -0.137  -4.960  -2.369  1.00  0.00      A    H  
+ATOM    103  H1  R0  A   1      -4.960   2.370   0.137  1.00  0.00      A    H  
+ATOM    104  H1  R0  A   1      -0.137   4.960   2.369  1.00  0.00      A    H  
+ATOM    105  H1  R0  A   1      -4.960  -2.369  -0.137  1.00  0.00      A    H  
+ATOM    106  H1  R0  A   1       0.137   4.960  -2.369  1.00  0.00      A    H  
+ATOM    107  H1  R0  A   1       2.369   0.137  -4.960  1.00  0.00      A    H  
+ATOM    108  H1  R0  A   1      -2.369  -0.137  -4.960  1.00  0.00      A    H  
+ATOM    109  H1A R0  A   1       0.467  -3.128   4.868  1.00  0.00      A    H  
+ATOM    110  H1A R0  A   1      -0.467   3.128   4.868  1.00  0.00      A    H  
+ATOM    111  H1A R0  A   1       3.128  -4.868   0.467  1.00  0.00      A    H  
+ATOM    112  H1A R0  A   1       4.868  -0.467   3.128  1.00  0.00      A    H  
+ATOM    113  H1A R0  A   1       4.868   0.468  -3.128  1.00  0.00      A    H  
+ATOM    114  H1A R0  A   1      -3.128  -4.868  -0.467  1.00  0.00      A    H  
+ATOM    115  H1A R0  A   1      -4.868   0.468   3.128  1.00  0.00      A    H  
+ATOM    116  H1A R0  A   1      -3.128   4.868   0.467  1.00  0.00      A    H  
+ATOM    117  H1A R0  A   1      -4.868  -0.467  -3.128  1.00  0.00      A    H  
+ATOM    118  H1A R0  A   1       3.128   4.868  -0.467  1.00  0.00      A    H  
+ATOM    119  H1A R0  A   1       0.467   3.128  -4.868  1.00  0.00      A    H  
+ATOM    120  H1A R0  A   1      -0.467  -3.128  -4.868  1.00  0.00      A    H  
+ATOM    121  H5A R0  A   1       0.219  -1.757   7.986  1.00  0.00      A    H  
+ATOM    122  H5A R0  A   1      -0.219   1.758   7.986  1.00  0.00      A    H  
+ATOM    123  H5A R0  A   1       1.758  -7.986   0.219  1.00  0.00      A    H  
+ATOM    124  H5A R0  A   1       7.986  -0.218   1.758  1.00  0.00      A    H  
+ATOM    125  H5A R0  A   1       7.986   0.219  -1.758  1.00  0.00      A    H  
+ATOM    126  H5A R0  A   1      -1.758  -7.986  -0.219  1.00  0.00      A    H  
+ATOM    127  H5A R0  A   1      -7.986   0.219   1.758  1.00  0.00      A    H  
+ATOM    128  H5A R0  A   1      -1.758   7.986   0.219  1.00  0.00      A    H  
+ATOM    129  H5A R0  A   1      -7.986  -0.218  -1.758  1.00  0.00      A    H  
+ATOM    130  H5A R0  A   1       1.758   7.986  -0.219  1.00  0.00      A    H  
+ATOM    131  H5A R0  A   1       0.219   1.758  -7.986  1.00  0.00      A    H  
+ATOM    132  H5A R0  A   1      -0.219  -1.757  -7.986  1.00  0.00      A    H  
+ATOM    133  H5B R0  A   1       1.716  -1.342   8.095  1.00  0.00      A    H  
+ATOM    134  H5B R0  A   1      -1.716   1.343   8.095  1.00  0.00      A    H  
+ATOM    135  H5B R0  A   1       1.343  -8.095   1.716  1.00  0.00      A    H  
+ATOM    136  H5B R0  A   1       8.095  -1.715   1.343  1.00  0.00      A    H  
+ATOM    137  H5B R0  A   1       8.095   1.716  -1.343  1.00  0.00      A    H  
+ATOM    138  H5B R0  A   1      -1.343  -8.095  -1.716  1.00  0.00      A    H  
+ATOM    139  H5B R0  A   1      -8.095   1.716   1.343  1.00  0.00      A    H  
+ATOM    140  H5B R0  A   1      -1.343   8.095   1.716  1.00  0.00      A    H  
+ATOM    141  H5B R0  A   1      -8.095  -1.715  -1.343  1.00  0.00      A    H  
+ATOM    142  H5B R0  A   1       1.343   8.095  -1.716  1.00  0.00      A    H  
+ATOM    143  H5B R0  A   1       1.716   1.343  -8.095  1.00  0.00      A    H  
+ATOM    144  H5B R0  A   1      -1.716  -1.342  -8.095  1.00  0.00      A    H  
+ATOM    145  H6A R0  A   1       0.502  -1.002   9.908  1.00  0.00      A    H  
+ATOM    146  H6A R0  A   1      -0.502   1.002   9.908  1.00  0.00      A    H  
+ATOM    147  H6A R0  A   1       1.002  -9.908   0.502  1.00  0.00      A    H  
+ATOM    148  H6A R0  A   1       9.908  -0.502   1.002  1.00  0.00      A    H  
+ATOM    149  H6A R0  A   1       9.908   0.503  -1.002  1.00  0.00      A    H  
+ATOM    150  H6A R0  A   1      -1.002  -9.908  -0.502  1.00  0.00      A    H  
+ATOM    151  H6A R0  A   1      -9.908   0.503   1.002  1.00  0.00      A    H  
+ATOM    152  H6A R0  A   1      -1.002   9.908   0.502  1.00  0.00      A    H  
+ATOM    153  H6A R0  A   1      -9.908  -0.502  -1.002  1.00  0.00      A    H  
+ATOM    154  H6A R0  A   1       1.002   9.908  -0.502  1.00  0.00      A    H  
+ATOM    155  H6A R0  A   1       0.502   1.002  -9.908  1.00  0.00      A    H  
+ATOM    156  H6A R0  A   1      -0.502  -1.002  -9.908  1.00  0.00      A    H  
+ATOM    157  H6B R0  A   1       1.290   0.249   9.393  1.00  0.00      A    H  
+ATOM    158  H6B R0  A   1      -1.290  -0.248   9.393  1.00  0.00      A    H  
+ATOM    159  H6B R0  A   1      -0.249  -9.393   1.290  1.00  0.00      A    H  
+ATOM    160  H6B R0  A   1       9.393  -1.290  -0.249  1.00  0.00      A    H  
+ATOM    161  H6B R0  A   1       9.393   1.291   0.249  1.00  0.00      A    H  
+ATOM    162  H6B R0  A   1       0.249  -9.393  -1.290  1.00  0.00      A    H  
+ATOM    163  H6B R0  A   1      -9.393   1.291  -0.249  1.00  0.00      A    H  
+ATOM    164  H6B R0  A   1       0.249   9.393   1.290  1.00  0.00      A    H  
+ATOM    165  H6B R0  A   1      -9.393  -1.290   0.249  1.00  0.00      A    H  
+ATOM    166  H6B R0  A   1      -0.249   9.393  -1.290  1.00  0.00      A    H  
+ATOM    167  H6B R0  A   1       1.290  -0.248  -9.393  1.00  0.00      A    H  
+ATOM    168  H6B R0  A   1      -1.290   0.249  -9.393  1.00  0.00      A    H  
+HETATM  169  AG  R1  A  27       1.603   2.684   1.914  0.00  0.00      SYSTAG  
+HETATM  170  AG  R1  A  46      -2.293   0.030  -0.011  0.00  0.00      SYSTAG  
+HETATM  171  AG  R1  A  56       2.793   0.377   0.618  0.00  0.00      SYSTAG  
+HETATM  172  AG  R1  A  78      -0.947   0.657  -2.503  0.00  0.00      SYSTAG  
+HETATM  173  AG  R1  A 121       1.545  -0.646  -1.793  0.00  0.00      SYSTAG  
+HETATM  174  AG  R1  A 128      -0.442   2.328  -0.186  0.00  0.00      SYSTAG  
+HETATM  175  AG  R1  A 133      -0.024  -2.323  -0.021  0.00  0.00      SYSTAG  
+HETATM  176  AG  R1  A 151      -2.074  -2.039   2.011  0.00  0.00      SYSTAG  
+HETATM  177  AG  R1  A 167       0.085   0.019   2.130  0.00  0.00      SYSTAG  
+CONECT    1   13   37   97
+CONECT    2   14   38   98
+CONECT    3   15   39   99
+CONECT    4   16   40  100
+CONECT    5   17   41  101
+CONECT    6   18   42  102
+CONECT    7   19   43  103
+CONECT    8   20   44  104
+CONECT    9   21   45  105
+CONECT   10   22   46  106
+CONECT   11   23   47  107
+CONECT   12   24   48  108
+CONECT   13    1   61
+CONECT   14    2   62
+CONECT   15    3   63
+CONECT   16    4   64
+CONECT   17    5   65
+CONECT   18    6   66
+CONECT   19    7   67
+CONECT   20    8   68
+CONECT   21    9   69
+CONECT   22   10   70
+CONECT   23   11   71
+CONECT   24   12   72
+CONECT   25   49  109
+CONECT   26   50  110
+CONECT   27   51  111
+CONECT   28   52  112
+CONECT   29   53  113
+CONECT   30   54  114
+CONECT   31   55  115
+CONECT   32   56  116
+CONECT   33   57  117
+CONECT   34   58  118
+CONECT   35   59  119
+CONECT   36   60  120
+CONECT   37    1   49   52
+CONECT   38    2   50   55
+CONECT   39    3   49   51
+CONECT   40    4   51   52
+CONECT   41    5   53   58
+CONECT   42    6   54   60
+CONECT   43    7   55   56
+CONECT   44    8   50   56
+CONECT   45    9   54   57
+CONECT   46   10   58   59
+CONECT   47   11   53   59
+CONECT   48   12   57   60
+CONECT   49   25   37   39
+CONECT   50   26   38   44
+CONECT   51   27   39   40
+CONECT   52   28   37   40
+CONECT   53   29   41   47
+CONECT   54   30   42   45
+CONECT   55   31   38   43
+CONECT   56   32   43   44
+CONECT   57   33   45   48
+CONECT   58   34   41   46
+CONECT   59   35   46   47
+CONECT   60   36   42   48
+CONECT   61   13   62   73
+CONECT   62   14   61   74
+CONECT   63   15   66   75
+CONECT   64   16   65   76
+CONECT   65   17   64   77
+CONECT   66   18   63   78
+CONECT   67   19   69   79
+CONECT   68   20   70   80
+CONECT   69   21   67   81
+CONECT   70   22   68   82
+CONECT   71   23   72   83
+CONECT   72   24   71   84
+CONECT   73   61   85  121  133
+CONECT   74   62   86  122  134
+CONECT   75   63   87  123  135
+CONECT   76   64   88  124  136
+CONECT   77   65   89  125  137
+CONECT   78   66   90  126  138
+CONECT   79   67   91  127  139
+CONECT   80   68   92  128  140
+CONECT   81   69   93  129  141
+CONECT   82   70   94  130  142
+CONECT   83   71   95  131  143
+CONECT   84   72   96  132  144
+CONECT   85   73   86  145  157
+CONECT   86   74   85  146  158
+CONECT   87   75   90  147  159
+CONECT   88   76   89  148  160
+CONECT   89   77   88  149  161
+CONECT   90   78   87  150  162
+CONECT   91   79   93  151  163
+CONECT   92   80   94  152  164
+CONECT   93   81   91  153  165
+CONECT   94   82   92  154  166
+CONECT   95   83   96  155  167
+CONECT   96   84   95  156  168
+CONECT   97    1
+CONECT   98    2
+CONECT   99    3
+CONECT  100    4
+CONECT  101    5
+CONECT  102    6
+CONECT  103    7
+CONECT  104    8
+CONECT  105    9
+CONECT  106   10
+CONECT  107   11
+CONECT  108   12
+CONECT  109   25
+CONECT  110   26
+CONECT  111   27
+CONECT  112   28
+CONECT  113   29
+CONECT  114   30
+CONECT  115   31
+CONECT  116   32
+CONECT  117   33
+CONECT  118   34
+CONECT  119   35
+CONECT  120   36
+CONECT  121   73
+CONECT  122   74
+CONECT  123   75
+CONECT  124   76
+CONECT  125   77
+CONECT  126   78
+CONECT  127   79
+CONECT  128   80
+CONECT  129   81
+CONECT  130   82
+CONECT  131   83
+CONECT  132   84
+CONECT  133   73
+CONECT  134   74
+CONECT  135   75
+CONECT  136   76
+CONECT  137   77
+CONECT  138   78
+CONECT  139   79
+CONECT  140   80
+CONECT  141   81
+CONECT  142   82
+CONECT  143   83
+CONECT  144   84
+CONECT  145   85
+CONECT  146   86
+CONECT  147   87
+CONECT  148   88
+CONECT  149   89
+CONECT  150   90
+CONECT  151   91
+CONECT  152   92
+CONECT  153   93
+CONECT  154   94
+CONECT  155   95
+CONECT  156   96
+CONECT  157   85
+CONECT  158   86
+CONECT  159   87
+CONECT  160   88
+CONECT  161   89
+CONECT  162   90
+CONECT  163   91
+CONECT  164   92
+CONECT  165   93
+CONECT  166   94
+CONECT  167   95
+CONECT  168   96
+END
