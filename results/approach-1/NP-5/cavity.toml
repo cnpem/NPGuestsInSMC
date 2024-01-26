@@ -1,0 +1,33 @@
+# pyKVFinder results
+
+[FILES]
+INPUT = "/home/ABTLUS/joao.guerra/CNPEM/gyorgy.szaloki/NPGuestsInSMC/data/XRD/NP-5-CCDC-1883649.pdb"
+
+[PARAMETERS]
+STEP = 0.6
+
+[RESULTS.VOLUME]
+KAA = 602.86
+
+[RESULTS.AREA]
+KAA = 226.58
+
+[RESULTS.MAX_DEPTH]
+KAA = 3.45
+
+[RESULTS.AVG_DEPTH]
+KAA = 1.08
+
+[RESULTS.RESIDUES]
+KAA = [ [ "1", "A", "RES",],]
+
+[RESULTS.FREQUENCY.KAA.RESIDUES]
+RES = 1
+
+[RESULTS.FREQUENCY.KAA.CLASS]
+R1 = 0
+R2 = 0
+R3 = 0
+R4 = 0
+R5 = 0
+RX = 1
