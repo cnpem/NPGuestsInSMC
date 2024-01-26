@@ -42,19 +42,41 @@ To install NumPy, pyKVFinder, Pandas and toml, run:
 pip3 install -r requirements.txt
 ```
 
-## Analysis
+## Methodology
 
-1. Using AtomPacker:
+To assess the encapsulation capacity of each supramolecular cage (data/XRD) for metallic nanoclusters, we employed three distinct approaches:
+
+1. Ideal number of atoms
+
+A straightforward method was utilized to calculate the "ideal" number of atoms. This calculation is based on the ratio between the cavity volume and the volume of the metallic atom intended for encapsulation.
 
 ```bash
-python run_atom_packer.py
+python run_approach_1.py
 ```
 
-2. Using ASE:
+2. Atom packing without a lattice
+
+In this approach, metallic atoms are placed within the supramolecular cages without adhering to a lattice structure. We leveraged the [packmol](https://m3g.github.io/packmol/) software for efficient atom placement. The subsequent detection of the cavity, facilitated by [pyKVFinder](https://github.com/LBC-LNBio/pyKVFinder) software, helps isolate atoms within the region where the metallic nanoclusters should form. This approach is implemented as a Python package called [AtomPacker](https://github.com/jvsguerra/AtomPacker).
+
+```bash
+python run_approach_2.py
+```
+
+3. Atom packing with a lattice
+
+This approach involves constructing [nanoclusters](https://wiki.fysik.dtu.dk/ase/ase/cluster/cluster.html) of the metallic atoms using the [ASE](https://wiki.fysik.dtu.dk/ase/) package. The lattice type (i.e., fcc or hcp) is specified along with the number of layers in different directions (e.g., 100, 110, and 111). Among all the successfully encapsulated lattices within the supramolecular cage, those with the greatest number of atoms are selected.
     
 ```bash
-python run_ase.py
+python run_approach_3.py
 ```
+
+For further details on the methodology, please to the detailed report provided in `docs/report.pdf`.
+
+## Citation
+
+- L Martinez, R Andrade, E G Birgin, J M Martinez, "Packmol: A package for building initial configurations for molecular dynamics simulations". Journal of Computational Chemistry, 30, 2157-2164, 2009.
+
+- J V S Guerra, H V Ribeiro-Filho, G E Jara, L O Bortot, J G C Pereira and P S Lopes-de-Oliveira. "pyKVFinder: an efficient and integrable Python package for biomolecular cavity detection and characterization in data science." BMC bioinformatics, 22(1), 607, 2021.
 
 ## License
 
