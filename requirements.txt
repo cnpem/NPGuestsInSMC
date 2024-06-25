@@ -1,6 +1,0 @@
-ase==3.22.1
-AtomPacker==0.1.1
-numpy==1.26.3
-pyKVFinder==0.6.11
-pandas==2.2.0
-toml==0.10.2
