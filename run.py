@@ -17,22 +17,30 @@ for (
     c,  # Lattice constant c
     (s, pi, po, rd, vc),  # Cavity detection parameters
 ) in [
-    # Co: FCC a: 3.52 Å (previous run)
-    ["data/PCC-2a.pdb", "Co", "fcc", None, None, None, (0.6, 4.0, 12.0, 1.8, 200.0)],
-    # Pt: FCC a: 3.92 Å (previous run)
-    ["data/CIAC-121.pdb", "Pt", "fcc", None, None, None, (0.6, 3.3, 12.0, 1.8, 200.0)],
-    # Pd: FCC a: 3.89 Å (previous run)
-    ["data/MCT1.pdb", "Pd", "fcc", None, None, None, (0.6, 1.4, 12.0, 2.4, 200.0)],
-    # Pt: FCC a: 3.52 Å (new cage)
-    ["data/Cu-MOC.pdb", "Pt", "fcc", None, None, None, (0.6, 1.4, 12.0, 2.4, 200.0)],
-    # Ru: FCC (?) a: NA Å (new cage)
-    ["data/Cu-MOC.pdb", "Ru", "fcc", None, None, None, (0.6, 1.4, 12.0, 2.4, 200.0)],
+    # Co: FCC a: 3.5445 Å  # Ok
+    ["data/PCC-2a.mol2", "Co", "fcc", 3.5445, None, None, (0.6, 4, 12, 1.8, 200)],
+    # Co: HCP a: 2.5071 Å, c: 4.0694 Å  # Ok
+    ["data/PCC-2a.mol2", "Co", "hcp", 2.5071, None, 4.0694, (0.6, 4, 12, 1.8, 200)],
+    # Pt: FCC a: 3.9233 Å  # Ok
+    ["data/CIAC-121.mol2", "Pt", "fcc", 3.9233, None, None, (0.6, 3.3, 12, 1.8, 200)],
+    # Pd: FCC a: 3.8901 Å # Ok
+    ["data/MTC1.mol2", "Pd", "fcc", 3.8901, None, None, (0.6, 1.4, 12, 2.4, 200)],
+    # Pt: FCC a: 3.9233 Å (new cage)
+    ["data/Cu-MOC.mol2", "Pt", "fcc", 3.9233, None, None, (0.6, 2.4, 10.0, 4.6, 200.0)],
+    # Ru: HCP/Hexagonal (?) a: 2.7053 Å, c: 4.2814 Å (new cage)
+    ["data/Cu-MOC.mol2", "Ru", "hcp", 2.7053, None, 4.2814, (0.6, 2.4, 10.0, 4.6, 200.0)],
     # Pd: FCC (?) a: 3.89 Å (new cage)
-    ["data/PCC-T.pdb", "Pd", "fcc", None, None, None, (0.6, 1.4, 12.0, 1.2, 200.0)],
+    ["data/PCC-T.xyz", "Pd", "fcc", None, None, None, (0.6, 1.4, 12.0, 1.2, 200.0)],
     # Ag: FCC a: 4.09 Å (new cage)
-    ["data/OB4.pdb", "Ag", "fcc", None, None, None, (0.6, 1.4, 12.0, 2.4, 200.0)],
+    ["data/OB4.xyz", "Ag", "fcc", None, None, None, (0.6, 1.4, 12.0, 2.4, 200.0)],
     # Pd: FCC (?) a: 3.89 Å (new cage)
-    ["data/Phos-cage.pdb", "Pd", "fcc", None, None, None, (0.6, 1.4, 12.0, 2.4, 200.0)],
+    ["data/Phos-cage.mol2", "Pd", "fcc", None, None, None, (0.6, 1.4, 12, 2.4, 200)],
+    # Pd: FCC a: 4.08 Å (new cage)
+    ["data/PCC-1.xyz", "Au", "fcc", None, None, None, (0.6, 1.4, 12.0, 1.2, 200.0)],
+    # Pd: FCC a: 4.08 Å (new cage)
+    ["data/PCC-2.xyz", "Au", "fcc", None, None, None, (0.6, 1.4, 12.0, 1.2, 200.0)],
+    # Pd: FCC a: 4.08 Å (new cage)
+    ["data/PCC-3.xyz", "Au", "fcc", None, None, None, (0.6, 1.4, 12.0, 1.2, 200.0)],
 ]:
     # Get cage name and
     cage_name = os.path.basename(smc_file).strip(".pdb")
@@ -80,3 +88,5 @@ for (
 
 # Save summary to file
 summary.to_csv("results/summary.csv")
+
+# %%
