@@ -1,0 +1,7 @@
+TITLE     MDANALYSIS FRAME 0: Created by PDBWriter
+CRYST1    1.000    1.000    1.000  90.00  90.00  90.00 P 1           1
+ATOM      1  Pd  NC  X   1       0.433   7.072  13.773  1.00  0.00          PD  
+ATOM      2  Pd  NC  X   1       2.378   5.127   9.883  1.00  0.00          PD  
+ATOM      3  Pd  NC  X   1       2.378   7.072  11.828  1.00  0.00          PD  
+ATOM      4  Pd  NC  X   1       4.323   9.017  11.828  1.00  0.00          PD  
+END
