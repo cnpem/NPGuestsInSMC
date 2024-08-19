@@ -82,6 +82,8 @@ for (
         a=a,
         b=b,
         c=c,
+        clashing_tolerance=0.0,
+        optimize=True,
     )
 
     # Save experiment conditions

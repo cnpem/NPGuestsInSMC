@@ -17,7 +17,7 @@ sudo apt install python3 python3-pip
 
 ## Python requirements
 
-- [AtomPacker](https://github.com/jvsguerra/AtomPacker) (v0.2.0): a Python package for packing nanoparticle atoms into a supramolecular cage.
+- [AtomPacker](https://github.com/jvsguerra/AtomPacker) (v0.3.0): a Python package for packing nanoparticle atoms into a supramolecular cage.
 
 To install AtomPacker, run:
 
