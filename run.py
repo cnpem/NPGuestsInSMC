@@ -8,29 +8,31 @@ if not os.path.exists("results"):
     os.makedirs("results")
 
 RUNCONFIG = [
-    # Co: FCC a: 3.5445 Å  # Ok
+    # Co: FCC a: 3.5445 Å
     ["data/PCC-2a.mol2", "Co", "fcc", 3.5445, None, None, (0.6, 4, 12, 1.8, 200)],
-    # Co: HCP a: 2.5071 Å, c: 4.0694 Å  # Ok
+    # Co: HCP a: 2.5071 Å, c: 4.0694 Å
     ["data/PCC-2a.mol2", "Co", "hcp", 2.5071, None, 4.0694, (0.6, 4, 12, 1.8, 200)],
-    # Pt: FCC a: 3.9233 Å  # Ok
+    # Pt: FCC a: 3.9233 Å
     ["data/CIAC-121.mol2", "Pt", "fcc", 3.9233, None, None, (0.6, 3.3, 12, 1.8, 200)],
-    # Pd: FCC a: 3.8901 Å  # Ok
+    # Pd: FCC a: 3.8901 Å
     ["data/MTC1.mol2", "Pd", "fcc", 3.8901, None, None, (0.6, 1.4, 12, 2.4, 200)],
-    # Pt: FCC a: 3.9233 Å  # Ok
+    # Pt: FCC a: 3.9233 Å
     ["data/Cu-MOC.mol2", "Pt", "fcc", 3.9233, None, None, (0.6, 1.4, 12, 3.6, 200)],
-    # Ru: HCP a: 2.7053 Å, c: 4.2814 Å  # Ok
+    # Ru: HCP a: 2.7053 Å, c: 4.2814 Å
     ["data/Cu-MOC.mol2", "Ru", "hcp", 2.7053, None, 4.2814, (0.6, 1.4, 12, 3.6, 200)],
-    # Pd: FCC a: 3.8901 Å  # Ok
+    # Pd: FCC a: 3.8901 Å
     ["data/PIC-T.xyz", "Pd", "fcc", 3.8901, None, None, (0.6, 1.4, 12, 1.2, 200)],
-    # Ag: FCC a: 4.0861 Å  # Ok | probe_out can be 50
+    # Ag: FCC a: 4.0861 Å
     ["data/OB4r.xyz", "Ag", "fcc", 4.0861, None, None, (0.6, 1.4, 12, 2.4, 200)],
-    # Pd: FCC a: 3.8901 Å   # Ok
+    # Pd: FCC a: 3.8901 Å
     ["data/Phos-cage.mol2", "Pd", "fcc", 3.8901, None, None, (0.6, 1.4, 12, 1.8, 5)],
-    # Au: FCC a: 4.0784 Å  # Ok
+    # Pd: FCC a: 3.8901 Å
+    ["data/Phos-cage-decamer.mol2", "Pd", "fcc", 3.8901, None, None, (0.6, 2.3, 12.0, 2.4, 200.0)],
+    # Au: FCC a: 4.0784 Å
     ["data/PIC-1.xyz", "Au", "fcc", 4.0784, None, None, (0.6, 1.4, 12, 1.2, 200)],
-    # Au: FCC a: 4.0784 Å  # Ok
+    # Au: FCC a: 4.0784 Å
     ["data/PIC-2.xyz", "Au", "fcc", 4.0784, None, None, (0.6, 4, 18, 1.8, 200)],
-    # Au: FCC a: 4.0784 Å (new cage)
+    # Au: FCC a: 4.0784 Å
     ["data/PIC-3.xyz", "Au", "fcc", 4.0784, None, None, (0.6, 4, 30, 1.8, 200)],
 ]
 
@@ -51,7 +53,7 @@ for (
     (s, pi, po, rd, vc),  # Cavity detection parameters
 ) in RUNCONFIG:
     # Get cage name and
-    cage_name = os.path.basename(smc_file).split('.')[0]
+    cage_name = os.path.basename(smc_file).split(".")[0]
 
     # Create basedir to store the results
     if not os.path.exists(os.path.join("results", cage_name)):
@@ -87,18 +89,14 @@ for (
     )
 
     # Save experiment conditions
-    exp = f"{atom_type}({lattice_type}-{cage.cluster.lattice_constants})@{cage_name}".strip(" ")
+    exp = f"{atom_type}({lattice_type}-{cage.cluster.lattice_constants})@{cage_name}".strip(
+        " "
+    )
     conditions.append(exp)
 
     # Step 4: Save cavity and packed atoms
     cage.cavity.save(f"results/{cage_name}/cavity.pdb")
-    cage.cluster.save(
-        os.path.join(
-            "results", 
-            cage_name, 
-            f"{exp}.pdb"
-        )
-    )
+    cage.cluster.save(os.path.join("results", cage_name, f"{exp}.pdb"))
 
     # Step 5: Save summary
     summary = pandas.concat([summary, cage.cluster.summary], axis=1)
