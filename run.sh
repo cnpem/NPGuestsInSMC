@@ -3,10 +3,10 @@
 #SBATCH --output=logs/job_%A_%a.log
 #SBATCH --error=logs/job_%A_%a.log
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8
+#SBATCH --cpus-per-task=32
 #SBATCH --partition=lbc
 #SBATCH --mem-per-cpu=2GB
-#SBATCH --array=0-14
+#SBATCH --array=0-13
 
 source .venv/bin/activate
 srun uv run main.py --index $SLURM_ARRAY_TASK_ID --verbose
