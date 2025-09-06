@@ -34,7 +34,7 @@
         "filename": "data/CIAC-121.mol2",
         "packing": {
             "atom": "Pt",
-            "lattice": "3.9233",
+            "lattice": "fcc",
             "a": 3.9242
         },
         "cavity_detection": {
