@@ -106,11 +106,11 @@ def run(condition: str, config: dict, verbose: bool = False) -> None:
 
     # Pack nanocluster inside the cavity
     cage.pack(
-        atom_type=config["packing"]["atom_type"],
+        atom_type=config["packing"]["atom"],
         lattice_type=config["packing"]["lattice"],
-        a=config["packing"]["a"].get("clashing_tolerance", None),
-        b=config["packing"]["b"].get("clashing_tolerance", None),
-        c=config["packing"]["c"].get("clashing_tolerance", None),
+        a=config["packing"].get("a", None),
+        b=config["packing"].get("b", None),
+        c=config["packing"].get("c", None),
         clashing_tolerance=config["packing"].get("clashing_tolerance", 0.0),
         angles=numpy.arange(-75, 90, 25),
         translations=numpy.arange(-0.25, 0.26, 0.05),
