@@ -5,11 +5,15 @@
 
 This repository contains code and data for the project Nano-Particle Guests in Supramolecular Cages (NPGuestInSMC) analysis.
 
-The project investigates the encapsulation of nanoparticles within supramolecular cages using computational approaches to predict and validate nanoparticle sizes against experimental data. Specifically, it explores a collection of supramolecular cages hosting nanoparticle (NP) guests, supported by experimental measurements of NP sizes. The study involves:
+The project investigates the encapsulation of nanoparticles within supramolecular cages using computational approaches to predict and validate nanoparticle sizes against experimental data. Specifically, it explores a collection of supramolecular cages hosting nanoparticle (NP) guests, supported by experimental measurements of NP sizes.
 
-- Detecting and characterizing cavities in supramolecular cages, using the [pyKVFinder](https://pypi.org/project/pyKVFinder/) package;
-- Fitting nanoparticles within supramolecular cages and characterizing their properties, using AtomPacker  (`>=v0.5.0`);
+For each supramolecular cage (`data/*`), the study involves:
+
+- Detecting and characterizing cavities in supramolecular cages, using the [pyKVFinder](https://pypi.org/project/pyKVFinder/) (`>=v0.8.0`) package;
+- Fitting [nanoclusters](https://wiki.fysik.dtu.dk/ase/ase/cluster/cluster.html) within supramolecular cages and characterizing their properties, using [AtomPacker](https://pypi.org/project/AtomPacker/) (`>=v0.5.0`) package;
 - Comparing computational predictions with experimental data.
+
+For further details on the methodology, please to the detailed report provided in `docs/report.pdf`.
 
 ## Requirements
 
@@ -26,12 +30,6 @@ To perform the analysis, run:
 ```bash
 uv run main.py
 ```
-
-## Methodology
-
-For each supramolecular cage (`data/*`), we first detect and characterize its cavity using the [pyKVFinder](https://pypi.org/project/pyKVFinder/) package. The characterization includes the cavity volume, surface area, cavity depth, and cavity openings. Afterwards, we build [nanoclusters](https://wiki.fysik.dtu.dk/ase/ase/cluster/cluster.html), using [ASE](https://wiki.fysik.dtu.dk/ase/) package, and fit them within the detected cavity, using the [AtomPacker](https://pypi.org/project/AtomPacker/) package. The atom type is specified along with the lattice type (i.e., fcc, bcc, sc, or hcp).
-
-For further details on the methodology, please to the detailed report provided in `docs/report.pdf`.
 
 ## Citation
 
