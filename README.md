@@ -31,6 +31,12 @@ To perform the analysis, run:
 uv run main.py --all --verbose
 ```
 
+To perform the analysis for a specific condition, run:
+
+```bash
+uv run main.py --index <condition_index> --verbose
+```
+
 ## Citation
 
 - Guerra, J. V. S., Ribeiro-Filho, H. V., Jara, G. E., Bortot, L. O., Pereira, J. G. C., & Lopes-de-Oliveira, P. S. (2021). pyKVFinder: an efficient and integrable Python package for biomolecular cavity detection and characterization in data science. BMC bioinformatics, 22(1), 607. https://doi.org/10.1186/s12859-021-04519-4.
