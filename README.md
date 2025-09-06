@@ -28,7 +28,7 @@ uv sync
 To perform the analysis, run:
 
 ```bash
-uv run main.py
+uv run main.py --all --verbose
 ```
 
 ## Citation

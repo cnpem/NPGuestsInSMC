@@ -1,0 +1,215 @@
+{
+    "PCC-2a-Co-fcc": {
+        "filename": "data/PCC-2a.mol2",
+        "packing": {
+            "atom": "Co",
+            "lattice": "fcc",
+            "a": 3.5445
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 8.0,
+            "removal_distance": 1.5,
+            "volume_cutoff": 200.0
+        }
+    },
+    "PCC-2a-Co-hcp": {
+        "filename": "data/PCC-2a.mol2",
+        "packing": {
+            "atom": "Co",
+            "lattice": "hcp",
+            "a": 2.5071,
+            "c": 4.0694
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 8.0,
+            "removal_distance": 1.5,
+            "volume_cutoff": 200.0
+        }
+    },
+    "CIAC-121-Pt-fcc": {
+        "filename": "data/CIAC-121.mol2",
+        "packing": {
+            "atom": "Pt",
+            "lattice": "3.9233",
+            "a": 3.9242
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 3.0,
+            "probe_out": 8.0,
+            "removal_distance": 1.5,
+            "volume_cutoff": 200.0
+        }
+    },
+    "CIAC-121-Pt-hcp": {
+        "filename": "data/CIAC-121.mol2",
+        "packing": {
+            "atom": "Pt",
+            "lattice": "hcp",
+            "a": 2.89,
+            "c": 4.32
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 3.0,
+            "probe_out": 8.0,
+            "removal_distance": 1.5,
+            "volume_cutoff": 200.0
+        }
+    },
+    "MTC1-Pd-fcc": {
+        "filename": "data/MTC1.mol2",
+        "packing": {
+            "atom": "Pd",
+            "lattice": "fcc",
+            "a": 3.8901
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 2.5,
+            "probe_out": 12.0,
+            "removal_distance": 2.4,
+            "volume_cutoff": 200.0
+        }
+    },
+    "Cu-MOC-Pt-fcc": {
+        "filename": "data/Cu-MOC.mol2",
+        "packing": {
+            "atom": "Pt",
+            "lattice": "fcc",
+            "a": 3.9233
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 12.0,
+            "removal_distance": 3.6,
+            "volume_cutoff": 200.0
+        }
+    },
+    "Cu-MOC-Ru-hcp": {
+        "filename": "data/Cu-MOC.mol2",
+        "packing": {
+            "atom": "Ru",
+            "lattice": "hcp",
+            "a": 2.7053,
+            "c": 4.2814
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 12.0,
+            "removal_distance": 3.6,
+            "volume_cutoff": 200.0
+        }
+    },
+    "PIC-T-Pd-fcc": {
+        "filename": "data/PIC-T.xyz",
+        "packing": {
+            "atom": "Pd",
+            "lattice": "fcc",
+            "a": 3.8901
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 12.0,
+            "removal_distance": 1.2,
+            "volume_cutoff": 200.0
+        }
+    },
+    "OB4r-Ag-fcc": {
+        "filename": "data/OB4r.xyz",
+        "packing": {
+            "atom": "Ag",
+            "lattice": "fcc",
+            "a": 4.0861
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 12.0,
+            "removal_distance": 2.4,
+            "volume_cutoff": 200.0
+        }
+    },
+    "Phos-cage-Pd-fcc": {
+        "filename": "data/Phos-cage.mol2",
+        "packing": {
+            "atom": "Pd",
+            "lattice": "fcc",
+            "a": 3.8901
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 12.0,
+            "removal_distance": 1.8,
+            "volume_cutoff": 200.0
+        }
+    },
+    "Phos-cage-decamer-Pd-fcc": {
+        "filename": "data/Phos-cage-decamer.mol2",
+        "packing": {
+            "atom": "Pd",
+            "lattice": "fcc",
+            "a": 3.8901
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 2.3,
+            "probe_out": 12.0,
+            "removal_distance": 1.2,
+            "volume_cutoff": 200.0
+        }
+    },
+    "PIC-1-Au-fcc": {
+        "filename": "data/PIC-1.xyz",
+        "packing": {
+            "atom": "Au",
+            "lattice": "fcc",
+            "a": 4.0784
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 1.4,
+            "probe_out": 12.0,
+            "removal_distance": 1.2,
+            "volume_cutoff": 200.0
+        }
+    },
+    "PIC-2-Au-fcc": {
+        "filename": "data/PIC-2.xyz",
+        "packing": {
+            "atom": "Au",
+            "lattice": "fcc",
+            "a": 4.0784
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 4.0,
+            "probe_out": 18.0,
+            "removal_distance": 1.8,
+            "volume_cutoff": 200.0
+        }
+    },
+    "PIC-3-Au-fcc": {
+        "filename": "data/PIC-3.xyz",
+        "packing": {
+            "atom": "Au",
+            "lattice": "fcc",
+            "a": 4.0784
+        },
+        "cavity_detection": {
+            "step": 0.25,
+            "probe_in": 4.0,
+            "probe_out": 30.0,
+            "removal_distance": 1.8,
+            "volume_cutoff": 200.0
+        }
+    }
+}
