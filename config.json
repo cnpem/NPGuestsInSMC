@@ -70,7 +70,7 @@
         },
         "cavity_detection": {
             "step": 0.25,
-            "probe_in": 2.5,
+            "probe_in": 1.4,
             "probe_out": 12.0,
             "removal_distance": 2.4,
             "volume_cutoff": 200.0
