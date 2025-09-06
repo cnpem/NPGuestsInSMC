@@ -86,7 +86,7 @@ def run(condition: str, config: dict, verbose: bool = False) -> None:
     )
 
     # Save cavity grid to file
-    cage.cavity.cage.cavity.save(os.path.join(f"results/{condition}", "cavity.pdb"))
+    cage.cavity.save(os.path.join(f"results/{condition}", "cavity.pdb"))
 
     # Show cavity volume
     if verbose:
