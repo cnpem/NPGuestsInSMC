@@ -133,14 +133,15 @@ def run(condition: str, config: dict, verbose: bool = False) -> None:
         print(cage.cluster.summary)
 
 def summarize() -> None:
-    """
-    Summarize all simulation results into a single CSV file after running multiple configurations."""
+    """Summarize all simulation results into a single CSV file after running multiple configurations."""
+    # Run for each condition in results directory
     for condition in os.listdir("results"):
         if not os.path.isdir(os.path.join("results", condition)):
             continue
 
         # Get the properties file
         properties_file = os.path.join("results", condition, "properties.csv")
+        # Check if run was performed and completed
         if not os.path.exists(properties_file):
             print(f"Warning: Properties file not found for condition '{condition}'. Skipping.")
             continue
@@ -169,3 +170,6 @@ if __name__ == "__main__":
     # Run simulations
     for condition in selected_conditions:
         run(condition, args.config[condition], args.verbose)
+    
+    # Summarize all results into a single file
+    summarize()
