@@ -1,9 +1,9 @@
 #!/bin/bash
-#SBATCH --job-name=NPGuestsInSMCs
+#SBATCH --job-name=NPGuestsInSMC
 #SBATCH --output=logs/job_%A_%a.log
 #SBATCH --error=logs/job_%A_%a.log
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=16
+#SBATCH --cpus-per-task=8
 #SBATCH --partition=lbc
 #SBATCH --mem-per-cpu=2GB
 #SBATCH --array=0-14

@@ -8,7 +8,40 @@ from src.utils import load_config
 
 
 def cli() -> argparse.Namespace:
-    """Command-line interface for running the packing simulations based on a configuration file."""
+    """
+    Command-line interface for running the packing simulations based on a
+    configuration file.
+
+    Returns
+    -------
+    argparse.Namespace
+        Parsed command-line arguments. Attributes include:
+        - all (bool): Whether to run all configurations.
+        - config (dict): Loaded configuration from the specified file.
+        - index (int): Index of the configuration to run.
+        - verbose (bool): Whether to print detailed information.
+
+    Raises
+    ------
+    ValueError
+        If both --all and --index are provided.
+    IndexError
+        If the provided index is out of range.
+
+    Notes
+    -----
+    The configuration file should be in JSON format and contain multiple
+    configurations for packing nanoparticles into supramolecular cages.
+    Each configuration should specify parameters such as the filename of the
+    cage structure, cavity detection settings, and packing settings.
+
+    Example usage:
+    -------------
+    uv run main.py --config config.json --index 0 --verbose
+    uv run main.py --config config.json --all
+    uv run main.py --index 2
+    uv run main.py --all --verbose
+    """
     parser = argparse.ArgumentParser(
         description="Pack nanoparticles into a given supramolecular cage in config.json."
     )
@@ -27,9 +60,7 @@ def cli() -> argparse.Namespace:
     parser.add_argument(
         "--index",
         type=int,
-        help=(
-            "Index of the config.json entry to run, starting from 0."
-        ),
+        help=("Index of the config.json entry to run, starting from 0."),
         default=-1,
     )
     parser.add_argument(
@@ -37,7 +68,7 @@ def cli() -> argparse.Namespace:
         action="store_true",
         help="Print detailed information about the selected configuration.",
     )
-    
+
     # Parse arguments
     args = parser.parse_args()
 
@@ -70,7 +101,7 @@ def run(condition: str, config: dict, verbose: bool = False) -> None:
     os.makedirs(f"results/{condition}", exist_ok=True)
     if verbose:
         print(f"Running simulation: {condition}")
-    
+
     # Load supramolecular cage structure
     cage = Cage()
     cage.load(config["filename"])
@@ -118,7 +149,13 @@ def run(condition: str, config: dict, verbose: bool = False) -> None:
         optdir=f"results/{condition}/optimization",
         verbose=verbose,
     )
-    
+
+    # Zip optimization folder and remove it to save space
+    os.system(
+        f"zip -r results/{condition}/optimization.zip results/{condition}/optimization"
+    )
+    os.system(f"rm -r results/{condition}/optimization")
+
     # Save the packed cluster to a file
     cage.cluster.save(os.path.join(f"results/{condition}", "cluster.pdb"))
 
@@ -132,8 +169,12 @@ def run(condition: str, config: dict, verbose: bool = False) -> None:
     if verbose:
         print(cage.cluster.summary)
 
+
 def summarize() -> None:
-    """Summarize all simulation results into a single CSV file after running multiple configurations."""
+    """
+    Summarize all simulation results into a single CSV file after running
+    multiple configurations.
+    """
     # Run for each condition in results directory
     for condition in os.listdir("results"):
         if not os.path.isdir(os.path.join("results", condition)):
@@ -143,9 +184,11 @@ def summarize() -> None:
         properties_file = os.path.join("results", condition, "properties.csv")
         # Check if run was performed and completed
         if not os.path.exists(properties_file):
-            print(f"Warning: Properties file not found for condition '{condition}'. Skipping.")
+            print(
+                f"Warning: Properties file not found for condition '{condition}'. Skipping."
+            )
             continue
-        
+
         # Read properties
         properties = pandas.read_csv(properties_file, index_col=0)
 
@@ -163,13 +206,13 @@ if __name__ == "__main__":
     # Parse command-line arguments
     args = cli()
     conditions = list(args.config.keys())
-    
+
     # Select conditions to run
     selected_conditions = conditions if args.all else [conditions[args.index]]
 
     # Run simulations
     for condition in selected_conditions:
         run(condition, args.config[condition], args.verbose)
-    
+
     # Summarize all results into a single file
     summarize()

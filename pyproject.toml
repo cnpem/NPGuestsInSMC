@@ -18,11 +18,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Processing",
     "Topic :: Scientific/Engineering :: Chemistry",
 ]
-dependencies = [
-    "atompacker>=0.5.0",
- "numpy>=2.2.6",
- "pandas>=2.3.2",
-]
+dependencies = ["atompacker>=0.5.0", "numpy>=2.2.6", "pandas>=2.3.2"]
 description = "The project investigates the encapsulation of nanoparticles within supramolecular cages using computational approaches to predict and validate nanoparticle sizes against experimental data. Specifically, it explores a collection of supramolecular cages hosting nanoparticle (NP) guests, supported by experimental measurements of NP sizes."
 keywords = [
     "atom packing",
@@ -40,7 +36,4 @@ requires-python = ">=3.13"
 homepage = "https://github.com/cnpem/NPGuestsInSMC"
 
 [dependency-groups]
-dev = [
-    "black>=25.1.0",
-    "flake8>=7.3.0",
-]
+dev = ["black>=25.1.0", "flake8>=7.3.0"]
