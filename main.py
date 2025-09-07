@@ -175,6 +175,7 @@ def summarize() -> None:
     Summarize all simulation results into a single CSV file after running
     multiple configurations.
     """
+    summary = pandas.DataFrame()
     # Run for each condition in results directory
     for condition in os.listdir("results"):
         if not os.path.isdir(os.path.join("results", condition)):
@@ -193,7 +194,7 @@ def summarize() -> None:
         properties = pandas.read_csv(properties_file, index_col=0)
 
         # Add condition as a prefix to the columns
-        properties.columns = [f"{condition}_{col}" for col in properties.columns]
+        properties.columns = [f"{condition}-{col}" for col in properties.columns]
 
         # Append to summary DataFrame
         summary = pandas.concat([summary, properties], axis=1)
