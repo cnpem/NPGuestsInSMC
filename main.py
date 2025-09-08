@@ -1,6 +1,7 @@
 import argparse
-import numpy
 import os
+
+import numpy
 import pandas
 from AtomPacker import Cage
 
@@ -147,6 +148,7 @@ def run(condition: str, config: dict, verbose: bool = False) -> None:
         translations=numpy.arange(-0.25, 0.26, 0.05),
         optsave=True,
         optdir=f"results/{condition}/optimization",
+        nthreads=int(os.environ.get("SLURM_CPUS_PER_TASK", os.cpu_count())),
         verbose=verbose,
     )
 

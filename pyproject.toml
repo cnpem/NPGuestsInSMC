@@ -2,38 +2,42 @@
 name = "NPGuestsInSMC"
 version = "0.3.0"
 authors = [
-    { name = "João V. S. Guerra", email = "joao.guerra@lnbio.cnpem.br" },
-    { name = "Gabriel E. Jara" },
-    { name = "Gyorgy Szalóki" },
+  {name = "João V. S. Guerra", email = "joao.guerra@lnbio.cnpem.br"},
+  {name = "Gabriel E. Jara"},
+  {name = "Gyorgy Szalóki"},
 ]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Intended Audience :: Science/Research",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.13",
-    "Programming Language :: Python :: 3 :: Only",
-    "Operating System :: Unix",
-    "Topic :: Scientific/Engineering :: Bio-Informatics",
-    "Topic :: Scientific/Engineering :: Image Processing",
-    "Topic :: Scientific/Engineering :: Chemistry",
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: Unix",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Image Processing",
+  "Topic :: Scientific/Engineering :: Chemistry",
 ]
 dependencies = ["atompacker>=0.5.1", "numpy>=2.2.6", "pandas>=2.3.2"]
 description = "The project investigates the encapsulation of nanoparticles within supramolecular cages using computational approaches to predict and validate nanoparticle sizes against experimental data. Specifically, it explores a collection of supramolecular cages hosting nanoparticle (NP) guests, supported by experimental measurements of NP sizes."
 keywords = [
-    "atom packing",
-    "cavity characterization",
-    "cavity detection",
-    "computational chemistry",
-    "nanoparticles",
-    "supramolecular cages",
+  "atom packing",
+  "cavity characterization",
+  "cavity detection",
+  "computational chemistry",
+  "nanoparticles",
+  "supramolecular cages",
 ]
-license = { file = "LICENSE" }
-readme = { file = "README.md", content-type = "text/markdown" }
+license = {file = "LICENSE"}
+readme = {file = "README.md", content-type = "text/markdown"}
 requires-python = ">=3.13"
 
 [project.urls]
 homepage = "https://github.com/cnpem/NPGuestsInSMC"
 
 [dependency-groups]
-dev = ["black>=25.1.0", "flake8>=7.3.0"]
+dev = [
+  "black>=25.1.0",
+  "flake8>=7.3.0",
+  "isort>=6.0.1",
+]

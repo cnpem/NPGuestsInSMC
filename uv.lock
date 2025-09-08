@@ -4,21 +4,21 @@ requires-python = ">=3.13"
 
 [[package]]
 name = "ase"
-version = "3.25.0"
+version = "3.26.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "scipy" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e8/a1/5735ced2f159979f5b27c4083126b7796a5750cee6f027864e59818a5b76/ase-3.25.0.tar.gz", hash = "sha256:374cf8ca9fe588f05d6e856da3c9c17ef262dc968027b231d449334140c962c2", size = 2400055, upload-time = "2025-04-11T17:14:39.975Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/30/33/2ffa44950267450f6a5cdb711c68e12d0d72d626e246e5897e3bada7bac6/ase-3.26.0.tar.gz", hash = "sha256:a071a355775b0a8062d23e9266e9d811b19d9f6d9ec5215e8032f7d93dc65075", size = 2405567, upload-time = "2025-08-12T13:06:55.589Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/07/f5/007d993fcf3b051acb304d5402e0bd103fd20816b47dee9531bdbfb3aa0c/ase-3.25.0-py3-none-any.whl", hash = "sha256:f9a5295e1154da355af04726d001fa76a311c076616d98e49cd9f34fc3afe188", size = 2951559, upload-time = "2025-04-11T17:14:37.617Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/f0/6e52d797bee63530f4b778cb4cbb3a01970f104197c364a8ff51bc9f5a21/ase-3.26.0-py3-none-any.whl", hash = "sha256:77fd0e609bd3868006d4bb3bb95cdc4081d9e292ac84f6c9fb564b5751d2689e", size = 2946787, upload-time = "2025-08-12T13:06:53.316Z" },
 ]
 
 [[package]]
 name = "atompacker"
-version = "0.5.0"
+version = "0.5.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ase" },
@@ -31,9 +31,9 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/14/e0/db697566fd21a8d3209af31082dd59db657963e9f28de8dfc70d63e30486/atompacker-0.5.0.tar.gz", hash = "sha256:ac5ce926155964b3810d8e4cef1aaf0cec7aff7a9606b5c7775b0c680b84d902", size = 67350, upload-time = "2025-08-14T20:35:50.751Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/98/bb/e601cf2f0476303f3ddef8124011af6a5909cda1f261a543d449c263d79c/atompacker-0.5.1.tar.gz", hash = "sha256:65adacd0b69e2349b7750b725a68e046e78ab55528c0e2860a5f418b6fae9989", size = 67397, upload-time = "2025-09-07T14:31:40.674Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5c/d5/6ea9cb67594cce8439517117fbf50643fb97ed6a841d074701646b22d274/atompacker-0.5.0-py3-none-any.whl", hash = "sha256:d082d1caf2696575ff0c14fa160d5ba8939d4188c32909cd73338dd10a6be89c", size = 61331, upload-time = "2025-08-14T20:35:49.479Z" },
+    { url = "https://files.pythonhosted.org/packages/19/ce/d91ffe76e02b5a198f26a5b8e89c85fc565d3169b6816f5c7997ed821081/atompacker-0.5.1-py3-none-any.whl", hash = "sha256:68b839ca1981ded01fb7debb96bded3bb14f29c9a38f638f08aea796ffb488a1", size = 61361, upload-time = "2025-09-07T14:31:39.67Z" },
 ]
 
 [[package]]
@@ -227,6 +227,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/da/8b/e273fb4b3bb3d6c31b6387b34c602d96c407f535f2c58b17512f8b5a2746/GridDataFormats-1.0.2.tar.gz", hash = "sha256:b93cf7f36fce33dbc428026f26dba560d5c7ba2387caca495bad920f90094502", size = 2158614, upload-time = "2023-10-21T21:47:43.113Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/89/ab/9cae972ca177f7c64017f4b76f3780c832da52737b95c3e39ed0701af7a7/GridDataFormats-1.0.2-py3-none-any.whl", hash = "sha256:4562bb2da9a064a8e6640e5fb853e204c8f32f6403651703f6b0ef58a009054c", size = 2140075, upload-time = "2023-10-21T21:47:40.967Z" },
+]
+
+[[package]]
+name = "isort"
+version = "6.0.1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/b8/21/1e2a441f74a653a144224d7d21afe8f4169e6c7c20bb13aec3a2dc3815e0/isort-6.0.1.tar.gz", hash = "sha256:1cb5df28dfbc742e490c5e41bad6da41b805b0a8be7bc93cd0fb2a8a890ac450", size = 821955, upload-time = "2025-02-26T21:13:16.955Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c1/11/114d0a5f4dabbdcedc1125dee0888514c3c3b16d3e9facad87ed96fad97c/isort-6.0.1-py3-none-any.whl", hash = "sha256:2dc5d7f65c9678d94c88dfc29161a320eec67328bc97aad576874cb4be1e9615", size = 94186, upload-time = "2025-02-26T21:13:14.911Z" },
 ]
 
 [[package]]
@@ -461,11 +470,12 @@ dependencies = [
 dev = [
     { name = "black" },
     { name = "flake8" },
+    { name = "isort" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "atompacker", specifier = ">=0.5.0" },
+    { name = "atompacker", specifier = ">=0.5.1" },
     { name = "numpy", specifier = ">=2.2.6" },
     { name = "pandas", specifier = ">=2.3.2" },
 ]
@@ -474,6 +484,7 @@ requires-dist = [
 dev = [
     { name = "black", specifier = ">=25.1.0" },
     { name = "flake8", specifier = ">=7.3.0" },
+    { name = "isort", specifier = ">=6.0.1" },
 ]
 
 [[package]]

@@ -1,7 +1,7 @@
 # <ins>N</ins>ano-<ins>P</ins>article <ins>Guests</ins> <ins>in</ins> <ins>S</ins>upra<ins>M</ins>olecular <ins>C</ins>ages analysis
 
-![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/jvsguerra/NPGuestsInSMC)
-![GitHub](https://img.shields.io/github/license/jvsguerra/NPGuestsInSMC)
+![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/cnpem/NPGuestsInSMC)
+![GitHub](https://img.shields.io/github/license/cnpem/NPGuestsInSMC)
 
 This repository contains code and data for the project Nano-Particle Guests in Supramolecular Cages (NPGuestInSMC) analysis.
 
@@ -25,6 +25,8 @@ To install the required dependencies, run:
 uv sync
 ```
 
+## Usage
+
 To perform the analysis, run:
 
 ```bash
@@ -39,10 +41,10 @@ uv run main.py --index <condition_index> --verbose
 
 ## Citation
 
-- Guerra, J. V. S., Ribeiro-Filho, H. V., Jara, G. E., Bortot, L. O., Pereira, J. G. C., & Lopes-de-Oliveira, P. S. (2021). pyKVFinder: an efficient and integrable Python package for biomolecular cavity detection and characterization in data science. BMC bioinformatics, 22(1), 607. https://doi.org/10.1186/s12859-021-04519-4.
+- Guerra, J. V. S., Ribeiro-Filho, H. V., Jara, G. E., Bortot, L. O., Pereira, J. G. C., & Lopes-de-Oliveira, P. S. (2021). pyKVFinder: an efficient and integrable Python package for biomolecular cavity detection and characterization in data science. BMC bioinformatics, 22(1), 607. <https://doi.org/10.1186/s12859-021-04519-4>.
 
 - (manuscript in preparation) Guerra, J. V. S., Jara, G. E. & Szalóki, G. (2025) Modellization of confined nanoparticles.
 
 ## License
 
-The software is licensed under the terms of the MIT License and is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the MIT License for more details.
+The software is licensed under the terms of the GNU General Public License version 3 (GPL3) and is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

@@ -8,5 +8,4 @@
 #SBATCH --mem-per-cpu=5GB
 #SBATCH --array=0-13
 
-source .venv/bin/activate
 srun uv run main.py --index $SLURM_ARRAY_TASK_ID --verbose
