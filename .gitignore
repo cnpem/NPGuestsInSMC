@@ -1,4 +1,5 @@
 # Files to ignore
+results/*/optimization.csv
 results/*/optimization/
 results/*/optimization.zip
 
