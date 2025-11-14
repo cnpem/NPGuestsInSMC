@@ -158,6 +158,51 @@
 
 Supramolecular cages (\eg, coordination cages \cite{np1,np2}, organic molecular cages \cite{np3,np4,np6}, and cryptands \cite{np5}) offer tunable pore sizes and controllable pore environments, making them ideal candidates for acting as functional molecular microreactors or encapsulating various \acp{NP} with enhanced catalytic properties. The presence of heteroatom donors on the framework effectively prevents the aggregation and migration of catalytically active nanoparticles in the solid state. This property renders the \acp{NP}@cages composite catalysts highly active and reusable. % In this report, we delve into the exploration of ultrafine nanoparticles encapsulated within six distinct supramolecular cages (Figure \ref{fig:smcs}), each demonstrating unique characteristics and functionalities.
 
+\section{Methodology}
+
+AtomPacker is an open-source (GLP 3.0) Python package designed for modeling the encapsulation of nanoclusters within supramolecular cages. The workflow consists of:
+
+(1) detecting cavities in molecular structures;
+(2) identifying cavity openings;
+(3) packing nanoclusters into these cavities;
+(4) characterizing the clusters (e.g., diameters, number of atoms); and
+(5) exporting the structures of cavities, openings, and clusters. 
+
+AtomPacker is available at \url{https://pypi.org/project/AtomPacker}, and the source code can be found at \url{https://github.com/cnpem/AtomPacker}.
+
+The package is organized into four main object-oriented classes (Supplementary Figure 1): Cage, Cavity, Openings, and Cluster. The Cage class represents the supramolecular cage, the Cavity class represents the internal cavity of the cage, the Openings class represents the openings of the cavity, and the Cluster class represents the nanocluster of atoms to be encapsulated. For efficient visualization, AtomPacker uses plotly.express \cite{plotly}, helping users quickly inspect each step of the workflow. 
+
+\subsection{Cage loading}
+
+Molecular structures of supramolecular cages are usually provided in standard formats such as PDB, XYZ, MMCIF, or MOL2, which can be loaded in Cage objects. The package uses MDAnalysis \cite{mda} and biopython \cite{biopython} to read these file formats into a custom Universe object from MDAnalysis, enabling all the functionalities of MDAnalysis for single-frame structures. A preview of the molecular structure can be generated using plotly.express.scatter_3d for a quick visual inspection (Supplementary Figure 2A).
+
+\subsection{Cavity detection}
+
+Cavities are identified using the grid-and-sphere-based algorithm implemented in the pyKVFinder package \cite{parKVFinder,pyKVFinder}. The algorithm employs a dual-probe method to scan the molecular structure within a regular 3D grid stored as an N-dimensional array (ndarray) \cite{numpy}. The dual-probe system defines two molecular surfaces with different accessibility levels, and the cavity is defined as the region where these surfaces do not overlap.
+
+The cavity detection parameters can be adjusted to accommodate the diverse morphologies and topologies of supramolecular cages. Users can modify parameters such as grid spacing (Å), Probe In size (Å), Probe Out size (Å), Removal Distance length (Å), and Volume cutoff (Å³) to optimize cavity detection for their specific structures. Users should carefully select these parameters to ensure accurate cavity detection. For further details, please refer to \cite{KVFinder,parKVFinder,pyKVFinder,KVFinder-web,jcim}.
+
+Detected cavities are stored in a Cavity object within the cage.cavity attribute. The cavity structure is represented as an MDAnalysis Universe (cage.cavity.universe), and its volume is stored in cage.cavity.volume (Å³). Cavity grids and coordinates can be accessed via cage.cavity.grid and cage.cavity.coordinates, respectively. A quick visual preview can be generated using plotly.express.scatter_3d (Supplementary Figure 2B).
+
+\subsection{Cavity openings}
+
+Characterizing the openings of supramolecular cages is essential for understanding how reactive intermediates are encapsulated and for guiding the rational design of cages with enhanced catalytic properties. Based on this, we implemented an algorithm to identify and characterize the openings of the detected cavities in pyKVFinder package (v0.8+) \cite{pyKVFinder}.
+
+The cavity grid, from pyKVFinder, identifies the grid point as cavity points (>=2), molecule points (0), and solvent points (-1). The algorithm identifies the cavity points that are adjacent to solvent points, which are considered cavity-solvent boundary points, following the structuring element's rank 3 and connectivity 1 relationship (Supplementary Figure 3). Then, a Depth-First Search (DFS) algorithm is applied to group the boundary points into different openings, considering a minimal number of points to define an opening, marking opening points with values ≥2. Openings smaller than a user-defined cutoff retain the value 1. 
+
+For each identified opening, the midpoint is calculated, and the largest sphere that can fit within the boundary is determined, defining the maximum atom size that can pass through the opening. The surface area of these boundary points is then calculated using the KVFinder area estimation methodology, defining the opening area \cite{parKVFinder}. 
+
+Detected openings are stored in a Openings object within the cage.cavity.openings attribute. The openings structure is represented as an MDAnalysis Universe (cage.cavity.openings.universe), and the number of detected openings is stored in cage.cavity.openings.nopenings. A quick visual preview can be generated using plotly.express.scatter_3d (Supplementary Figure 2C). For each openings, the surface area (Å²) and diameters (Å) are stored in cage.cavity.openings.area and cage.cavity.openings.diameters, respectively. The surface area of these boundary points is then calculated using the KVFinder area estimation methodology, defining the opening area \cite{parKVFinder}. The diameters are calculated as the circle with same area of the opening, i.e., $d = 2 \sqrt{area / \pi}$.
+
+\subsection{Nanocluster prediction}
+
+Nanoclusters are modeled assuming a lattice structure, which can be face-centered cubic (fcc), hexagonal close-packed (hcp), body-centered cubic (bcc), or simple cubic (sc). Lattices are generated using the Atomic Simulation Environment (ASE) package \cite{ase}. 
+
+Candidate atoms are iteratively placed within the cavity volume while enforcing steric constraints.
+
+The resulting \texttt{Cluster} object is characterized by structural descriptors such as number of atoms, cluster diameter, lattice constants, and cavity occupancy. Results can be exported in coordinate files (PDB/XYZ) and tabular formats (CSV/JSON), enabling further molecular simulations or statistical analyses.
+
+
 % \begin{figure}[h]
 %     \centering
 
