@@ -1,0 +1,258 @@
+\documentclass{article}
+
+\usepackage{arxiv} % Custom style for the template
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage[unicode]{hyperref}	    % hyperlinks
+\usepackage{url}	    % simple URL typesetting
+\usepackage{booktabs}	    % professional-quality tables
+\usepackage{amsfonts}	    % blackboard math symbols
+\usepackage{nicefrac}	    % compact symbols for 1/2, etc.
+\usepackage{microtype}	    % microtypography
+\usepackage{lipsum}	   % Can be removed after putting your text content
+
+% Para destacar partes do texto:
+\usepackage{xcolor}
+\usepackage{soul}
+
+% Para customizar os gráficos:
+\usepackage{float}
+\usepackage{graphicx}
+
+% Para adicionar o DOI
+\usepackage{doi}
+
+% Letras gregas (alfa, beta, gamma, etc) em modo texto:
+\usepackage[artemisia]{textgreek} % \textalpha, \textbeta, \textgamma, etc
+
+% Retira espaço extra obsoleto entre as frases.
+\frenchspacing
+
+% Para Multiple affiliations variant of author block
+\usepackage{authblk}
+\renewcommand\Authfont{\bfseries}
+\setlength{\affilsep}{0.5em}
+
+% Para trocar o estilo dos hyperlinks:
+\hypersetup{
+  % Metadata
+  pdftitle={AtomPacker: a Software for the Modellization of Confined
+      Nanoparticles},
+  pdfsubject={q-bio.NC, q-bio.QM},
+  pdfauthor={João V. S. Guerra, Gabriel E. Jara, José G. C. Pereira, Didier
+      Bourissou, Paulo S. Lopes-de-Oliveira, György Szalóki},
+  % pdfkeywords={First keyword, Second keyword, More},
+  % Colors
+  colorlinks   = true, % Colours links instead of ugly boxes
+  urlcolor     = blue, % Colour for external hyperlinks
+  linkcolor    = blue, % Colour of internal links
+  citecolor    = blue, % Colour of citations
+  linktocpage  = true, % Link only on page numbers
+}
+
+\title{AtomPacker: a Software for the Modellization of Confined Nanoparticles}
+
+% Box is needed for correct spacing with authblk
+\newbox{\orcid}\sbox{\orcid}{\includegraphics[scale=0.06]{images/orcid.pdf}}
+
+% Authors
+\author[1,*]{%
+  \href{https://orcid.org/0000-0002-6800-4425}{\usebox{\orcid}}\hspace{1mm}João V. S. Guerra
+}
+\author[1]{%
+  \href{https://orcid.org/0000-0002-5831-1392}{\usebox{\orcid}}\hspace{1mm}Gabriel E. Jara
+}
+\author[1]{%
+  \href{https://orcid.org/0000-0003-1041-0209}{\usebox{\orcid}}\hspace{1mm}José G. C. Pereira
+}
+\author[2]{%
+  \href{https://orcid.org/0000-0002-0249-1769}{\usebox{\orcid}}\hspace{1mm}Didier Bourissou
+}
+\author[1]{%
+  \href{https://orcid.org/0000-0002-1287-8019}{\usebox{\orcid}}\hspace{1mm}Paulo S. Lopes-de-Oliveira
+}
+\author[2,*]{%
+  \href{https://orcid.org/0000-0002-6950-9919}{\usebox{\orcid}}\hspace{1mm}György Szalóki
+}
+
+% Affiliations
+\affil[1]{Brazilian Biosciences National Laboratory, Brazilian Center for Research in Energy and Materials, Rua Giuseppe Máximo Scolfaro, 10000, Bosque das Palmeiras, Campinas, SP 13083-100, Brazil}
+\affil[2]{Laboratoire Hétérochimie Fondamentale et Appliquée (UMR CNRS 5069), Université de Toulouse, 118 Route de Narbonne, Toulouse 31062, Cedex 09,France}
+
+% Correspondence
+\affil[*]{%
+  To whom correspondence should be addressed: \href{mailto:joao.guerra@lnbio.cnpem.br}{joao.guerra@lnbio.cnpem.br}; \href{mailto:gyorgy.szaloki@univ-tlse3.fr}{gyorgy.szaloki@univ-tlse3.fr}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+
+\end{abstract}
+
+% keywords can be removed
+\keywords{Ultra-small nanoparticles \and Supramolecular cages \and Nanoparticle modellization}
+
+\section{Introduction}
+
+\section{Methodology}
+
+AtomPacker is an open-source (GLP 3.0) Python package designed for modeling the encapsulation of nanoclusters within supramolecular cages. Its workflow consists of: 
+
+\begin{enumerate}
+    \item{loading cage structural information};
+    \item{detecting cavities in molecular structures};
+    \item{identifying cavity openings};
+    \item{packing nanoclusters into these cavities}; and
+    \item{characterizing the nanoclusters (e.g., diameters, number of atoms)}.
+\end{enumerate}
+
+AtomPacker is available at \url{https://pypi.org/project/AtomPacker}, with source code hosted on GitHub (\url{https://github.com/cnpem/AtomPacker}), and the documentation is accessible at \url{https://cnpem.github.io/AtomPacker/}.
+
+The package is built around four core object-oriented classes (Supplementary Figure \ref{sfig:uml}): \texttt{Cage}, \texttt{Cavity}, \texttt{Openings}, and \texttt{Cluster}. The \texttt{Cage} class represents the supramolecular cage, the \texttt{Cavity} class represents the internal cavity of the cage, the \texttt{Openings} class describes the openings of the cavity, and the \texttt{Cluster} class represents the nanocluster encapsulated by the supramolecular cage. AtomPacker integrates \texttt{plotly.express} \cite{plotly} to provide fast 3D visualization at each stage of the workflow.
+
+\subsection{Cavity loading}
+
+Supramolecular cage structures are typically provided in standard molecular formats (PDB, XYZ, mmCIF, MOL2), all of which can be directly loaded into \texttt{Cage} objects. AtomPacker employs MDAnalysis \cite{mda1,mda2} and Biopython \cite{biopython} to parse these formats and represent them as an \texttt{MDAnalysis.Universe}, enabling full usage of MDAnalysis tools for single-frame structural analysis. A 3D preview of the loaded cage structure can be generated using \texttt{plotly.express.scatter\_3d} (\hl{Supplementary Figure 2A}).
+
+\subsection{Cavity detection}
+
+Cavities are detected using the grid-and-sphere-based algorithm implemented in pyKVFinder \cite{guerra2021}. The algorithm employs a dual-probe method to scan the molecular structure within a regular 3D grid stored as an N-dimensional array (\texttt{ndarray}) \cite{numpy}, generating two molecular surfaces with different accessibility levels. Regions where these surfaces do not overlap are defined as cavities. To ensure accurate characterization across the diverse topologies encountered in supramolecular cages, several critical detection parameters can be precisely tuned: 
+
+\begin{itemize}
+    \item Grid spacing (Å);
+    \item Probe In size (Å);
+    \item Probe Out size (Å);
+    \item Removal Distance length (Å); and
+    \item Volume cutoff (Å³).
+\end{itemize}
+
+Users must carefully select these parameters to ensure accurate cavity detection. For a comprehensive theoretical and implementation explanation, please refer to \cite{guerra2021,oliveira2014,guerra2020,guerra2023A,guerra2023B}.
+
+Detected cavities are stored in a \texttt{Cavity} object under \texttt{cage.cavity} attribute. The cavity structure is represented as an \texttt{MDAnalysis.Universe} (\texttt{cage.cavity.universe}), and its volume is stored in \texttt{cage.cavity.volume} (Å³). If multiple cavities are detected, the total volume will be calculated instead. Cavity grid and coordinates are accessible via \texttt{cage.cavity.grid} and \texttt{cage.cavity.coordinates}, respectively. A visualization of the cavity can be generated using \texttt{plotly.express.scatter\_3d} (\hl{Supplementary Figure 2B}). 
+
+\subsection{Cavity openings}
+
+Characterizing the openings of supramolecular cages is essential for understanding how reactive intermediates are encapsulated and for guiding the rational design of cages with enhanced catalytic properties. Based on this, we implemented an algorithm to identify and characterize the openings of the detected cavities in pyKVFinder package (\texttt{v0.8+}) \cite{guerra2021}.
+
+In pyKVFinder, the cavity grid identifies the grid point as cavity points ($\ge2$), molecule points ($0$), and solvent points ($-1$). The algorithm identifies the cavity points that are adjacent to solvent points, which are considered cavity-solvent boundary points, following the structuring element's rank 3 and connectivity 1 relationship (\hl{Supplementary Figure 3}). Then, the Depth-First Search (DFS) algorithm is applied to group the boundary points into different openings, considering a minimal number of points to define an opening, marking opening points with values $\ge2$. Openings smaller than a user-defined cutoff retain the value $1$.  
+
+For each identified opening, the midpoint is calculated, and the largest sphere that can fit within the boundary is determined, defining the maximum atom size that can pass through the opening. The surface area of these boundary points is then calculated using the KVFinder area estimation methodology, defining the opening area \cite{guerra2020}.
+
+Detected openings are stored in an \texttt{Openings} object within the \texttt{cage.cavity.openings} attribute. The openings structure is represented as an \texttt{MDAnalysis.Universe} (\texttt{cage.cavity.openings.universe}), and the number of detected openings is stored in \texttt{cage.cavity.openings.nopenings}. A quick visual preview can be generated using \texttt{plotly.express.scatter\_3d} (\hl{Supplementary Figure 2C}). For each opening, the surface area (Å²) and diameters (Å) are stored in \texttt{cage.cavity.openings.area} and \texttt{cage.cavity.openings.diameters}, respectively. The surface area of these boundary points is then calculated using the pyKVFinder area estimation methodology, defining the opening area \cite{guerra2020}. The diameters are calculated as the circle with same area of the opening, i.e., 
+
+\begin{equation}
+  d = 2 \sqrt{\frac{A}{\pi}} \label{eqn:openings}
+\end{equation}
+
+\subsection{Nanocluster packing and characterization}
+
+Nanoclusters are modeled assuming a standard crystallographic lattice structure, available in the Atomic Simulation Environment (ASE) package \cite{ase}, which can be face-centered cubic (fcc), hexagonal close-packed (hcp), body-centered cubic (bcc), or simple cubic (sc). The lattice type is specified along with the atom type (e.g., Au, Co, Pd, Pt), in which we encoded the lattice constants for different crystal systems provided by \cite{Martienssen2005}; however, users can input their own lattice constants.  
+
+Subsequently, the nanocluster is constructed in different directions (100, 010, 001), being placed on the center of an Oriented Bounding Box (OBB), based on the supramolecular cage coordinates. The OBB extents, combined with van der Waals radius of the nanocluster atom type, are used to estimate the maximum number of atomic layers that can be packed, thereby generating an initial cluster that fully covers the cavity's volume (1,2 times the size). Crucially, the geometric center of this initial cluster is aligned with the geometric center of the detected cavity volume to ensure optimal placement for subsequent growth. After superposing the nanocluster into the cavity, atoms outside the cavity are eliminated, based on their atomic center. So, if the center of the atom is inside the cavity, the atom is kept in the nanocluster. Further, atoms in the cluster that are clashing with the cage are filtered out.  Optionally, a minimum distance between cage and cluster atoms can be defined to avoid close contacts. (Minimum allowed distance (Å) between cluster and cage atoms.)
+
+User may want to optimize the packing of the nanocluster within the cavity by applying rotations and translations to the initial configuration. To apply an optimization algorithm to the packed cluster, set angles and translations. Translations should be a list or numpy array of angles in degrees, and translations should be a list or numpy array of translation values in Angstroms. In a trade-off between computational cost and sampling, the user can define the number of steps to sample these two parameters. Then, AtomPacker performs a grid-search optimization, varying 3 angles ($\phi, \theta, \psi$) and 3 translations ($x, y, z$), generating multiple configurations of the nanocluster within the cavity. For each configuration, the nanocluster properties are calculated, such as the maximum number of atoms (Eq. \ref{eqn:max-atoms}), the actual number of atoms, and the diameter of the nanocluster. The diameter of the nanocluster is calculated by three approaches: (1) the maximum distance between atoms in the lattice, (2) the diameter of a sphere with the same volume as the atoms, and (3) the averaged diameter calculated from the directions given by the defined surfaces (100, 010, and 001). Hence, the optimal cluster is defined as the configuration that maximizes volume diameter (\ref{eqn:volume-diameter}) and the number of atoms packed within the cavity.
+
+\subsubsection*{Shape-based diameter}
+
+Let the cluster center be
+\[
+\mathbf{c} = \frac{1}{N}\sum_{i=1}^{N} \mathbf{r}_i,
+\]
+and the shifted coordinates
+\[
+\mathbf{p}_i = \mathbf{r}_i - \mathbf{c}.
+\]
+
+For each surface direction \(s\), let
+\[
+\mathbf{n}_s = \mathrm{miller\_to\_direction}(s)
+\]
+be the corresponding unit vector.  
+The projection of each atom onto this direction is
+\[
+r_{i,s} = \mathbf{p}_i \cdot \mathbf{n}_s.
+\]
+
+The directional extent along \(s\) is
+\[
+d_s = \max_i (r_{i,s}) - \min_i (r_{i,s}).
+\]
+
+The shape-based diameter is then the average over all surface directions:
+\[
+D_{\text{shape}} = \frac{1}{|\mathcal{S}|} \sum_{s \in \mathcal{S}} d_s.
+\]
+
+
+\subsubsection*{Volume-based diameter}
+
+Let \(V_{\text{cell}} = \lvert \det(\mathbf{A}) \rvert\) be the volume of the lattice cell,
+\(N_{\text{cell}}\) the number of atoms in the atomic basis, and \(N\) the number
+of atoms in the cluster.  
+The effective volume per atom is
+\[
+V_{\text{atom}} = \frac{V_{\text{cell}}}{N_{\text{cell}}}.
+\]
+
+The total atomic volume is thus
+\[
+V = N \, V_{\text{atom}} = N \frac{V_{\text{cell}}}{N_{\text{cell}}}.
+\]
+
+The diameter of a sphere with this volume is
+\[
+D_{\text{volume}} =
+2\left( \frac{3V}{4\pi} \right)^{1/3}
+=
+2\left( \frac{3N V_{\text{cell}}}{4\pi N_{\text{cell}}} \right)^{1/3}.
+\]
+
+\bibliographystyle{ieeetr}
+\bibliography{article}	%%% Remove comment to use the external .bib file (using bibtex).
+%%% and comment out the ``thebibliography'' section.
+
+%%% Comment out this section when you \bibliography{references} is enabled.
+% \begin{thebibliography}{1}
+
+% \bibitem{kour2014real}
+% George Kour and Raid Saabne.
+% \newblock Real-time segmentation of on-line handwritten arabic script.
+% \newblock In {\em Frontiers in Handwriting Recognition (ICFHR), 2014 14th
+%   International Conference on}, pages 417--422. IEEE, 2014.
+
+% \bibitem{kour2014fast}
+% George Kour and Raid Saabne.
+% \newblock Fast classification of handwritten on-line arabic characters.
+% \newblock In {\em Soft Computing and Pattern Recognition (SoCPaR), 2014 6th
+%   International Conference of}, pages 312--318. IEEE, 2014.
+
+% \bibitem{hadash2018estimate}
+% Guy Hadash, Einat Kermany, Boaz Carmeli, Ofer Lavi, George Kour, and Alon
+%   Jacovi.
+% \newblock Estimate and replace: A novel approach to integrating deep neural
+%   networks with existing applications.
+% \newblock {\em arXiv preprint arXiv:1804.09028}, 2018.
+
+% \end{thebibliography}
+
+\clearpage\appendix
+
+\cleapage \section{Supplementary Information}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/uml-class-diagram.png}
+  \caption{AtomPacker UML Class Diagram (\texttt{Cage}, \texttt{Cavity}, \texttt{Openings}, \texttt{Cluster}).}
+  \label{sfig:uml}
+\end{figure}
+
+\end{document}
