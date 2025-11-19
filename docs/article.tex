@@ -116,100 +116,65 @@ The package is built around four core object-oriented classes (Supplementary Fig
 
 \subsection{Cavity loading}
 
-Supramolecular cage structures are typically provided in standard molecular formats (PDB, XYZ, mmCIF, MOL2), all of which can be directly loaded into \texttt{Cage} objects. AtomPacker employs MDAnalysis \cite{mda1,mda2} and Biopython \cite{biopython} to parse these formats and represent them as an \texttt{MDAnalysis.Universe}, enabling full usage of MDAnalysis tools for single-frame structural analysis. A 3D preview of the loaded cage structure can be generated using \texttt{plotly.express.scatter\_3d} (\hl{Supplementary Figure 2A}).
+Supramolecular cage structures are typically provided in standard molecular formats (PDB, XYZ, mmCIF, MOL2), all of which can be directly loaded into \texttt{Cage} objects. AtomPacker employs MDAnalysis \cite{mda1,mda2} and Biopython \cite{biopython} to parse these formats and represent them as an \texttt{MDAnalysis.Universe}, enabling full usage of MDAnalysis tools for single-frame structural analysis. A 3D preview of the loaded cage structure can be generated using \texttt{plotly.express.scatter\_3d} (Supplementary Figure \ref{sfig:3dviews}A).
 
 \subsection{Cavity detection}
 
 Cavities are detected using the grid-and-sphere-based algorithm implemented in pyKVFinder \cite{guerra2021}. The algorithm employs a dual-probe method to scan the molecular structure within a regular 3D grid stored as an N-dimensional array (\texttt{ndarray}) \cite{numpy}, generating two molecular surfaces with different accessibility levels. Regions where these surfaces do not overlap are defined as cavities. To ensure accurate characterization across the diverse topologies encountered in supramolecular cages, several critical detection parameters can be precisely tuned: 
 
 \begin{itemize}
-    \item Grid spacing (Å);
-    \item Probe In size (Å);
-    \item Probe Out size (Å);
-    \item Removal Distance length (Å); and
-    \item Volume cutoff (Å³).
+    \item Grid spacing (\texttt{step}; Å);
+    \item Probe In size (\texttt{probe\_in}; Å);
+    \item Probe Out size (\texttt{probe\_out}; Å);
+    \item Removal Distance length (\texttt{removal\_distance}; Å); and
+    \item Volume cutoff (\texttt{volume\_cutoff}; Å³).
 \end{itemize}
 
 Users must carefully select these parameters to ensure accurate cavity detection. For a comprehensive theoretical and implementation explanation, please refer to \cite{guerra2021,oliveira2014,guerra2020,guerra2023A,guerra2023B}.
 
-Detected cavities are stored in a \texttt{Cavity} object under \texttt{cage.cavity} attribute. The cavity structure is represented as an \texttt{MDAnalysis.Universe} (\texttt{cage.cavity.universe}), and its volume is stored in \texttt{cage.cavity.volume} (Å³). If multiple cavities are detected, the total volume will be calculated instead. Cavity grid and coordinates are accessible via \texttt{cage.cavity.grid} and \texttt{cage.cavity.coordinates}, respectively. A visualization of the cavity can be generated using \texttt{plotly.express.scatter\_3d} (\hl{Supplementary Figure 2B}). 
+Detected cavities are stored in a \texttt{Cavity} object under \texttt{cage.cavity} attribute. The cavity structure is represented as an \texttt{MDAnalysis.Universe} (\texttt{cage.cavity.universe}), and its volume is stored in \texttt{cage.cavity.volume} (Å³). If multiple cavities are detected, the total volume will be calculated instead. Cavity grid and coordinates are accessible via \texttt{cage.cavity.grid} and \texttt{cage.cavity.coordinates}, respectively. A visualization of the cavity can be generated using \texttt{plotly.express.scatter\_3d} (Supplementary Figure \ref{sfig:3dviews}B). 
 
 \subsection{Cavity openings}
 
 Characterizing the openings of supramolecular cages is essential for understanding how reactive intermediates are encapsulated and for guiding the rational design of cages with enhanced catalytic properties. Based on this, we implemented an algorithm to identify and characterize the openings of the detected cavities in pyKVFinder package (\texttt{v0.8+}) \cite{guerra2021}.
 
-In pyKVFinder, the cavity grid identifies the grid point as cavity points ($\ge2$), molecule points ($0$), and solvent points ($-1$). The algorithm identifies the cavity points that are adjacent to solvent points, which are considered cavity-solvent boundary points, following the structuring element's rank 3 and connectivity 1 relationship (\hl{Supplementary Figure 3}). Then, the Depth-First Search (DFS) algorithm is applied to group the boundary points into different openings, considering a minimal number of points to define an opening, marking opening points with values $\ge2$. Openings smaller than a user-defined cutoff retain the value $1$.  
+In pyKVFinder, grid points are classified as cavity points ($\ge 2$), molecule points ($0$), or solvent points ($-1$). Opening detection proceeds by identifying cavity points adjacent to solvent points under a rank-3 and connectivity-1 structuring element (Supplementary Figure \ref{sfig:structuring-elements}). These cavity-solvent boundary points are grouped using a Depth-First Search (DFS) to identify distinct openings. Openings containing fewer points than a user-defined cutoff (\texttt{openings\_cutoff}) are discarded and assigned a value of $0$, whereas valid openings are retained and marked with values $\ge 2$ in the \texttt{cage.cavity.openings.grid} attribute.
 
-For each identified opening, the midpoint is calculated, and the largest sphere that can fit within the boundary is determined, defining the maximum atom size that can pass through the opening. The surface area of these boundary points is then calculated using the KVFinder area estimation methodology, defining the opening area \cite{guerra2020}.
-
-Detected openings are stored in an \texttt{Openings} object within the \texttt{cage.cavity.openings} attribute. The openings structure is represented as an \texttt{MDAnalysis.Universe} (\texttt{cage.cavity.openings.universe}), and the number of detected openings is stored in \texttt{cage.cavity.openings.nopenings}. A quick visual preview can be generated using \texttt{plotly.express.scatter\_3d} (\hl{Supplementary Figure 2C}). For each opening, the surface area (Å²) and diameters (Å) are stored in \texttt{cage.cavity.openings.area} and \texttt{cage.cavity.openings.diameters}, respectively. The surface area of these boundary points is then calculated using the pyKVFinder area estimation methodology, defining the opening area \cite{guerra2020}. The diameters are calculated as the circle with same area of the opening, i.e., 
+For each opening, the surface area (Å²) is calculated using the area estimation methodology, introduced in parKVFinder \cite{guerra2020}, and stored in \texttt{cage.cavity.openings.area}. Furthermore, the corresponding opening diameter is obtained directly from the computed area, using the geometric relation in Eq. \ref{eqn:diameter}, and stored in \texttt{cage.cavity.openings.diameters}.
 
 \begin{equation}
-  d = 2 \sqrt{\frac{A}{\pi}} \label{eqn:openings}
+    D \colon (A) \mapsto D = 2 \sqrt{\frac{A}{\pi}} \label{eqn:diameter}
 \end{equation}
+
+\noindent where $D$ is the opening diameter and $A$ is the opening area.
+
+Detected openings are stored in the \texttt{Openings} object (\texttt{cage.cavity.openings}). The underlying structure is available as an \texttt{MDAnalysis.Universe}, and the number of openings is stored in \texttt{cage.cavity.openings.nopenings}. Opening areas and diameters are available in \texttt{cage.cavity.openings.area} and \texttt{cage.cavity.openings.diameters}. A visualization can be generated with \texttt{plotly.express.scatter\_3d} (Supplementary Figure \ref{sfig:3dviews}C).
 
 \subsection{Nanocluster packing and characterization}
 
-Nanoclusters are modeled assuming a standard crystallographic lattice structure, available in the Atomic Simulation Environment (ASE) package \cite{ase}, which can be face-centered cubic (fcc), hexagonal close-packed (hcp), body-centered cubic (bcc), or simple cubic (sc). The lattice type is specified along with the atom type (e.g., Au, Co, Pd, Pt), in which we encoded the lattice constants for different crystal systems provided by \cite{Martienssen2005}; however, users can input their own lattice constants.  
+Nanoclusters are constructed using standard crystallographic lattices available in the Atomic Simulation Environment (ASE) \cite{ase}, including fcc, hcp, bcc, and simple cubic structures. The user specifies both lattice type and atom element (e.g., Au, Pd, Pt, Co). Default lattice constants ($a$, $b$, $c$) are provided from \cite{Martienssen2005}, though custom values may be supplied.
 
-Subsequently, the nanocluster is constructed in different directions (100, 010, 001), being placed on the center of an Oriented Bounding Box (OBB), based on the supramolecular cage coordinates. The OBB extents, combined with van der Waals radius of the nanocluster atom type, are used to estimate the maximum number of atomic layers that can be packed, thereby generating an initial cluster that fully covers the cavity's volume (1,2 times the size). Crucially, the geometric center of this initial cluster is aligned with the geometric center of the detected cavity volume to ensure optimal placement for subsequent growth. After superposing the nanocluster into the cavity, atoms outside the cavity are eliminated, based on their atomic center. So, if the center of the atom is inside the cavity, the atom is kept in the nanocluster. Further, atoms in the cluster that are clashing with the cage are filtered out.  Optionally, a minimum distance between cage and cluster atoms can be defined to avoid close contacts. (Minimum allowed distance (Å) between cluster and cage atoms.)
+An initial nanocluster is generated along the (100), (010), and (001) directions and placed at the center of an oriented bounding box (OBB) defined by the cage geometry. The OBB extents and the van der Waals radius of the chosen atom type are used to estimate the maximum number of atomic layers required to cover the cavity volume (typically 1.2$\times$ the cavity dimensions). The geometric centers of the cavity and the initial nanocluster are then aligned to ensure optimal placement. Atoms whose centers fall outside the cavity volume are removed, and those sterically clashing with cage atoms can be filtered using a user-defined minimum distance threshold, by default set to $0$. This produces an initial nanocluster that conforms to the cavity shape.
 
-User may want to optimize the packing of the nanocluster within the cavity by applying rotations and translations to the initial configuration. To apply an optimization algorithm to the packed cluster, set angles and translations. Translations should be a list or numpy array of angles in degrees, and translations should be a list or numpy array of translation values in Angstroms. In a trade-off between computational cost and sampling, the user can define the number of steps to sample these two parameters. Then, AtomPacker performs a grid-search optimization, varying 3 angles ($\phi, \theta, \psi$) and 3 translations ($x, y, z$), generating multiple configurations of the nanocluster within the cavity. For each configuration, the nanocluster properties are calculated, such as the maximum number of atoms (Eq. \ref{eqn:max-atoms}), the actual number of atoms, and the diameter of the nanocluster. The diameter of the nanocluster is calculated by three approaches: (1) the maximum distance between atoms in the lattice, (2) the diameter of a sphere with the same volume as the atoms, and (3) the averaged diameter calculated from the directions given by the defined surfaces (100, 010, and 001). Hence, the optimal cluster is defined as the configuration that maximizes volume diameter (\ref{eqn:volume-diameter}) and the number of atoms packed within the cavity.
+Due to the sensitivity of sphere packing to the initial configuration, to optimize cluster placement, the user may optionally apply a grid-search over rotations and translations. AtomPacker samples rotations about the three Euler angles ($\phi$, $\theta$, $\psi$) and translations along x,y,z, generating multiple packed configurations. For each configuration, the following properties are computed: maximum number of atoms (\texttt{cage.cluster.maximum\_number\_of\_atoms}; Eq. \ref{eqn:max-atoms}), actual number of atoms packed (\texttt{cage.cluster.number\_of\_atoms}), and cluster diameter. 
 
-\subsubsection*{Shape-based diameter}
+\begin{equation}
+    N_{max} \colon (V_{cav}, R_a) \mapsto N_{max} = \left \lceil \frac{V_{cav}}{V_a} \right \rceil = \left \lceil \frac{V_{cav}}{\frac{4}{3}\pi R_a^3} \right \rceil, \label{eqn:max-atoms}
+\end{equation}
 
-Let the cluster center be
-\[
-\mathbf{c} = \frac{1}{N}\sum_{i=1}^{N} \mathbf{r}_i,
-\]
-and the shifted coordinates
-\[
-\mathbf{p}_i = \mathbf{r}_i - \mathbf{c}.
-\]
+\noindent where $V_{cav}$ is the cavity volume, $V_a$ is the volume of the metallic atom, $R_a$ is the radius of the metallic atom, and $\lceil \cdot \rceil$ is the ceiling function.
 
-For each surface direction \(s\), let
-\[
-\mathbf{n}_s = \mathrm{miller\_to\_direction}(s)
-\]
-be the corresponding unit vector.  
-The projection of each atom onto this direction is
-\[
-r_{i,s} = \mathbf{p}_i \cdot \mathbf{n}_s.
-\]
+The cluster diameter is calculated using three approaches: (1) maximum interatomic distance (Eq. \ref{eqn:maximum-diameter}), (2) volume-based diameter \cite{ase}, and (3) shape-based diameter \cite{ase}. The maximum diameter method (\texttt{cage.cluster.diameter("maximum")}) is defined as the maximum pairwise distance between all atoms in the cluster, as described in Eq. \ref{eqn:maximum-diameter}.
 
-The directional extent along \(s\) is
-\[
-d_s = \max_i (r_{i,s}) - \min_i (r_{i,s}).
-\]
+\begin{equation}
+    D_{\text{max}} \colon (\mathbf{r}_i \mathbf{r}_j) \mapsto D_{max} = \max_{i,j} \left\| \mathbf{r}_i - \mathbf{r}_j \right\|, \label{eqn:maximum-diameter}
+\end{equation}
 
-The shape-based diameter is then the average over all surface directions:
-\[
-D_{\text{shape}} = \frac{1}{|\mathcal{S}|} \sum_{s \in \mathcal{S}} d_s.
-\]
+\noindent where $\mathbf{r}_i$ and $\mathbf{r}_j$ are the position vectors of atoms $i$ and $j$, respectively, $\| \cdot \|$ denotes the Euclidean norm, and $D_{\text{max}}$ corresponds to the maximum pairwise interatomic distance within the nanocluster.
 
+The latter two methods are inherited from ASE \cite{ase} and are implemented as \texttt{cage.cluster.diameter("volume")} and \texttt{cage.cluster.diameter("shape")}, respectively. The volume-based diameter is calculated based on the total atomic volume, while the shape-based diameter is derived from the cluster's geometric extents along specified crystallographic directions.
 
-\subsubsection*{Volume-based diameter}
-
-Let \(V_{\text{cell}} = \lvert \det(\mathbf{A}) \rvert\) be the volume of the lattice cell,
-\(N_{\text{cell}}\) the number of atoms in the atomic basis, and \(N\) the number
-of atoms in the cluster.  
-The effective volume per atom is
-\[
-V_{\text{atom}} = \frac{V_{\text{cell}}}{N_{\text{cell}}}.
-\]
-
-The total atomic volume is thus
-\[
-V = N \, V_{\text{atom}} = N \frac{V_{\text{cell}}}{N_{\text{cell}}}.
-\]
-
-The diameter of a sphere with this volume is
-\[
-D_{\text{volume}} =
-2\left( \frac{3V}{4\pi} \right)^{1/3}
-=
-2\left( \frac{3N V_{\text{cell}}}{4\pi N_{\text{cell}}} \right)^{1/3}.
-\]
+The optimal packed nanocluster configuration is selected based on the volume-based diameter. Optionally, users can save all generated configurations and their characterizations to disk for further analysis. The packed nanocluster is stored in the \texttt{Cluster} object (\texttt{cage.cluster}), with its structure represented as an \texttt{MDAnalysis.Universe} (\texttt{cage.cluster.universe}). A 3D visualization can be generated using \texttt{plotly.express.scatter\_3d} (Supplementary Figure \ref{sfig:3dviews}D). A combined 3D preview of the cage, cavity, openings, and packed nanocluster is also available (Supplementary Figure \ref{sfig:3dviews}E). Finally, AtomPacker provides a concise summary of the packed nanocluster through the \texttt{summary} attribute as a \texttt{pandas.DataFrame} of the \texttt{Cluster} object, allowing users to quickly inspect key structural and geometric properties of the encapsulated cluster.
 
 \bibliographystyle{ieeetr}
 \bibliography{article}	%%% Remove comment to use the external .bib file (using bibtex).
@@ -248,11 +213,77 @@ D_{\text{volume}} =
 \renewcommand{\thetable}{S\arabic{table}}
 \setcounter{table}{0}
 
+% S1
 \begin{figure}[H]
   \centering
   \includegraphics[width=\textwidth]{images/uml-class-diagram.png}
   \caption{AtomPacker UML Class Diagram (\texttt{Cage}, \texttt{Cavity}, \texttt{Openings}, \texttt{Cluster}).}
   \label{sfig:uml}
+\end{figure}
+
+\clearpage
+
+% S2
+\begin{figure}[H]
+  \centering
+  
+  \begin{minipage}[t]{0.33\textwidth}
+    \centering
+    \textbf{(A)}\\
+    \includegraphics[width=\linewidth]{images/cage-preview.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\textwidth}
+    \centering
+    \textbf{(B)}\\
+    \includegraphics[width=\linewidth]{images/cavity-preview.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\textwidth}
+    \centering
+    \textbf{(C)}\\
+    \includegraphics[width=\linewidth]{images/openings-preview.png}
+  \end{minipage}
+
+  \vspace{1ex}
+
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \textbf{(D)}\\
+    \includegraphics[width=\linewidth]{images/cluster-preview.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \textbf{(E)}\\
+    \includegraphics[width=\linewidth]{images/combined-preview.png}
+  \end{minipage}
+
+  \caption{Preview of the ZOCXOH cage and its cavity, openings, and packed nanocluster. (A) 3D preview of the molecular structure of ZOCXOH cage (CCDC: 1892128) \cite{CCDC1892128}. (B) 3D preview of the detected cavity, colored by depth. (C) 3D preview of the detected openings in the detected cavity. (D) 3D preview of the packed nanocluster of Au atoms inside the supramolecular cage. (E) Combined 3D preview of the cage, cavity, openings, and packed nanocluster. Images generated with \texttt{plotly.express.scatter\_3d} \cite{plotly}.}
+  \label{sfig:3dviews}
+\end{figure}
+
+\clearpage
+
+% S3
+\begin{figure}[H]
+  \centering
+  
+  \begin{minipage}[t]{0.33\textwidth}
+    \centering
+    \texttt{Rank = 3}\\\texttt{Connectivity = 1}\\[0.5ex]
+    \includegraphics[width=\linewidth]{images/structuring-elements/r3c1.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\textwidth}
+    \centering
+    \texttt{Rank = 3}\\\texttt{Connectivity = 2}\\[0.5ex]
+    \includegraphics[width=\linewidth]{images/structuring-elements/r3c2.png}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.33\textwidth}
+    \centering
+    \texttt{Rank = 3}\\\texttt{Connectivity = 3}\\[0.5ex]
+    \includegraphics[width=\linewidth]{images/structuring-elements/r3c3.png}
+  \end{minipage}
+
+  \caption{Structuring elements for the cavity-solvent boundary filter.}
+  \label{sfig:structuring-elements}
 \end{figure}
 
 \end{document}
