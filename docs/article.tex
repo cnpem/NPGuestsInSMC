@@ -20,6 +20,9 @@
 \usepackage{float}
 \usepackage{graphicx}
 
+% Para listas com letras:
+\usepackage{enumitem}
+
 % Para adicionar o DOI
 \usepackage{doi}
 
@@ -112,7 +115,7 @@ Following an approach analogous to our previous work, AtomPacker was developed a
 
 AtomPacker is an open-source (GLP 3.0) Python package designed to model the encapsulation of nanoclusters (NCs) within supramolecular cages. Its workflow consists of: 
 
-\begin{enumerate}
+\begin{enumerate}[label=(\arabic*)]
     \item{loading cage structural information};
     \item{detecting cavities in molecular structures};
     \item{identifying cavity openings};
@@ -153,10 +156,10 @@ In pyKVFinder, grid points are classified as cavity points ($\ge 2$), molecule p
 For each detected opening, the surface area (Å²) is estimated following the parKVFinder methodology \cite{guerra2020} and stored in \texttt{cage.cavity.openings.area}. The corresponding opening diameter is computed directly from the area via:
 
 \begin{equation}
-    D \colon (A) \mapsto D = 2 \sqrt{\frac{A}{\pi}}, \label{eqn:diameter}
+    D_o \colon (A) \mapsto D_o = 2 \sqrt{\frac{A}{\pi}}, \label{eqn:diameter}
 \end{equation}
 
-\noindent where $D$ is the opening diameter and $A$ is the opening area.
+\noindent where $D_o$ is the opening diameter and $A$ is the opening area.
 
 Detected openings are stored in the \texttt{Openings} object (\texttt{cage.cavity.openings}). The underlying structure is available as an \texttt{MDAnalysis.Universe}, and the number of openings is stored in \texttt{cage.cavity.openings.nopenings}. Opening areas and diameters are available in \texttt{cage.cavity.openings.area} and \texttt{cage.cavity.openings.diameters}. A visualization can be generated with \texttt{plotly.express.scatter\_3d} (Supplementary Figure \ref{sfig:3dviews}C).
 
@@ -164,9 +167,7 @@ Detected openings are stored in the \texttt{Openings} object (\texttt{cage.cavit
 
 Nanoclusters are constructed using standard crystallographic lattices implemented in the Atomic Simulation Environment (ASE) \cite{ase}, including fcc, hcp, bcc, and sc structures. The user specifies both lattice type and atom element (e.g., Au, Pd, Pt, Co). Default lattice constants ($a$, $b$, $c$) are provided from \cite{Martienssen2005}, though custom values may be supplied.
 
-An initial nanocluster is generated along the (100), (010), and (001) directions and positioned at the geometric center of the oriented bounding box (OBB) defined by the cage coordinates. The OBB extents, together with the van der Waals radius of the selected atom type, are used to estimate the number of layers needed to cover the cavity volume (typically 1.2× the cavity dimensions). The cluster is then aligned to the cavity center, and atoms whose centers lie outside the cavity volume are removed. Steric clashes with cage atoms can optionally be filtered using a user-defined minimum distance.
-
-An initial nanocluster is generated along the (100), (010), and (001) directions and placed at the center of an oriented bounding box (OBB) defined by the cage geometry. The OBB extents, together with the van der Waals radius of the selected atom type, are used to estimate the number of layers needed to cover the cavity volume (typically 1.2$\times$ the cavity dimensions). he cluster is then aligned to the cavity center, and atoms whose centers lie outside the cavity volume are removed. Steric clashes with cage atoms can optionally be filtered using a user-defined minimum distance.
+An initial nanocluster is generated along the (100), (010), and (001) directions and placed at the center of an oriented bounding box (OBB) defined by the cage geometry. The OBB extents, together with the van der Waals radius of the selected atom type, are used to estimate the number of layers needed to cover the cavity volume (typically 1.2$\times$ the cavity dimensions). The cluster is then aligned to the cavity center, and atoms whose centers lie outside the cavity volume are removed. Steric clashes with cage atoms are subsequently filtered using a user-defined minimum distance, which is set to zero by default.
 
 To optimize nanocluster placement, AtomPacker can perform a grid search over rotations (Euler angles $\phi$, $\theta$, $\psi$) and translations in $x$, $y$, and $z$. For each generated configuration, several structural properties are computed: maximum number of atoms (\texttt{cage.cluster.maximum\_number\_of\_atoms}; Eq. \ref{eqn:max-atoms}), actual number of atoms packed (\texttt{cage.cluster.number\_of\_atoms}), and cluster diameter.
 
@@ -178,7 +179,15 @@ The theoretical maximum number of atoms within a cavity is estimated as:
 
 \noindent where $V_{cav}$ is the cavity volume, $V_a$ is the volume of the metallic atom, $R_a$ is the radius of the metallic atom, and $\lceil \cdot \rceil$ is the ceiling function.
 
-The cluster diameter is calculated using three approaches: (1) maximum interatomic distance (Eq. \ref{eqn:maximum-diameter}), (2) volume-based diameter \cite{ase}, and (3) shape-based diameter \cite{ase}. The maximum diameter method (\texttt{cage.cluster.diameter("maximum")}) is defined as the maximum pairwise distance between all atoms in the cluster, as described in Eq. \ref{eqn:maximum-diameter}.
+The cluster diameter is calculated using three approaches: 
+
+\begin{enumerate}[label=(\arabic*)]
+    \item maximum interatomic distance (Eq. \ref{eqn:maximum-diameter});
+    \item volume-based diameter \cite{ase}; and
+    \item shape-based diameter \cite{ase}.
+\end{enumerate}
+
+The maximum diameter method (\texttt{cage.cluster.diameter("maximum")}) is defined as the maximum pairwise distance between all atoms in the cluster, as described in Eq. \ref{eqn:maximum-diameter}.
 
 \begin{equation}
     D_{\text{max}} \colon (\mathbf{r}_i \mathbf{r}_j) \mapsto D_{max} = \max_{i,j} \left\| \mathbf{r}_i - \mathbf{r}_j \right\|, \label{eqn:maximum-diameter}
@@ -186,13 +195,25 @@ The cluster diameter is calculated using three approaches: (1) maximum interatom
 
 \noindent where $\mathbf{r}_i$ and $\mathbf{r}_j$ are the position vectors of atoms $i$ and $j$, respectively, $\| \cdot \|$ denotes the Euclidean norm, and $D_{\text{max}}$ corresponds to the maximum pairwise interatomic distance within the nanocluster.
 
-The latter two methods are inherited from ASE \cite{ase} and are implemented as \texttt{cage.cluster.diameter("volume")} and \texttt{cage.cluster.diameter("shape")}, respectively. The volume-based diameter is calculated based on the total atomic volume, while the shape-based diameter is derived from the cluster's geometric extents along specified crystallographic directions.
+The two latter methods are inherited from ASE \cite{ase} and are implemented as \texttt{cage.cluster.diameter("volume")} and \texttt{cage.cluster.diameter("shape")}, respectively. The volume-based diameter is calculated based on the total atomic volume, while the shape-based diameter is derived from the cluster's geometric extents along specified crystallographic directions.
 
 The optimal nanocluster configuration is selected based on the largest volume-based diameter. Users may optionally export all sampled configurations and their associated properties.
 
 The final packed nanocluster is stored in the \texttt{Cluster} object (\texttt{cage.cluster}). All structural data are represented as an \texttt{MDAnalysis.Universe}, and visualization can be generated via \texttt{plotly.express.scatter\_3d} (Supplementary Figures \ref{sfig:3dviews}D--E). AtomPacker also provides a concise summary of the final nanocluster as a \texttt{pandas.DataFrame} via the \texttt{summary} attribute, enabling rapid inspection of key geometric and structural descriptors.
 
 \section{Results and Discussion}
+
+We performed a comprehensive literature survey to identify suitable cage-confined ultra-small nanoparticles (uNP@Cage)\footnote{The notation \texttt{uNP@Cage} denotes a nanoparticle encapsulated within a supramolecular cage, where the symbol ``@'' is commonly used in supramolecular chemistry to indicate encapsulation.} for benchmarking AtomPacker. The selection criteria were: 
+
+\begin{enumerate}[label=(\arabic*)]
+    \item availability of supramolecular cage structures with three-dimensional Cartesian coordinates obtained from either computational modeling or X-ray crystallography;
+    \item experimentally determined uNP sizes measured by techniques such as TEM or DLS; and
+    \item sufficient experimental evidence of nanoparticle encapsulation, supported by heteronuclear and/or DOSY NMR, XPS, UV--Vis spectroscopy, gas adsorption/desorption analysis, or related methods.
+\end{enumerate}
+
+Following these criteria, we identified 10 systems suitable for evaluation (\hl{Figure~1}) and benchmarking of AtomPacker.
+
+\subsection{Data collection}
 
 \section{Conclusion}
 
