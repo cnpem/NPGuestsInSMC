@@ -98,6 +98,16 @@
 
 \section{Introduction}
 
+Particles in the 1--100 nm size range are generally referred to as nanoparticles (NPs). Nanoscale materials within this size regime exhibit distinct properties that set them apart from small atom clusters and bulk materials, offering wide applicability in catalysis, optics, electronics, and the synthesis of consumer products. These properties are profoundly dependent on particle dimensions; therefore, precise control over NP size and shape is essential for tuning performance. Small NPs are thermodynamically unstable and often undergo Ostwald ripening, leading to the formation of larger aggregates. To mitigate this, stabilizing agents such as CTAB (\hl{ACIE 2006}), BMIMBF$_4$ (\hl{Green~Chem.~2010}), and PVP (\hl{Chem.~Commun.~2009}) have traditionally been employed. 
+
+Confining NPs within the pores of inorganic supports (e.g., silica, titania) or nanoporous materials such as zeolites, MOFs, and COFs has emerged as a powerful strategy to physically isolate NPs and precisely tailor their size (\hl{Chem.~Rev.~2021, Yin}). In this context, the encapsulation of NPs within supramolecular cages has recently been investigated as well (\hl{Chem.~Rev.~2022, Mukherjee}). Unlike ligand-based stabilization, cage-based confinement provides strict morphological control, dictated by the internal cavity's size and shape. Consequently, NPs formed within such cavities typically fall within the 1--2 nm range due to spatial constraints. Moreover, the geometry of the cavity can direct the formation of lattice structures that may be inaccessible through conventional NP synthesis routes (\hl{double check}). This distinct class of ultrafine nanoparticles (uNPs) exhibits unique physicochemical properties, including enhanced catalytic activity, increased stability, improved solubility, and reusability.
+
+Given the importance of uNPs, any tool that facilitates the rational design of confined NPs would provide a significant advantage. Recent in~silico approaches have been developed to aid in the design of supramolecular cages; cavity volumes and shapes can be characterized using rolling-probe and angle-based approaches (\cite{guerra2023B}, \hl{Cellentes}) to predict or rationalize host--guest behavior. In our earlier study, we introduced a strategy that compared calculated cavity volumes with experimental values obtained from XRD measurements using Rebek's rule, enabling evaluation of the accuracy and reliability of cavity-size computations \cite{guerra2023B}. 
+
+However, no software currently exists for the characterization of confined nanoparticles. To address this gap, we introduce \texttt{AtomPacker}, a newly developed program capable of predicting the size (diameter and atom count) and shape of ultra-small nanoparticles (uNPs) accommodated within a given supramolecular cage. This development is significant for two reasons: (1) it provides a means to design and optimize uNP growth protocols (e.g., by tuning the cage/metal precursor ratio), and (2) it enables validation of experimental results through comparison of predicted and experimentally observed uNP sizes.
+
+Following an approach analogous to our previous work, AtomPacker was developed and evaluated using a carefully selected benchmark dataset in which nanoparticle confinement is supported by multiple analytical techniques and experimental uNP sizes (from TEM measurements) are available. The TEM-derived sizes were systematically compared with AtomPacker's predictions to assess its accuracy. Comprehensive documentation, including a step-by-step tutorial, is provided to facilitate adoption of AtomPacker for the rational design of uNPs.
+
 \section{Methodology}
 
 AtomPacker is an open-source (GLP 3.0) Python package designed to model the encapsulation of nanoclusters (NCs) within supramolecular cages. Its workflow consists of: 
@@ -116,7 +126,7 @@ The package is built around four core object-oriented classes (Supplementary Fig
 
 \subsection{Cavity loading}
 
-Supramolecular cage structures are typically provided in standard molecular formats (PDB, XYZ, mmCIF, MOL2). AtomPacker loads these structures into a \texttt{Cage} object using MDAnalysis \cite{mda1,mda2} and Biopython \cite{biopython}. All structures are represented internally as an \texttt{MDAnalysis.Universe}, enabling full use of MDAnalysis tools for single-frame structural analysis. A 3D preview of the cage can be generated via \texttt{plotly.express.scatter_3d} (Supplementary Figure~\ref{sfig:3dviews}A).
+Supramolecular cage structures are typically provided in standard molecular formats (PDB, XYZ, mmCIF, MOL2). AtomPacker loads these structures into a \texttt{Cage} object using MDAnalysis \cite{mda1,mda2} and Biopython \cite{biopython}. All structures are represented internally as an \texttt{MDAnalysis.Universe}, enabling full use of MDAnalysis tools for single-frame structural analysis. A 3D preview of the cage can be generated via \texttt{plotly.express.scatter\_3d} (Supplementary Figure~\ref{sfig:3dviews}A).
 
 \subsection{Cavity detection}
 
@@ -143,7 +153,7 @@ In pyKVFinder, grid points are classified as cavity points ($\ge 2$), molecule p
 For each detected opening, the surface area (Å²) is estimated following the parKVFinder methodology \cite{guerra2020} and stored in \texttt{cage.cavity.openings.area}. The corresponding opening diameter is computed directly from the area via:
 
 \begin{equation}
-    D \colon (A) \mapsto D = 2 \sqrt{\frac{A}{\pi}} \label{eqn:diameter}
+    D \colon (A) \mapsto D = 2 \sqrt{\frac{A}{\pi}}, \label{eqn:diameter}
 \end{equation}
 
 \noindent where $D$ is the opening diameter and $A$ is the opening area.
@@ -180,7 +190,11 @@ The latter two methods are inherited from ASE \cite{ase} and are implemented as 
 
 The optimal nanocluster configuration is selected based on the largest volume-based diameter. Users may optionally export all sampled configurations and their associated properties.
 
-The final packed nanocluster is stored in the \texttt{Cluster} object (\texttt{cage.cluster}). All structural data are represented as an \texttt{MDAnalysis.Universe}, and visualization can be generated via \texttt{plotly.express.scatter_3d} (Supplementary Figures~\ref{sfig:3dviews}D–E). AtomPacker also provides a concise summary of the final nanocluster as a \texttt{pandas.DataFrame} via the \texttt{summary} attribute, enabling rapid inspection of key geometric and structural descriptors.
+The final packed nanocluster is stored in the \texttt{Cluster} object (\texttt{cage.cluster}). All structural data are represented as an \texttt{MDAnalysis.Universe}, and visualization can be generated via \texttt{plotly.express.scatter\_3d} (Supplementary Figures \ref{sfig:3dviews}D--E). AtomPacker also provides a concise summary of the final nanocluster as a \texttt{pandas.DataFrame} via the \texttt{summary} attribute, enabling rapid inspection of key geometric and structural descriptors.
+
+\section{Results & Discussion}
+
+
 
 \bibliographystyle{ieeetr}
 \bibliography{article}	%%% Remove comment to use the external .bib file (using bibtex).
