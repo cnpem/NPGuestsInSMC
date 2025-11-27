@@ -2,6 +2,7 @@
 results/*/optimization.csv
 results/*/optimization/
 results/*/optimization.zip
+etc/
 
 # Debbuging
 .vscode/
