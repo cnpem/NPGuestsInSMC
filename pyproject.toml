@@ -1,9 +1,10 @@
 [project]
 name = "NPGuestsInSMC"
-version = "0.3.0"
+version = "0.3.0a1"
 authors = [
   {name = "João V. S. Guerra", email = "joao.guerra@lnbio.cnpem.br"},
   {name = "Gabriel E. Jara"},
+  {name = "Paulo S. Lopes-de-Oliveira"},
   {name = "Gyorgy Szalóki"},
 ]
 classifiers = [
@@ -15,10 +16,9 @@ classifiers = [
   "Programming Language :: Python :: 3 :: Only",
   "Operating System :: Unix",
   "Topic :: Scientific/Engineering :: Bio-Informatics",
-  "Topic :: Scientific/Engineering :: Image Processing",
   "Topic :: Scientific/Engineering :: Chemistry",
 ]
-dependencies = ["atompacker>=0.5.1", "numpy>=2.2.6", "pandas>=2.3.2"]
+dependencies = ["AtomPacker>=0.5.2", "numpy>=2.2.6", "pandas>=2.3.2"]
 description = "The project investigates the encapsulation of nanoparticles within supramolecular cages using computational approaches to predict and validate nanoparticle sizes against experimental data. Specifically, it explores a collection of supramolecular cages hosting nanoparticle (NP) guests, supported by experimental measurements of NP sizes."
 keywords = [
   "atom packing",
@@ -35,9 +35,46 @@ requires-python = ">=3.13"
 [project.urls]
 homepage = "https://github.com/cnpem/NPGuestsInSMC"
 
-[dependency-groups]
+[project.optional-dependencies]
 dev = [
-  "black>=25.1.0",
-  "flake8>=7.3.0",
-  "isort>=6.0.1",
+  "mypy>=1.15.0",
+  "pre-commit>=4.1.0",
+  "ruff>=0.11.0",
 ]
+
+[tool.mypy]
+files = ["src", "main.py"]
+disallow_untyped_defs = true
+disallow_any_unimported = true
+no_implicit_optional = true
+check_untyped_defs = true
+warn_return_any = true
+warn_unused_ignores = true
+show_error_codes = true
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+fix = true
+
+[tool.ruff.lint]
+select = [
+    "A",
+    "B",
+    "C4",
+    "C90",
+    "E",
+    "F",
+    "I",
+    "PGH",
+    "RUF",
+    "S",
+    "SIM",
+    "T10",
+    "TRY",
+    "UP",
+    "W",
+    "YTT",
+]
+ignore = []
