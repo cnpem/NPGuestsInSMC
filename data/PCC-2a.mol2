@@ -1,16 +1,16 @@
-####################################################################### 
-# 
-# This file contains crystal structure data downloaded from the 
-# Cambridge Structural Database (CSD) hosted by the Cambridge 
+#######################################################################
+#
+# This file contains crystal structure data downloaded from the
+# Cambridge Structural Database (CSD) hosted by the Cambridge
 # Crystallographic Data Centre (CCDC).
-# 
-# Full information about CCDC data access policies and citation 
-# guidelines are available at http://www.ccdc.cam.ac.uk/access/V1 
-# 
-# Audit and citation data items may have been added by the CCDC. 
-# Please retain this information to preserve the provenance of 
-# this file and to allow appropriate attribution of the data. 
-# 
+#
+# Full information about CCDC data access policies and citation
+# guidelines are available at http://www.ccdc.cam.ac.uk/access/V1
+#
+# Audit and citation data items may have been added by the CCDC.
+# Please retain this information to preserve the provenance of
+# this file and to allow appropriate attribution of the data.
+#
 #######################################################################
 @<TRIPOS>MOLECULE
 JEQJIB
@@ -1783,13 +1783,13 @@ Generated from the CSD
   960   796   798  2
 
 @<TRIPOS>SUBSTRUCTURE
-     1 RES1        1 GROUP             0 ****  ****    0  
-     2 RES2      799 GROUP             0 ****  ****    0  
-     3 RES3      821 GROUP             0 ****  ****    0  
-     4 RES4      822 GROUP             0 ****  ****    0  
-     5 RES5      823 GROUP             0 ****  ****    0  
-     6 RES6      824 GROUP             0 ****  ****    0  
-     7 RES7      825 GROUP             0 ****  ****    0  
-     8 RES8      826 GROUP             0 ****  ****    0  
-     9 RES9      827 GROUP             0 ****  ****    0  
-    10 RES10     828 GROUP             0 ****  ****    0  
+     1 RES1        1 GROUP             0 ****  ****    0
+     2 RES2      799 GROUP             0 ****  ****    0
+     3 RES3      821 GROUP             0 ****  ****    0
+     4 RES4      822 GROUP             0 ****  ****    0
+     5 RES5      823 GROUP             0 ****  ****    0
+     6 RES6      824 GROUP             0 ****  ****    0
+     7 RES7      825 GROUP             0 ****  ****    0
+     8 RES8      826 GROUP             0 ****  ****    0
+     9 RES9      827 GROUP             0 ****  ****    0
+    10 RES10     828 GROUP             0 ****  ****    0

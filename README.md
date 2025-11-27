@@ -9,11 +9,17 @@ The project investigates the encapsulation of nanoparticles within supramolecula
 
 For each supramolecular cage (`data/*`), the study involves:
 
-- Detecting and characterizing cavities in supramolecular cages, using the [pyKVFinder](https://pypi.org/project/pyKVFinder/) (`>=v0.8.0`) package;
-- Fitting [nanoclusters](https://wiki.fysik.dtu.dk/ase/ase/cluster/cluster.html) within supramolecular cages and characterizing their properties, using [AtomPacker](https://pypi.org/project/AtomPacker/) (`>=v0.5.0`) package;
+- Detecting and characterizing cavities in supramolecular cages, using the [pyKVFinder](https://pypi.org/project/pyKVFinder/) (`>=v0.8.3`) package;
+- Fitting [nanoclusters](https://wiki.fysik.dtu.dk/ase/ase/cluster/cluster.html) within supramolecular cages and characterizing their properties, using [AtomPacker](https://pypi.org/project/AtomPacker/) (`>=v0.5.2`) package;
 - Comparing computational predictions with experimental data.
 
-For further details on the methodology, please to the detailed report provided in `docs/report.pdf`.
+For further details on the methodology, please to the detailed report provided in `docs/article.pdf`.
+
+> Pt: HCP a: 2.89 Å, c: 4.32 Å
+> Liu et al. (2023): https://doi.org/10.1038/s41467-023-38018-2
+> NOTE: This ultra-thin hcp Pt phase forms as a coherent skin on hcp Ni
+> nanobranches. It’s stabilized only by the Ni substrate and reverts to
+> fcc upon removal.
 
 ## Requirements
 
@@ -30,20 +36,20 @@ uv sync
 To perform the analysis, run:
 
 ```bash
-uv run main.py --all --verbose
+uv run main.py --config config.json --verbose
 ```
 
 To perform the analysis for a specific condition, run:
 
 ```bash
-uv run main.py --index <condition_index> --verbose
+uv run main.py --config config.json --index <condition_index> --verbose
 ```
 
 ## Citation
 
 - Guerra, J. V. S., Ribeiro-Filho, H. V., Jara, G. E., Bortot, L. O., Pereira, J. G. C., & Lopes-de-Oliveira, P. S. (2021). pyKVFinder: an efficient and integrable Python package for biomolecular cavity detection and characterization in data science. BMC bioinformatics, 22(1), 607. <https://doi.org/10.1186/s12859-021-04519-4>.
 
-- (manuscript in preparation) Guerra, J. V. S., Jara, G. E. & Szalóki, G. (2025) Modellization of confined nanoparticles.
+- (manuscript in preparation) Guerra, J. V. S., Jara, G. E. & Szalóki, G. (2025) AtomPacker: a Software for the Modellization of Confined Nanoparticles.
 
 ## License
 

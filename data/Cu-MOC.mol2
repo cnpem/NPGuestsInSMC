@@ -1,16 +1,16 @@
-####################################################################### 
-# 
-# This file contains crystal structure data downloaded from the 
-# Cambridge Structural Database (CSD) hosted by the Cambridge 
+#######################################################################
+#
+# This file contains crystal structure data downloaded from the
+# Cambridge Structural Database (CSD) hosted by the Cambridge
 # Crystallographic Data Centre (CCDC).
-# 
-# Full information about CCDC data access policies and citation 
-# guidelines are available at http://www.ccdc.cam.ac.uk/access/V1 
-# 
-# Audit and citation data items may have been added by the CCDC. 
-# Please retain this information to preserve the provenance of 
-# this file and to allow appropriate attribution of the data. 
-# 
+#
+# Full information about CCDC data access policies and citation
+# guidelines are available at http://www.ccdc.cam.ac.uk/access/V1
+#
+# Audit and citation data items may have been added by the CCDC.
+# Please retain this information to preserve the provenance of
+# this file and to allow appropriate attribution of the data.
+#
 #######################################################################
 @<TRIPOS>MOLECULE
 BABQUT
@@ -1308,6 +1308,6 @@ Generated from the CSD
   684   597   600  1
 
 @<TRIPOS>SUBSTRUCTURE
-     1 RES1        1 GROUP             0 ****  ****    0  
-     2 RES2      601 GROUP             0 ****  ****    0  
-     3 RES3      602 GROUP             0 ****  ****    0  
+     1 RES1        1 GROUP             0 ****  ****    0
+     2 RES2      601 GROUP             0 ****  ****    0
+     3 RES3      602 GROUP             0 ****  ****    0
