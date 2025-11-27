@@ -51,7 +51,7 @@ then
 		echo "There is no extra files."
 	fi
 else
-	echo "No file was removed."	
+	echo "No file was removed."
 fi
 
 #END
