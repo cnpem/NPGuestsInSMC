@@ -1,6 +1,6 @@
 import argparse
 
-from .utils import load_config
+from .parser import load_config
 
 
 def cli() -> argparse.Namespace:
@@ -15,6 +15,9 @@ def cli() -> argparse.Namespace:
         - all (bool): Whether to run all configurations.
         - config (dict): Loaded configuration from the specified file.
         - index (int): Index of the configuration to run.
+        - dry_run (bool): Whether to perform a dry run without executing the
+        packing simulations.
+        - basedir (str): Base directory to save results.
         - verbose (bool): Whether to print detailed information.
 
     Raises
@@ -42,27 +45,24 @@ def cli() -> argparse.Namespace:
         description="Pack nanoparticles into a given supramolecular cage in config.json."
     )
     parser.add_argument(
-        "--all",
-        action="store_true",
-        help="Run all configurations in config.json.",
-        default=False,
-    )
-    parser.add_argument(
-        "--config",
-        type=load_config,
-        help="Path to the configuration file (default: config.json).",
-        default=load_config("config.json"),
+        "--config", required=True, type=str, help="Path to the configuration file."
     )
     parser.add_argument(
         "--index",
         type=int,
-        help=("Index of the config.json entry to run, starting from 0."),
         default=-1,
+        help="Index (0-based) of the configuration to run. Use -1 to run all configurations. Default is -1.",
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Perform a dry run without executing the packing simulations.",
+    )
+    parser.add_argument(
+        "--basedir",
+        type=str,
+        help="Base directory to save results (default: results).",
+        default="results",
     )
     parser.add_argument(
         "--verbose",
@@ -73,14 +73,13 @@ def cli() -> argparse.Namespace:
     # Parse arguments
     args = parser.parse_args()
 
+    # Load configuration
+    args.config = load_config(args.config)
+
     # Check index validity
-    if args.all:
-        if args.index > 0:
-            raise ValueError("Cannot use --all and --index together.")
-    else:
-        if args.index < 0 or len(args.config) <= args.index:
-            raise IndexError(
-                f"Index {args.index} is out of range is out of range (0-{len(args.config.keys())-1})."
-            )
+    if args.index < -1 or args.index >= len(args.config):
+        parser.error(
+            f"Index {args.index} is out of range (0-{len(args.config.keys()) - 1})."
+        )
 
     return args
