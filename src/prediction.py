@@ -5,9 +5,7 @@ import zipfile
 from AtomPacker import Cage
 
 
-def predict(
-    condition: str, config: dict, basedir: str = "results", verbose: bool = False
-) -> Cage:
+def predict(condition: str, config: dict, basedir: str = "results", verbose: bool = False) -> Cage:
     """Run the packing simulation for a given configuration.
 
     Parameters
@@ -32,6 +30,9 @@ def predict(
     # Create results directory
     os.makedirs(f"{basedir}/{condition}", exist_ok=True)
 
+    # Get nthreads
+    nthreads = config.get("nthreads", int(os.environ.get("SLURM_CPUS_PER_TASK", os.cpu_count())))
+
     # Load supramolecular cage structure
     cage = Cage()
     cage.load(config["filename"])
@@ -43,6 +44,7 @@ def predict(
         probe_out=config["cavity_detection"]["probe_out"],
         removal_distance=config["cavity_detection"]["removal_distance"],
         volume_cutoff=config["cavity_detection"]["volume_cutoff"],
+        nthreads=nthreads,
         verbose=verbose,
     )
 
@@ -54,7 +56,7 @@ def predict(
         print(f"> Cavity volume: {cage.cavity.volume} A^3")
 
     # Estimate cavity openings and calculate properties
-    cage.cavity.detect_openings(openings_cutoff=10, verbose=verbose)
+    cage.cavity.detect_openings(openings_cutoff=10, nthreads=nthreads, verbose=verbose)
 
     # Save the openings grid to a file
     cage.cavity.openings.save(os.path.join(f"{basedir}/{condition}", "openings.pdb"))
@@ -77,7 +79,7 @@ def predict(
         translations=config["packing"]["optimization"].get("translations", [0.0]),
         optsave=config["packing"]["optimization"].get("optsave", False),
         optdir=f"{basedir}/{condition}/optimization",
-        nthreads=int(os.environ.get("SLURM_CPUS_PER_TASK", os.cpu_count())),
+        nthreads=nthreads,
         verbose=verbose,
     )
 
@@ -104,14 +106,10 @@ def predict(
         cage.cluster.save(os.path.join(f"{basedir}/{condition}", "cluster.pdb"))
 
         # Save optimization details
-        cage.cluster.log.to_csv(
-            os.path.join(f"{basedir}/{condition}", "optimization.csv")
-        )
+        cage.cluster.log.to_csv(os.path.join(f"{basedir}/{condition}", "optimization.csv"))
 
         # Save summary
-        cage.cluster.summary.to_csv(
-            os.path.join(f"{basedir}/{condition}", "properties.csv")
-        )
+        cage.cluster.summary.to_csv(os.path.join(f"{basedir}/{condition}", "properties.csv"))
 
         # Show cluster summary
         if verbose:

@@ -41,12 +41,8 @@ def cli() -> argparse.Namespace:
     uv run main.py --index 2
     uv run main.py --all --verbose
     """
-    parser = argparse.ArgumentParser(
-        description="Pack nanoparticles into a given supramolecular cage in config.json."
-    )
-    parser.add_argument(
-        "--config", required=True, type=str, help="Path to the configuration file."
-    )
+    parser = argparse.ArgumentParser(description="Pack nanoparticles into a given supramolecular cage in config.json.")
+    parser.add_argument("--config", required=True, type=str, help="Path to the configuration file.")
     parser.add_argument(
         "--index",
         type=int,
@@ -74,12 +70,11 @@ def cli() -> argparse.Namespace:
     args = parser.parse_args()
 
     # Load configuration
+    args._config = args.config
     args.config = load_config(args.config)
 
     # Check index validity
     if args.index < -1 or args.index >= len(args.config):
-        parser.error(
-            f"Index {args.index} is out of range (0-{len(args.config.keys()) - 1})."
-        )
+        parser.error(f"Index {args.index} is out of range (0-{len(args.config.keys()) - 1}).")
 
     return args

@@ -20,6 +20,14 @@ predictions:
 	@echo "🚀 Running predictions"
 	@uv run main.py --config config.json --basedir predictions/ --verbose
 
+.PHONY: experiments
+experiments: experiment1
+
+.PHONY: experiment1
+experiment1:
+	@echo "🚀 Running experiment 1"
+	@uv run main.py --config experiments/steps.json --basedir experiments/steps/ --verbose
+
 .PHONY: clean
 clean: ## Remove all untracked files (except .venv and data/)
 	@echo "🚀 Removing untracked files"

@@ -26,7 +26,7 @@ def load_config(filename: str = "config.json") -> dict:
         raise FileNotFoundError(msg)
 
     # Load and return the configuration
-    with open(filename, "r") as f:
+    with open(filename) as f:
         config: dict = json.load(f)
 
     return config
@@ -53,9 +53,7 @@ def summarize(basedir: str = "results") -> None:
         properties_file = os.path.join(basedir, condition, "properties.csv")
         # Check if run was performed and completed
         if not os.path.exists(properties_file):
-            print(
-                f"Warning: Properties file not found for condition '{condition}'. Skipping."
-            )
+            print(f"Warning: Properties file not found for condition '{condition}'. Skipping.")
             continue
 
         # Read properties

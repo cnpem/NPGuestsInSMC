@@ -1,3 +1,6 @@
+import os
+import time
+
 from src import cli, predict, summarize
 
 if __name__ == "__main__":
@@ -15,9 +18,14 @@ if __name__ == "__main__":
             print(f"> {condition}")
         exit(0)
 
-    # Run simulations
-    for condition in selected_conditions:
-        predict(condition, args.config[condition], args.basedir, args.verbose)
+    perf_file = os.path.join(args.basedir, "performance.csv")
+    with open(perf_file, "w") as f:
+        # Run simulations
+        for condition in selected_conditions:
+            start_time = time.perf_counter()
+            predict(condition, args.config[condition], args.basedir, args.verbose)
+            end_time = time.perf_counter()
+        f.write(f"{condition},{end_time - start_time:.4f} seconds\n")
 
     # Summarize all results into a single file
     summarize()
