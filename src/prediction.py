@@ -24,8 +24,7 @@ def predict(condition: str, config: dict, basedir: str = "results", verbose: boo
     Cage
         The Cage object after packing simulation.
     """
-    if verbose:
-        print(f"Running prediction: {condition}")
+    print(f"Running prediction: {condition}")
 
     # Create results directory
     os.makedirs(f"{basedir}/{condition}", exist_ok=True)
