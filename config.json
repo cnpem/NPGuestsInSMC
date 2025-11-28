@@ -220,7 +220,7 @@
   },
   "Phos-cage-Pd-fcc": {
     "cavity_detection": {
-      "probe_in": 0.0,
+      "probe_in": 1.4,
       "probe_out": 12.0,
       "removal_distance": 1.8,
       "step": 0.6,
@@ -232,7 +232,24 @@
       "atom": "Pd",
       "lattice": "fcc",
       "optimization": {
-        "optsave": false
+        "angles": [
+          -75,
+          -50,
+          -25,
+          0,
+          25,
+          50,
+          75
+        ],
+        "clashing_tolerance": 0.6,
+        "optsave": true,
+        "translations": [
+          -0.2,
+          -0.1,
+          0.0,
+          0.1,
+          0.2
+        ]
       }
     }
   }
