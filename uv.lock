@@ -18,7 +18,7 @@ wheels = [
 
 [[package]]
 name = "atompacker"
-version = "0.5.3"
+version = "0.5.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ase" },
@@ -31,9 +31,9 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/36/d5/19dadad6863bf5213cccf4f9b5a334754cc021ac5f430ca6ff6a7bbec080/atompacker-0.5.3.tar.gz", hash = "sha256:e0feb975b01a1f8bb8468647a9a5e9fe73c1efec72f0714fe0ace4d903ee9cd9", size = 67455, upload-time = "2025-11-28T15:43:44.331Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/84/55/75b99b7ef9da494e1871504b4e4759bc9dd7de5a401b630fb867673cf275/atompacker-0.5.4.tar.gz", hash = "sha256:f209f918f39644588a72d0a5c794590947b90fbfa771fdc7a1512e8b00c44a24", size = 67482, upload-time = "2025-11-28T16:09:03.939Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cf/b8/9e075f689761e59a7396f42f204ca7e1f1325b3bc20642216537a65a4673/atompacker-0.5.3-py3-none-any.whl", hash = "sha256:906b60d29cc23472b1867796db41e927150a09d544652bfeb5314583f54daeef", size = 61565, upload-time = "2025-11-28T15:43:43.065Z" },
+    { url = "https://files.pythonhosted.org/packages/dd/0f/b5787f4fc1152ae6e52d091b317dce88fce5bce61c7f7ce1ea4cefef5280/atompacker-0.5.4-py3-none-any.whl", hash = "sha256:5cff999d137597a3da0a69df8707d7a22e0f6f859cb56bee79d872e61f063a6a", size = 61563, upload-time = "2025-11-28T16:09:02.411Z" },
 ]
 
 [[package]]
@@ -473,7 +473,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "atompacker", specifier = ">=0.5.3" },
+    { name = "atompacker", specifier = ">=0.5.4" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.15.0" },
     { name = "numpy", specifier = ">=2.2.6" },
     { name = "pandas", specifier = ">=2.3.2" },
