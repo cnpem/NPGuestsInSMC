@@ -18,7 +18,7 @@ classifiers = [
   "Topic :: Scientific/Engineering :: Bio-Informatics",
   "Topic :: Scientific/Engineering :: Chemistry",
 ]
-dependencies = ["AtomPacker>=0.5.3", "numpy>=2.2.6", "pandas>=2.3.2"]
+dependencies = ["AtomPacker>=0.5.4", "numpy>=2.2.6", "pandas>=2.3.2"]
 description = "The project investigates the encapsulation of nanoparticles within supramolecular cages using computational approaches to predict and validate nanoparticle sizes against experimental data. Specifically, it explores a collection of supramolecular cages hosting nanoparticle (NP) guests, supported by experimental measurements of NP sizes."
 keywords = [
   "atom packing",
