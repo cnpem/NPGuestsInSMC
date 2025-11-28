@@ -16,15 +16,15 @@ check: ## Run code quality tools.
 	@uv run mypy
 
 .PHONY: predictions
-predictions:
+predictions: ## Run predictions
 	@echo "🚀 Running predictions"
 	@uv run main.py --config config.json --basedir predictions/ --verbose
 
 .PHONY: experiments
-experiments: experiment1
+experiments: experiment1 ## Run all experiments
 
 .PHONY: experiment1
-experiment1:
+experiment1: ## Run experiment 1: Grid spacing (steps)
 	@echo "🚀 Running experiment 1"
 	@uv run main.py --config experiments/steps.json --basedir experiments/steps/ --verbose
 
@@ -33,9 +33,8 @@ clean: ## Remove all untracked files (except .venv and data/)
 	@echo "🚀 Removing untracked files"
 	@git clean -fdx -e .venv -e data/ -e results/ -e etc/ .
 
-.PHONY: help
 help:
 	@uv run python -c "import re; \
-	[[print(f'\033[36m{m[0]:<20}\033[0m {m[1]}') for m in re.findall(r'^([a-zA-Z_-]+):.*?## (.*)$$', open(makefile).read(), re.M)] for makefile in ('$(MAKEFILE_LIST)').strip().split()]"
+	[[print(f'\033[36m{m[0]:<20}\033[0m {m[1]}') for m in re.findall(r'^([a-zA-Z0-9_-]+):.*?## (.*)$$', open(makefile).read(), re.M)] for makefile in ('$(MAKEFILE_LIST)').strip().split()]"
 
 .DEFAULT_GOAL := help
