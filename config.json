@@ -1,7 +1,7 @@
 {
   "CIAC-121-Pt-fcc": {
     "cavity_detection": {
-      "probe_in": 3.0,
+      "probe_in": 2.8,
       "probe_out": 8.0,
       "removal_distance": 1.8,
       "step": 0.6,
@@ -19,7 +19,7 @@
   },
   "CIAC-121-Pt-hcp": {
     "cavity_detection": {
-      "probe_in": 3.0,
+      "probe_in": 2.8,
       "probe_out": 8.0,
       "removal_distance": 1.8,
       "step": 0.6,
