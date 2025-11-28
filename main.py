@@ -29,4 +29,4 @@ if __name__ == "__main__":
         f.write(f"{condition},{end_time - start_time:.4f} seconds\n")
 
     # Summarize all results into a single file
-    summarize()
+    summarize(args.basedir)
