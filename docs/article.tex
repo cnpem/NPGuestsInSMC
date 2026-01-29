@@ -43,8 +43,7 @@
   pdftitle={AtomPacker: a Software for the Modellization of Confined
       Nanoparticles},
   pdfsubject={q-bio.NC, q-bio.QM},
-  pdfauthor={João V. S. Guerra, Gabriel E. Jara, José G. C. Pereira, Didier
-      Bourissou, Paulo S. Lopes-de-Oliveira, György Szalóki},
+  pdfauthor={João V. S. Guerra, Gabriel E. Jara, Didier Bourissou, Paulo S. Lopes-de-Oliveira, György Szalóki},
   % pdfkeywords={First keyword, Second keyword, More},
   % Colors
   colorlinks   = true, % Colours links instead of ugly boxes
@@ -65,9 +64,6 @@
 }
 \author[1]{%
   \href{https://orcid.org/0000-0002-5831-1392}{\usebox{\orcid}}\hspace{1mm}Gabriel E. Jara
-}
-\author[1]{%
-  \href{https://orcid.org/0000-0003-1041-0209}{\usebox{\orcid}}\hspace{1mm}José G. C. Pereira
 }
 \author[2]{%
   \href{https://orcid.org/0000-0002-0249-1769}{\usebox{\orcid}}\hspace{1mm}Didier Bourissou
@@ -233,7 +229,9 @@ In 2021, the Zhang group published the phosphine based organic molecular cage (\
 
 \subsection{Nanocluster packing and characterization}
 
+The selected benchmark dataset of uNP@Cage systems was modeled using AtomPacker. Cage structures were obtained from the CCDC database or directly from the supporting information of the original publications. Cavity detection parameters were optimized for each cage to ensure accurate representation of the internal cavity, with specific values provided in Supplementary Table \ref{sfig:parameters}. Nanoclusters were generated using the appropriate lattice type (fcc, hcp) and atom type (Co, Pt, Pd, Au, Ag) as reported in the original studies. A grid search was performed over rotations ($\phi$, $\theta$, $\psi$) and translations ($x$, $y$, $z$) to optimize nanocluster placement within the cavity, when necessary.
 
+% Predicted nanocluster sizes (diameters and atom counts) were systematically compared with experimental values obtained from TEM analyses. The results, summarized in Table \ref{tab:results}, demonstrate that AtomPacker accurately predicts uNP sizes across the diverse set of supramolecular cages studied. The predicted diameters closely match the experimentally observed values, with deviations typically within 0.2 nm. Similarly, the predicted atom counts align well with estimates based on experimental data, validating the effectiveness of AtomPacker in modeling confined nanoparticles.
 
 \section{Conclusion}
 
