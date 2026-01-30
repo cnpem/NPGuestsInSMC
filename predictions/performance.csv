@@ -1,19 +1,27 @@
-CIAC-121-Pt-fcc,6.9314 seconds
-CIAC-121-Pt-hcp,2.1837 seconds
-Cu-MOC-Pt-fcc,5.2139 seconds
-Cu-MOC-Ru-hcp,2.1655 seconds
-MTC1-Pd-fcc,2.1157 seconds
-OB4r-Ag-fcc,2.3056 seconds
-PCC-2a-Co-fcc,57.6078 seconds
-PCC-2a-Co-hcp,9.0290 seconds
-PIC-1-Au-fcc,11.2693 seconds
-PIC-2-Au-fcc,21.3062 seconds
-PIC-3-Au-fcc,1050.0985 seconds
-PIC-T-Pd-fcc,56.4995 seconds
-Phos-cage-Pd-fcc,160.5818 seconds
-CIAC-121-Pt-fcc,6.7677 seconds
-CIAC-121-Pt-fcc,6.7949 seconds
-CIAC-121-Pt-fcc,7.6765 seconds
-CIAC-121-Pt-fcc,7.1694 seconds
-CIAC-121-Pt-hcp,2.4084 seconds
-CIAC-121-Pt-fcc,6.9148 seconds
+Condition,Time(s)
+CIAC-121-Pt-hcp,3.8421
+Cu-MOC-Ru-hcp,3.8411
+Cu-MOC-Pt-fcc,7.0883
+CIAC-121-Pt-fcc,8.3533
+MTC1-Pd-fcc,2.8796
+OB4r-Ag-fcc,3.6359
+PCC-2a-Co-hcp,11.9590
+PIC-1-Au-fcc,15.5553
+PIC-2-Au-fcc,31.4970
+PCC-2a-Co-fcc,75.2515
+PIC-T-Pd-fcc,100.5702
+Phos-cage-Pd-fcc,416.1164
+PIC-3-Au-fcc,3608.9145
+CIAC-121-Pt-hcp,3.6142
+Cu-MOC-Ru-hcp,3.6331
+Cu-MOC-Pt-fcc,7.2817
+CIAC-121-Pt-fcc,8.4489
+OB4r-Ag-fcc,3.1999
+PCC-2a-Co-hcp,11.1191
+PIC-1-Au-fcc,13.5540
+PIC-2-Au-fcc,27.5759
+PCC-2a-Co-fcc,66.2127
+PIC-T-Pd-fcc,103.1775
+Phos-cage-Pd-fcc,381.1278
+MTC1-Pd-fcc,589.5525
+PIC-3-Au-fcc,3593.7678
