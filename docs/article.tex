@@ -7,6 +7,7 @@
 \usepackage[unicode]{hyperref}	    % hyperlinks
 \usepackage{url}	    % simple URL typesetting
 \usepackage{booktabs}	    % professional-quality tables
+\usepackage{multirow}
 \usepackage{amsfonts}	    % blackboard math symbols
 \usepackage{amsmath}
 \usepackage{nicefrac}	    % compact symbols for 1/2, etc.
@@ -44,7 +45,7 @@
   pdftitle={AtomPacker: a Software for the Modellization of Confined
       Nanoparticles},
   pdfsubject={q-bio.NC, q-bio.QM},
-  pdfauthor={João V. S. Guerra, Gabriel E. Jara, Didier Bourissou, Paulo S. Lopes-de-Oliveira, György Szalóki},
+  pdfauthor={João V. S. Guerra, Gabriel E. Jara, Rick H. Hokama, Paulo S. Lopes-de-Oliveira, Didier Bourissou, György Szalóki},
   % pdfkeywords={First keyword, Second keyword, More},
   % Colors
   colorlinks   = true, % Colours links instead of ugly boxes
@@ -66,11 +67,14 @@
 \author[1]{%
   \href{https://orcid.org/0000-0002-5831-1392}{\usebox{\orcid}}\hspace{1mm}Gabriel E. Jara
 }
-\author[2]{%
-  \href{https://orcid.org/0000-0002-0249-1769}{\usebox{\orcid}}\hspace{1mm}Didier Bourissou
+\author[1]{%
+  \href{https://orcid.org/0000-0002-5831-1392}{\usebox{\orcid}}\hspace{1mm}Gabriel E. Jara
 }
 \author[1]{%
   \href{https://orcid.org/0000-0002-1287-8019}{\usebox{\orcid}}\hspace{1mm}Paulo S. Lopes-de-Oliveira
+}
+\author[2]{%
+  \href{https://orcid.org/0000-0002-0249-1769}{\usebox{\orcid}}\hspace{1mm}Didier Bourissou
 }
 \author[2,*]{%
   \href{https://orcid.org/0000-0002-6950-9919}{\usebox{\orcid}}\hspace{1mm}György Szalóki
@@ -230,9 +234,51 @@ In 2021, the Zhang group published the phosphine based organic molecular cage (\
 
 \subsection{Nanocluster packing and characterization}
 
-The selected benchmark dataset of uNP@Cage systems was modeled using AtomPacker. Cage structures were obtained from the CCDC database or directly from the supporting information of the original publications. Cavity detection parameters were optimized for each cage to ensure accurate representation of the internal cavity, with specific values provided in Supplementary Table \ref{stab:cavity-parameters}. Nanoclusters were generated using the appropriate lattice type (fcc, hcp) and atom type (Co, Pt, Pd, Au, Ag) as reported in the original studies. A grid search was performed over rotations ($\phi$, $\theta$, $\psi$) and translations ($x$, $y$, $z$) to optimize nanocluster placement within the cavity, when necessary.
+The selected benchmark dataset of uNP@Cage systems was modeled using AtomPacker. Cage structures were obtained from the CCDC database or directly from the supporting information of the original publications. For each cage, cavity-detection parameters were individually optimized to ensure an accurate description of the internal void; all parameter values are reported in Supplementary Table \ref{stab:cavity-parameters}.
 
-Table \ref{tab:characterization} presents encapsulation capacity and size characteristics of the nanoclusters within the supramolecular cages. Predicted nanocluster sizes (\ie, diameters) were systematically compared with experimental values obtained from TEM analyses.
+Nanoclusters were generated according to the appropriate lattice type (fcc, hcp) and atom type (Co, Pt, Pd, Au, Ag) reported in the corresponding experimental studies. When required, nanocluster placement within the cavity was optimized through a grid search over translational ($x$, $y$, $z$) and rotational ($\phi$, $\theta$, $\psi$).
+
+For crystallographic cages, we quantified structural flexibility by computing the average isotropic crystallographic B-factor and converting it into a root-mean-square fluctuation (RMSF) using the Debye-Waller relation \cite{Kuzmanic2010}:
+
+\begin{equation}
+    RMSF = \sqrt{\frac{3B}{8\pi^2}} \label{eq:rmsf}
+\end{equation}
+
+\noindent where $B$ is the isotropic B-factor.
+
+Average RMSF values for the cage atoms are reported in Supplementary Table \ref{stab:rmsf} \hl{(VALIDATE VALUES)}. Based on this flexibility metric, a uniform clashing tolerance of 0.5~$\text{\AA}$ was adopted for all crystallographic cages, assuming that thermal motion of cage atoms allows small local rearrangements to accommodate the encapsulated nanocluster.
+
+The complete set of packing parameters are presented in Supplementary Table \ref{stab:packing-parameters}.
+
+Table \ref{tab:characterization} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters were systematically compared with experimental values obtained from DLS and TEM measurements.
+
+\begin{table}[]
+\begin{tabular}{@{}cccccllll@{}}
+\toprule
+\textbf{\begin{tabular}[c]{@{}c@{}}Supramolecular \\ cage\end{tabular}} &
+  \textbf{\begin{tabular}[c]{@{}c@{}}Cavity\\ volume ()\end{tabular}} &
+  \textbf{\begin{tabular}[c]{@{}c@{}}Atom\\ type\end{tabular}} &
+  \textbf{\begin{tabular}[c]{@{}c@{}}Lattice\\ type\end{tabular}} &
+  \textbf{N\_max} &
+  \multicolumn{1}{c}{\textbf{N}} &
+  \multicolumn{1}{c}{\textbf{\begin{tabular}[c]{@{}c@{}}D\_exp\\ (nm)\end{tabular}}} &
+  \multicolumn{1}{c}{\textbf{\begin{tabular}[c]{@{}c@{}}D\_calcd.\\ (nm)\end{tabular}}} &
+  \multicolumn{1}{c}{\textbf{\begin{tabular}[c]{@{}c@{}}Deviation\\ (\%)\end{tabular}}} \\ \midrule
+\multirow{2}{*}{CIAC-121} & \multirow{2}{*}{751.9}   & \multirow{2}{*}{Pt} & fcc & 68  &  &  &  &  \\
+                          &                          &                     & hcp & 71  &  &  &  &  \\ \midrule
+\multirow{2}{*}{Cu-MOC}   & \multirow{2}{*}{1524.74} & Pt                  & fcc & 137 &  &  &  &  \\
+                          &                          & Ru                  & hcp & 157 &  &  &  &  \\ \midrule
+MTC1                      & 212.33                   & Pd                  & fcc & 20  &  &  &  &  \\ \midrule
+OB4$^R$                   & 1421.93                  & Ag                  & fcc & 113 &  &  &  &  \\ \midrule
+\multirow{2}{*}{PCC-2a}   & \multirow{2}{*}{3061.58} & \multirow{2}{*}{Co} & fcc & 372 &  &  &  &  \\
+                          &                          &                     & hcp & 376 &  &  &  &  \\ \midrule
+Phos-cage                 & 71.06                    & Pd                  & fcc & 7   &  &  &  &  \\ \midrule
+PIC-1                     & 1103.76                  & Au                  & fcc & 88  &  &  &  &  \\ \midrule
+PIC-2                     & 2288.52                  & Au                  & fcc & 183 &  &  &  &  \\ \midrule
+PIC-3                     & 5385.74                  & Au                  & fcc & 429 &  &  &  &  \\ \midrule
+PIC-T                     & 1047.38                  & Pd                  & fcc & 97  &  &  &  &  \\ \bottomrule
+\end{tabular}
+\end{table}
 
 % The main parameters (cage, atom and lattice types, experimental diameters) and the calculated values (cavity size, maximum number of atoms, calculated diameter, number of atoms and the deviation between calculated and experimental diameters) are summarized in Table 1.
 
@@ -260,8 +306,6 @@ Table \ref{tab:characterization} presents encapsulation capacity and size charac
 %   }
 %   \label{tab:characterization}
 % \end{table}
-
-
 
 % Predicted nanocluster sizes (diameters and atom counts) were systematically compared with experimental values obtained from TEM analyses. The results, summarized in Table \ref{tab:results}, demonstrate that AtomPacker accurately predicts uNP sizes across the diverse set of supramolecular cages studied. The predicted diameters closely match the experimentally observed values, with deviations typically within 0.2 nm. Similarly, the predicted atom counts align well with estimates based on experimental data, validating the effectiveness of AtomPacker in modeling confined nanoparticles.
 
@@ -392,11 +436,50 @@ Table \ref{tab:characterization} presents encapsulation capacity and size charac
             \textbf{Phos-cage}      & 0.6  & 1.4 & 12.0 & 1.8 &   5.0 \\
             \textbf{PIC-1}          & 0.6  & 1.4 & 12.0 & 1.2 & 200.0 \\
             \textbf{PIC-2}          & 0.6  & 4.0 & 18.0 & 2.4 & 200.0 \\
-            \textbf{PIC-3}          & 0.25 & 4.0 & 30.0 & 2.4 & 200.0 \\
-            \textbf{PIC-T}          & 0.25 & 1.4 & 12.0 & 2.4 & 200.0 \\ \hline
+            \textbf{PIC-3}          & 0.6 & 4.0 & 30.0 & 2.4 & 200.0 \\
+            \textbf{PIC-T}          & 0.6 & 1.4 & 12.0 & 2.4 & 200.0 \\ \hline
         \end{tabular}
     }
     \label{stab:cavity-parameters}
 \end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Average estimated RMSF values for the crystallographic supramolecular cages.}
+  \begin{tabular}{lcc}
+    \hline
+    \textbf{SMC} & \textbf{$\langle B \rangle$ (\AA$^2$)} & \textbf{RMSF (\AA)} \\
+    \hline
+    CIAC-121  & 13.93 & 0.73 \\
+    Cu-MOC    & 5.98  & 0.48 \\
+    MTC1      & 6.92  & 0.51 \\
+    PCC-2a    & 7.75  & 0.54 \\
+    Phos-cage & 9.05  & 0.59 \\
+    \hline
+  \end{tabular}
+  \label{stab:rmsf}
+\end{table}
+
+% \begin{table}[h]
+%     \centering
+%     \caption{Packing parameters.}
+%     \scalebox{0.85}{
+%         \begin{tabular}{ccccccc}
+%             \hline
+%             \textbf{Supramolecular cage} & \textbf{Atom type} & \textbf{Lattice type} & \textbf{Clashing tolerance ($\text{\AA}$)} & \textbf{Rotation steps (°)} & \textbf{Translation steps ($\text{\AA}$)} \\ \hline
+%             \textbf{CIAC-121}       & Pt  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{Cu-MOC}         & Pt  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{MTC1}           & Pd  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{OB4$^R$}        & Ag  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{PCC-2a}         & Co  & hcp & 0.5 & 30 & 0.5 \\
+%             \textbf{Phos-cage}      & Pd  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{PIC-1}          & Au  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{PIC-2}          & Au  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{PIC-3}          & Au  & fcc & 0.0 & 30 & 0.5 \\
+%             \textbf{PIC-T}          & Pd  & fcc & 0.0 & 30 & 0.5 \\ \hline
+%         \end{tabular}
+%     }
+%     \label{stab:packing-parameters}
+% \end{table}
 
 \end{document}
