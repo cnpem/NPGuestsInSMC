@@ -6,6 +6,7 @@
 #SBATCH --cpus-per-task=16
 #SBATCH --partition=short-cpu
 #SBATCH --mem-per-cpu=5GB
-#SBATCH --array=0-13
+#SBATCH --array=0-12
+#SBATCH --time=12:00:00
 
-srun uv run main.py --index $SLURM_ARRAY_TASK_ID --verbose
+srun uv run main.py --config config.json --index $SLURM_ARRAY_TASK_ID --basedir predictions/
