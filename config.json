@@ -89,8 +89,24 @@
       "atom": "Pd",
       "lattice": "fcc",
       "optimization": {
+        "angles": [
+          -75,
+          -50,
+          -25,
+          0,
+          25,
+          50,
+          75
+        ],
         "clashing_tolerance": 0.5,
-        "optsave": false
+        "optsave": true,
+        "translations": [
+          -0.2,
+          -0.1,
+          0.0,
+          0.1,
+          0.2
+        ]
       }
     }
   },
