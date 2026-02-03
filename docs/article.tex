@@ -8,6 +8,7 @@
 \usepackage{url}	    % simple URL typesetting
 \usepackage{booktabs}	    % professional-quality tables
 \usepackage{multirow}
+\usepackage{siunitx}
 \usepackage{amsfonts}	    % blackboard math symbols
 \usepackage{amsmath}
 \usepackage{nicefrac}	    % compact symbols for 1/2, etc.
@@ -183,9 +184,9 @@ The theoretical maximum number of atoms within a cavity is estimated as:
 The cluster diameter is calculated using three approaches:
 
 \begin{enumerate}[label=(\arabic*)]
-    \item maximum interatomic distance (Eq. \ref{eqn:maximum-diameter});
-    \item volume-based diameter \cite{ase}; and
-    \item shape-based diameter \cite{ase}.
+    \item maximum interatomic distance (Eq.~\ref{eqn:maximum-diameter});
+    \item volume-based diameter~\cite{ase}; and
+    \item shape-based diameter~\cite{ase}.
 \end{enumerate}
 
 The maximum diameter method (\texttt{cage.cluster.diameter("maximum")}) is defined as the maximum pairwise distance between all atoms in the cluster, as described in Eq. \ref{eqn:maximum-diameter}.
@@ -216,7 +217,7 @@ Following these criteria, we identified 10 systems suitable for evaluation (\hl{
 
 \subsection{Data collection}
 
-The \textbf{PCC-2a} \hl{(Figure 1A)} is a highly negatively charged (30$^-$) cage with a large internal cavity.\hl{(Chem. Commun. 2012)} Zhou and coworkers demonstrated that this host can be used to prepare Co uNPs with a narrow size distribution (2.5~$\pm$~0.5 nm) in good agreement with the approximate dimension of the cavity ($\sim$~2.5 nm).\hl{(Angew. Chem. Int. Ed. 2018)} The authors proposed that Co$^{2+}$ ions are encapsulated in the cavity due to favorable electrostatic interactions with the highly anionic cage, such that nucleation and growth of the NPs occur predominantly inside PCC-2a. The critical role of PCC-2a's high charge density was underscored by comparison with PCC-2b, which carries only a $–$6 charge, which unlike PCC-2a, was unable to confine particle growth to its cavity. The confined nature of the uNP was further supported by XPS analysis. In addition, HRTEM images revealed a 2.01~$\text{\AA}$ lattice spacing, corresponding to a fcc crystal face of the formed uNPs. Of note, Co NPs are usually ordered in a hcp type lattice, but fcc type becomes more favorable below 20 nm. Therefore, this work has clearly demonstrated the ability of PCC-2a to control the size and shape of Co uNPs. Finally, the as-synthesized Co@PCC-2a showed improved catalytic activity in the hydrolysis of ammonia-borane, when compared to Co/PCC-2b or other readily available NPs. Subsequent studies expanded this encapsulation strategy to additional transition-metal uNPs.\hl{(Chem 2018, Cat. Today 2021)}
+The \textbf{PCC-2a} \hl{(Figure 1A)} is a highly negatively charged (30$^-$) cage with a large internal cavity.\hl{(Chem. Commun. 2012)} Zhou and coworkers demonstrated that this host can be used to prepare Co uNPs with a narrow size distribution (2.5~$\pm$~0.5 nm) in good agreement with the approximate dimension of the cavity ($\sim$~2.5 nm).\hl{(Angew. Chem. Int. Ed. 2018)} The authors proposed that Co$^{2+}$ ions are encapsulated in the cavity due to favorable electrostatic interactions with the highly anionic cage, such that nucleation and growth of the NPs occur predominantly inside PCC-2a. The critical role of PCC-2a's high charge density was underscored by comparison with PCC-2b, which carries only a $-$6 charge, which unlike PCC-2a, was unable to confine particle growth to its cavity. The confined nature of the uNP was further supported by XPS analysis. In addition, HRTEM images revealed a 2.01~$\text{\AA}$ lattice spacing, corresponding to a fcc crystal face of the formed uNPs. Of note, Co NPs are usually ordered in a hcp type lattice, but fcc type becomes more favorable below 20 nm. Therefore, this work has clearly demonstrated the ability of PCC-2a to control the size and shape of Co uNPs. Finally, the as-synthesized Co@PCC-2a showed improved catalytic activity in the hydrolysis of ammonia-borane, when compared to Co/PCC-2b or other readily available NPs. Subsequent studies expanded this encapsulation strategy to additional transition-metal uNPs.\hl{(Chem 2018, Cat. Today 2021)}
 
 In 2016, Chen and Liao reported the synthesis of a trigonal prismatic cage \textbf{CIAC-121} \hl{(Figure 1B)}, bearing 12 sulfur atoms designed to promote direct the sequestration of Pt$^{+}$ ions within the cavity.\hl{(J. Am. Chem. Soc. 2016)} Spontaneous reduction by the tiophene units led to the formation of ultrafine Pt NPs (1.4 nm), which were characterized by TEM, ICP--MS and MALDI--TOF. UV--Vis and XPS analyses further supported the conclusion that nanoparticle nucleation and growth occurred inside the cavity. Notably, Pt@CIAC-121 exhibited high electrocatalytic activity toward the hydrogen evolution reaction (HER), surpassing the performance of commercial Pt/C catalysts.
 
@@ -226,7 +227,7 @@ In 2015, Ma reported the synthesis of a supramolecular cage (\textbf{Cu-MOC}) co
 
 Han and co-workers developed a family of polycarbene cages (\textbf{PCC-x}) designed to confine gold nanoparticles.\hl{(ACIE2020)} Reduction of AuCl$_3$ in the presence of these hosts afforded a series of Au@PCC-x uNPs, with strong carbene-nanoparticle interactions confirmed by $^1$H/$^{13}$C NMR, DOSY NMR, and XPS analyses. An elegant feature of this system is the tunability of cage size: by varying the methylene linker length ($n = 1, 3, 7$), the authors obtained \textbf{PCC-1}, \textbf{PCC-2}, and \textbf{PCC-3}, which in turn directed the formation of gold nanoparticles of distinct sizes: 1.98~$\pm$~0.3~nm, 2.55~$\pm$~0.3~nm, and 3.31~$\pm$~0.3~nm, respectively. Among these, the smallest member (Au@PCC-1), yielded the most active catalyst, consistent with the general trend of enhanced catalytic performance for smaller nanoparticles. In addition, the confinement effect imparted excellent stability and recyclability, underscoring the utility of carbene-based cages as robust hosts for catalytically active noble metal nanoparticles.
 
-More recently, Han's group reported the design of an NHC (triazolium)-functionalized organic cage, \textbf{PCC-T}, which was employed to direct the growth of palladium nanoparticles with a mean diameter of 2.06~$\pm$~0.02~nm.\hl{(Nat. Sci. Rev. 2022, 9, 1)} The NHC unit proved essential, as precordination of the Pd$^{2+}$ ions was confirmed by $^1$H NMR and DOSY measurements. Subsequent reduction with NaBH$_4$ afforded Pd@PCC-T, which was thoroughly characterized by ICP--MS, PXRD, and EDS mapping. Moreover, the uNP stabilizing Pd(0)-NHC interaction was further supported by XPS, which showed the negative shift of N 1s binding energy. Finally, HRTEM and PXRD both supported the formation of an fcc lattice structure. The as-synthesized Pd@PCC-T displayed excellent catalytic activity and stability in Sonogashira reactions.
+More recently, Han's group reported the design of an NHC (triazolium)-functionalized organic cage, \textbf{PCC-T}, which was employed to direct the growth of palladium nanoparticles with a mean diameter of 2.06~$\pm$~0.02~nm.\hl{(Nat. Sci. Rev. 2022, 9, 1)} The NHC unit proved essential, as precordination of the Pd$^{2+}$ ions was confirmed by $^1$H NMR and DOSY measurements. Subsequent reduction with NaBH$_4$ afforded Pd@PCC-T, which was thoroughly characterized by ICP-MS, PXRD, and EDS mapping. Moreover, the uNP stabilizing Pd(0)-NHC interaction was further supported by XPS, which showed the negative shift of N 1s binding energy. Finally, HRTEM and PXRD both supported the formation of an fcc lattice structure. The as-synthesized Pd@PCC-T displayed excellent catalytic activity and stability in Sonogashira reactions.
 
 In 2020, Mukherjee and coworkers reported an organic molecular barrel (\textbf{OB4$^R$}) bearing 8 diamine moieties, that was used as a template in Ag uNPs synthesis.\hl{(Chem. Eur. J. 2020, 26, 15007)} Indeed, the diamine moieties were capable of coordinating to Ag$^{+}$ ions as evidenced by numerous analytical methods ($^1$H NMR, DOSY, XPS, UV--Vis). After reduction small NPs formed (1.44~$\pm$~0.16~nm), within the cavity of the barrel. The encapsulation was supported by nitrogen adsorption/desorption experiments, that revealed reduced porosity after NP formation. In addition, UV--Vis analysis revealed a broad absorption peak (413 nm), that is generally associated with surface plasmon resonance effect typically observed in Ag uNPs. The PXRD experiment revealed 5 lattice plane signals characteristic of an fcc structure. The Ag@OB4$^R$ exerted an excellent catalytic activity in visible light induced Ullmann type aryl-aminations. The same coupling was not achievable by conventional Ulmann-type conditions.
 
@@ -246,39 +247,45 @@ For crystallographic cages, we quantified structural flexibility by computing th
 
 \noindent where $B$ is the isotropic B-factor.
 
-Average RMSF values for the cage atoms are reported in Supplementary Table \ref{stab:rmsf} \hl{(VALIDATE VALUES)}. Based on this flexibility metric, a uniform clashing tolerance of 0.5~$\text{\AA}$ was adopted for all crystallographic cages, assuming that thermal motion of cage atoms allows small local rearrangements to accommodate the encapsulated nanocluster.
+Average RMSF values for the cage atoms are reported in Supplementary Table~\ref{stab:rmsf} \hl{(VALIDATE VALUES)}. Based on this flexibility metric, a uniform clashing tolerance of 0.5~$\text{\AA}$ was adopted for all crystallographic cages, assuming that thermal motion of cage atoms allows small local rearrangements to accommodate the encapsulated nanocluster.
 
-The complete set of packing parameters are presented in Supplementary Table \ref{stab:packing-parameters}.
+The complete set of packing parameters are presented in Supplementary Table~\ref{stab:packing-parameters}.
 
-Table \ref{tab:characterization} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters were systematically compared with experimental values obtained from DLS and TEM measurements.
+Table~\ref{tab:characterization} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters were systematically compared with experimental values obtained from DLS and TEM measurements.
 
-\begin{table}[]
-\begin{tabular}{@{}cccccllll@{}}
-\toprule
-\textbf{\begin{tabular}[c]{@{}c@{}}Supramolecular \\ cage\end{tabular}} &
-  \textbf{\begin{tabular}[c]{@{}c@{}}Cavity\\ volume ()\end{tabular}} &
-  \textbf{\begin{tabular}[c]{@{}c@{}}Atom\\ type\end{tabular}} &
-  \textbf{\begin{tabular}[c]{@{}c@{}}Lattice\\ type\end{tabular}} &
-  \textbf{N\_max} &
-  \multicolumn{1}{c}{\textbf{N}} &
-  \multicolumn{1}{c}{\textbf{\begin{tabular}[c]{@{}c@{}}D\_exp\\ (nm)\end{tabular}}} &
-  \multicolumn{1}{c}{\textbf{\begin{tabular}[c]{@{}c@{}}D\_calcd.\\ (nm)\end{tabular}}} &
-  \multicolumn{1}{c}{\textbf{\begin{tabular}[c]{@{}c@{}}Deviation\\ (\%)\end{tabular}}} \\ \midrule
-\multirow{2}{*}{CIAC-121} & \multirow{2}{*}{751.9}   & \multirow{2}{*}{Pt} & fcc & 68  &  &  &  &  \\
-                          &                          &                     & hcp & 71  &  &  &  &  \\ \midrule
-\multirow{2}{*}{Cu-MOC}   & \multirow{2}{*}{1524.74} & Pt                  & fcc & 137 &  &  &  &  \\
-                          &                          & Ru                  & hcp & 157 &  &  &  &  \\ \midrule
-MTC1                      & 212.33                   & Pd                  & fcc & 20  &  &  &  &  \\ \midrule
-OB4$^R$                   & 1421.93                  & Ag                  & fcc & 113 &  &  &  &  \\ \midrule
-\multirow{2}{*}{PCC-2a}   & \multirow{2}{*}{3061.58} & \multirow{2}{*}{Co} & fcc & 372 &  &  &  &  \\
-                          &                          &                     & hcp & 376 &  &  &  &  \\ \midrule
-Phos-cage                 & 71.06                    & Pd                  & fcc & 7   &  &  &  &  \\ \midrule
-PIC-1                     & 1103.76                  & Au                  & fcc & 88  &  &  &  &  \\ \midrule
-PIC-2                     & 2288.52                  & Au                  & fcc & 183 &  &  &  &  \\ \midrule
-PIC-3                     & 5385.74                  & Au                  & fcc & 429 &  &  &  &  \\ \midrule
-PIC-T                     & 1047.38                  & Pd                  & fcc & 97  &  &  &  &  \\ \bottomrule
-\end{tabular}
+\begin{table}[htbp]
+  \centering
+
+  \caption{Encapsulation capacity and size characteristics of nanoclusters packed within supramolecular cages. Experimental diameters ($D_{\mathrm{exp}}$) are compared with predicted diameters based on maximum packing ($D_{\max}$), cavity volume ($D_{\mathrm{vol}}$), and cavity shape ($D_{\mathrm{shape}}$). Relative errors (RE) with respect to experimental values are reported in parentheses.}
+  \setlength{\tabcolsep}{6pt}
+  \renewcommand{\arraystretch}{1.15}
+
+  \begin{tabular}{@{}cccccccc@{}}
+    \toprule
+    \textbf{\begin{tabular}[c]{@{}c@{}}Supramolecular \\ cage\end{tabular}} &
+    \textbf{\begin{tabular}[c]{@{}c@{}}Cavity\\ volume (\AA$^{3}$)\end{tabular}} &
+    \textbf{\begin{tabular}[c]{@{}c@{}}Atom\\ type\end{tabular}} &
+    \textbf{\begin{tabular}[c]{@{}c@{}}Lattice\\ type\end{tabular}} &
+    \textbf{$N_{\max}$} &
+    \textbf{$N$} &
+    \textbf{$D_{\mathrm{exp}}$ (\AA)} &
+    \textbf{$D_{\max}$ (\AA\;[RE\,\%])} \\ \midrule
+    \multirow{2}{*}{CIAC-121}   & \multirow{2}{*}{752}     & \multirow{2}{*}{Pt} & fcc & 68  & 29  & 14.0 & 10.7 (-24) \\
+                                &                          &                     & hcp & 71  & 31  & 14.0 & 10.4 (-26) \\ \hline
+    \multirow{2}{*}{Cu-MOC}     & \multirow{2}{*}{1525}    & Pt                  & fcc & 137 & 36  & 11.1 & 15.9 (43)  \\
+                                &                          & Ru                  & hcp & 157 & 47  & 11.4 & 16.2 (42)  \\ \hline
+    MTC1                        & 212                      & Pd                  & fcc & 20  & 7   & 19.0 & 8.7  (-54) \\ \hline
+    OB4$^{R}$                   & 1422                     & Ag                  & fcc & 113 & 46  & 14.4 & 14.4 (0)   \\ \hline
+    \multirow{2}{*}{PCC-2a}     & \multirow{2}{*}{3062}    & \multirow{2}{*}{Co} & fcc & 372 & 175 & 25.0 & 19.9 (-20) \\
+                                &                          &                     & hcp & 376 & 176 & 25.0 & 17.5 (-30) \\ \hline
+    Phos-cage                   & 71                       & Pd                  & fcc & 7   & 3   & 8.5  & 3.9  (-54) \\ \hline
+    PIC-1                       & 1104                     & Au                  & fcc & 88  & 40  & 19.8 & 14.4 (-27) \\ \hline
+    PIC-2                       & 2289                     & Au                  & fcc & 183 & 105 & 25.5 & 18.2 (-29) \\ \hline
+    PIC-3                       & 5386                     & Au                  & fcc & 429 & 263 & 33.1 & 24.6 (-26) \\ \hline
+    PIC-T                       & 1047                     & Pd                  & fcc & 97  & 54  & 20.6 & 15.3 (-26) \\ \bottomrule
+  \end{tabular}\label{tab:characterization}
 \end{table}
+
 
 % The main parameters (cage, atom and lattice types, experimental diameters) and the calculated values (cavity size, maximum number of atoms, calculated diameter, number of atoms and the deviation between calculated and experimental diameters) are summarized in Table 1.
 
