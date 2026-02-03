@@ -9,4 +9,5 @@
 #SBATCH --array=0-12
 #SBATCH --time=12:00:00
 
+module load uv
 srun uv run main.py --config config.json --index $SLURM_ARRAY_TASK_ID --basedir predictions/
