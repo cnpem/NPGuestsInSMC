@@ -1,7 +1,7 @@
 # Files to ignore
-results/*/optimization.csv
-results/*/optimization/
-results/*/optimization.zip
+predictions/*/optimization.csv
+predictions/*/optimization/
+predictions/*/optimization.zip
 etc/
 
 # Debbuging

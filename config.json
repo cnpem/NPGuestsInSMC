@@ -222,7 +222,7 @@
   "PIC-T-Pd-fcc": {
     "cavity_detection": {
       "probe_in": 1.4,
-      "probe_out": 12.0,
+      "probe_out": 14.0,
       "removal_distance": 1.2,
       "step": 0.6,
       "volume_cutoff": 200.0
