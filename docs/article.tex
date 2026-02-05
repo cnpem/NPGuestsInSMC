@@ -297,46 +297,137 @@ To account for host dynamics in crystallographic cages, structural flexibility w
 
 The calculated average RMSF values for the cage atoms are reported in Supplementary Table \ref{stab:rmsf} \hl{(VALIDATE VALUES)}. Based on this flexibility metric, a uniform clashing tolerance of 0.5~$\text{\AA}$ was adopted for all crystallographic cages. This threshold assumes that thermal vibrations and local rearrangements of the cage framework can accommodate slightly larger nanoclusters than those allowed by strictly rigid models. The comprehensive set of packing parameters is provided in Supplementary Table \ref{stab:packing-parameters}.
 
+% Packed nanoclusters visualization
+\begin{figure}[H]
+  \centering
+
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/CIAC-121-Pt-fcc-29.png}
+    \caption{Pt@CIAC-121 (fcc-29)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/CIAC-121-Pt-hcp-31.png}
+    \caption{Pt@CIAC-121 (hcp-31)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/Cu-MOC-Pt-fcc-36.png}
+    \caption{Pt@Cu-MOC (fcc-36)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/Cu-MOC-Ru-hcp-47.png}
+    \caption{Ru@Cu-MOC (hcp-47)}
+  \end{subfigure}
+
+  \vspace{0.0em}
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/MTC1-Pd-fcc-7.png}
+    \caption{Pd@MTC1 (fcc-7)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/OB4r-Ag-fcc-46.png}
+    \caption{Ag@Phos-cage (fcc-46)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/PCC-2a-Co-fcc-175.png}
+    \caption{Co@PCC-2a (fcc-175)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/PCC-2a-Co-hcp-176.png}
+    \caption{Co@PCC-2a (hcp-176)}
+  \end{subfigure}
+
+  \vspace{0.0em}
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/Phos-cage-Pd-fcc-3.png}
+    \caption{Pd@Phos-cage (fcc-3)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/PIC-1-Au-fcc-40.png}
+    \caption{Au@PIC-1 (fcc-40)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/PIC-2-Au-fcc-105.png}
+    \caption{Au@PIC-2 (fcc-105)}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/PIC-3-Au-fcc-257.png}
+    \caption{Au@PIC-3 (fcc-257s)}
+  \end{subfigure}
+
+  \vspace{0.0em}
+
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/predictions/PIC-T-Pd-fcc-45.png}
+    \caption{Pd@PIC-T (fcc-45)}
+  \end{subfigure}
+
+  \caption{Visual representation of the packed nanoclusters within their respective supramolecular cages for the benchmark set of uNP@Cage systems. Cage atoms are colored by atom type, while nanocluster atoms are colored by element type. Images were generated using PyMOL \cite{pymol}.}
+  \label{fig:packed-nanoclusters}
+\end{figure}
+
+Figure~\ref{fig:packed-nanoclusters} illustrates the nanoclusters packed within their respective supramolecular cages for the uNP@Cages benchmark dataset. The visualizations demonstrate that AtomPacker consistently generates realistic representations of nanoclusters confined within a wide range of cage architectures. In all cases, nanoclusters were successfully packed within the cavities detected in the previous step, highlighting the robustness of the cavity identification and packing workflow. The figure further emphasizes the versatility of AtomPacker in accommodating diverse cage geometries and nanoparticle compositions. However, systems in which the cavity size is comparable to the atomic radii of the selected metal atoms (\eg, Pd in Phos-cage) require an additional grid-search optimization step to identify feasible packing configurations. A similar limitation is observed for cages with narrow cavities that will encapsulate a nanocluster with few atomic layers (\eg, Pd in MTC1). In these constrained environments, the initial nanocluster placement may result in steric clashes that hinder successful packing. The grid-search strategy systematically explores alternative initial positions, enabling the identification of sterically viable configurations. Consequently, this feature is particularly important for accurately modeling nanocluster encapsulation in highly confined supramolecular systems.
+
 Table~\ref{tab:nanocluster-characterization} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters ($D_{\mathrm{max}}$) were systematically compared with experimental values ($D_{\mathrm{exp}}$) obtained from DLS and TEM measurements. We observed an average relative error (RE) of $-17\%$, indicating that AtomPacker tends to underestimate the size of confined nanoclusters.
 
 \begin{table}[htbp]
   \centering
   \begin{threeparttable}
-
     \caption{Nanocluster packing characterization within supramolecular cages. \hl{CHECK $D_{\mathrm{exp}}$ VALUES AND REFERENCES}}
 
     \setlength{\tabcolsep}{8pt}
     \renewcommand{\arraystretch}{1.15}
 
-    \begin{tabular}{@{}lccccccc@{}}
+    \begin{tabular}{@{}lcccccccc@{}}
       \toprule
       \textbf{\begin{tabular}[c]{@{}c@{}}Supramolecular \\ cage\end{tabular}} &
-      \textbf{\begin{tabular}[c]{@{}c@{}}Cavity\\ volume (\AA$^{3}$)\end{tabular}} &
       \textbf{\begin{tabular}[c]{@{}c@{}}Atom\\ type\end{tabular}} &
       \textbf{\begin{tabular}[c]{@{}c@{}}Lattice\\ type\end{tabular}} &
-      \textbf{$N_{\mathrm{max}}$\tnote{$\ddagger$}} &
+      \textbf{\begin{tabular}[c]{@{}c@{}}Atom\\ radius (\AA)\end{tabular}} &
+      \textbf{$N_{\mathrm{max}}$\tnote{$\dagger$}} &
       \textbf{$N$} &
       \textbf{$D_{\mathrm{exp}}$ (\AA)} &
-      \textbf{$D_{\mathrm{max}}$ (\AA\;[RE\,\%])\tnote{$\dagger$}} \\ \midrule
-      \multirow{2}{*}{CIAC-121}   & \multirow{2}{*}{752}     & \multirow{2}{*}{Pt} & fcc & 68  & 29  & 14.0                         & 10.7 (-24) \\
-                                  &                          &                     & hcp & 71  & 31  & 14.0                         & 10.4 (-26) \\ \addlinespace
-      \multirow{2}{*}{Cu-MOC}     & \multirow{2}{*}{1525}    & Pt                  & fcc & 137 & 36  & 11.1                         & 15.9 (43)  \\
-                                  &                          & Ru                  & hcp & 157 & 47  & 11.4                         & 16.2 (42)  \\ \addlinespace
-      MTC1                        & 212                      & Pd                  & fcc & 20  & 7   & 19.0 \pm 4.0 \cite{Wang2016} & 8.7  (-54) \\ \addlinespace
-      OB4$^{R}$                   & 1422                     & Ag                  & fcc & 113 & 46  & 14.4                         & 14.4 (0)   \\ \addlinespace
-      \multirow{2}{*}{PCC-2a}     & \multirow{2}{*}{3062}    & \multirow{2}{*}{Co} & fcc & 372 & 175 & 25.0                         & 19.9 (-20) \\
-                                  &                          &                     & hcp & 376 & 176 & 25.0                         & 17.5 (-30) \\ \addlinespace
-      Phos-cage                   & 71                       & Pd                  & fcc & 7   & 3   & 8.5                          & 3.9  (-54) \\ \addlinespace
-      PIC-1                       & 1104                     & Au                  & fcc & 88  & 40  & 19.8                         & 14.4 (-27) \\ \addlinespace
-      PIC-2                       & 2289                     & Au                  & fcc & 183 & 105 & 25.5                         & 18.2 (-29) \\ \addlinespace
-      PIC-3                       & 5386                     & Au                  & fcc & 429 & 263 & 33.1                         & 24.6 (-26) \\ \addlinespace
-      PIC-T                       & 1226                     & Pd                  & fcc & 97  & 54  & 20.6                         & 15.3 (-26) \\ \bottomrule
+      \textbf{$D_{\mathrm{max}}$ (\AA\;[RE\,\%])\tnote{$\ddagger$}} \\ \midrule
+      \multirow{2}{*}{CIAC-121}   & \multirow{2}{*}{Pt} & fcc & 1.387                    & 68  & 29  & 14.0                         & 10.7 (-24) \\
+                                  &                     & hcp & 1.365                    & 71  & 31  & 14.0                         & 10.4 (-26) \\ \addlinespace
+      \multirow{2}{*}{Cu-MOC}     & Pt                  & fcc & 1.387                    & 137 & 36  & 11.1                         & 15.9 (43)  \\
+                                  & Ru                  & hcp & 1.325                    & 157 & 47  & 11.4                         & 16.2 (42)  \\ \addlinespace
+      MTC1                        & Pd                  & fcc & 1.375                    & 20  & 7   & 19.0 \pm 4.0 \cite{Wang2016} & 8.7  (-54) \\ \addlinespace
+      OB4$^{R}$                   & Ag                  & fcc & 1.445                    & 113 & 46  & 14.4                         & 14.4 (0)   \\ \addlinespace
+      \multirow{2}{*}{PCC-2a}     & \multirow{2}{*}{Co} & fcc & 1.253                    & 372 & 175 & 25.0                         & 19.9 (-20) \\
+                                  &                     & hcp & 1.249                    & 376 & 176 & 25.0                         & 17.5 (-30) \\ \addlinespace
+      Phos-cage                   & Pd                  & fcc & 1.375                    & 7   & 3   & 8.5                          & 3.9  (-54) \\ \addlinespace
+      PIC-1                       & Au                  & fcc & 1.442                    & 88  & 40  & 19.8                         & 14.4 (-27) \\ \addlinespace
+      PIC-2                       & Au                  & fcc & 1.442                    & 183 & 105 & 25.5                         & 18.2 (-29) \\ \addlinespace
+      PIC-3                       & Au                  & fcc & 1.442                    & 429 & 263 & 33.1                         & 24.6 (-26) \\ \addlinespace
+      PIC-T                       & Pd                  & fcc & 1.375                    & 97  & 54  & 20.6                         & 15.3 (-26) \\ \bottomrule
     \end{tabular}\label{tab:nanocluster-characterization}
 
     \begin{tablenotes}
       \footnotesize
-      \item[$\dagger$] Relative error (RE) is defined as $(D_{\mathrm{max}} - D_{\mathrm{exp}})/D_{\mathrm{exp}} \times 100$, reported in parentheses.
-      \item[$\ddagger$] Eq.~\ref{eqn:max-atoms}.
+      \item[$\dagger$] Eq.~\ref{eqn:max-atoms}.
+      \item[$\ddagger$] Relative error (RE) is defined as $(D_{\mathrm{max}} - D_{\mathrm{exp}})/D_{\mathrm{exp}} \times 100$, reported in parentheses.
     \end{tablenotes}
 
   \end{threeparttable}
@@ -402,16 +493,17 @@ Several factors may contribute to this discrepancy. First, the inherent flexibil
         \textbf{Probe Out (\AA)} &
         \textbf{\begin{tabular}[c]{@{}c@{}}Removal\\ distance (\AA)\end{tabular}} &
         \textbf{\begin{tabular}[c]{@{}c@{}}Volume\\ Cutoff (\AA$^3$)\end{tabular}} \\ \midrule
-        \textbf{CIAC-121}       & 0.6  & 2.8 &  8.0 & 1.8 & 200.0 \\ \addlinespace
-        \textbf{Cu-MOC}         & 0.6  & 1.4 & 12.0 & 3.6 & 200.0 \\ \addlinespace
-        \textbf{MTC1}           & 0.6  & 1.4 & 12.0 & 2.4 & 200.0 \\ \addlinespace
-        \textbf{OB4$^R$}        & 0.6  & 1.4 & 12.0 & 1.8 & 200.0 \\ \addlinespace
-        \textbf{PCC-2a}         & 0.6  & 1.4 &  8.0 & 1.8 & 200.0 \\ \addlinespace
-        \textbf{Phos-cage}      & 0.6  & 1.4 & 12.0 & 1.8 &   5.0 \\ \addlinespace
-        \textbf{PIC-1}          & 0.6  & 1.4 & 12.0 & 1.2 & 200.0 \\ \addlinespace
-        \textbf{PIC-2}          & 0.6  & 4.0 & 18.0 & 1.2 & 200.0 \\ \addlinespace
-        \textbf{PIC-3}          & 0.6  & 4.0 & 30.0 & 1.2 & 200.0 \\ \addlinespace
-        \textbf{PIC-T}          & 0.6  & 1.4 & 14.0 & 1.2 & 200.0 \\ \bottomrule
+
+        CIAC-121       & 0.6  & 2.8 &  8.0 & 1.8 & 200.0 \\ \addlinespace
+        Cu-MOC         & 0.6  & 1.4 & 12.0 & 3.6 & 200.0 \\ \addlinespace
+        MTC1           & 0.6  & 1.4 & 12.0 & 2.4 & 200.0 \\ \addlinespace
+        OB4$^R$        & 0.6  & 1.4 & 12.0 & 1.8 & 200.0 \\ \addlinespace
+        PCC-2a         & 0.6  & 1.4 &  8.0 & 1.8 & 200.0 \\ \addlinespace
+        Phos-cage      & 0.6  & 1.4 & 12.0 & 1.8 &   5.0 \\ \addlinespace
+        PIC-1          & 0.6  & 1.4 & 12.0 & 1.2 & 200.0 \\ \addlinespace
+        PIC-2          & 0.6  & 4.0 & 18.0 & 1.2 & 200.0 \\ \addlinespace
+        PIC-3          & 0.6  & 4.0 & 30.0 & 1.2 & 200.0 \\ \addlinespace
+        PIC-T          & 0.6  & 1.4 & 14.0 & 1.2 & 200.0 \\ \bottomrule
     \end{tabular}
 
     \label{stab:cavity-parameters}
@@ -436,6 +528,45 @@ Several factors may contribute to this discrepancy. First, the inherent flexibil
     Phos-cage & 9.05  & 0.59 \\ \bottomrule
   \end{tabular}
   \label{stab:rmsf}
+\end{table}
+
+% Packing parameters table
+\begin{table}[h]
+    \centering
+    \caption{Packing parameters.}
+
+    \setlength{\tabcolsep}{8pt}
+    \renewcommand{\arraystretch}{1.15}
+
+    \scalebox{0.75}{
+      \begin{tabular}{lccccccc}
+        \toprule
+        \textbf{\begin{tabular}[c]{@{}c@{}}Supramolecular \\ cage\end{tabular}} &
+        \textbf{\begin{tabular}[c]{@{}c@{}}Atom\\ type\end{tabular}} &
+        \textbf{\begin{tabular}[c]{@{}c@{}}Lattice\\ type\end{tabular}} &
+        \textbf{\begin{tabular}[c]{@{}c@{}}Lattice\\ constants\end{tabular}} &
+        \textbf{\begin{tabular}[c]{@{}c@{}}Clashing\\ tolerance (\AA)\end{tabular}} &
+        \textbf{Rotations (°)} &
+        \textbf{Translations (\AA)} &
+        \textbf{\begin{tabular}[c]{@{}c@{}}Optimization\\ steps\end{tabular}} \\ \midrule
+
+        \multirow{2}{*}{CIAC-121}   & \multirow{2}{*}{Pt} & fcc & 3.9233             & 0.5 & 0                              & 0.0                            & 1       &  \\
+                                    &                     & hcp & (2.89,4.32)        & 0.5 & 0                              & 0.0                            & 1       &  \\ \addlinespace
+        \multirow{2}{*}{Cu-MOC}     & Pt                  & fcc & 3.9233             & 0.5 & 0                              & 0.0                            & 1       &  \\
+                                    & Ru                  & hcp & (2.7053, 4.2814)   & 0.5 & 0                              & 0.0                            & 1       &  \\ \addlinespace
+        MTC1                        & Pd                  & fcc & 3.8901             & 0.5 & (-75, -50, -25, 0, 25, 50, 75) & (-0.2, -0.1, 0.0, 0.1, 0.2)    & 42875   &  \\ \addlinespace
+        OB4$^R$                     & Ag                  & fcc & 4.0861             & 0.0 & 0                              & 0.0                            & 1       &  \\ \addlinespace
+        \multirow{2}{*}{PCC-2a}     & Co                  & fcc & 3.5445             & 0.0 & 0                              & 0.0                            & 1       &  \\
+                                    & Co                  & hcp & (2.5071, 4.0694)   & 0.0 & 0                              & 0.0                            & 1       &  \\ \addlinespace
+        Phos-cage                   & Pd                  & fcc & 3.8901             & 0.5 & (-75, -50, -25, 0, 25, 50, 75) & (-0.2, -0.1, 0.0, 0.1, 0.2)    & 1       &  \\ \addlinespace
+        PIC-1                       & Au                  & fcc & 4.0784             & 0.0 & 0                              & 0.0                            & 1       &  \\ \addlinespace
+        PIC-2                       & Au                  & fcc & 4.0784             & 0.0 & 0                              & 0.0                            & 1       &  \\ \addlinespace
+        PIC-3                       & Au                  & fcc & 4.0784             & 0.0 & 0                              & 0.0                            & 1       &  \\ \addlinespace
+        PIC-T                       & Pd                  & fcc & 3.8901             & 0.0 & 0                              & 0.0                            & 42875   &  \\ \bottomrule
+      \end{tabular}
+    }
+
+    \label{stab:packing-parameters}
 \end{table}
 
 \subsection{Supplementary Figures}
@@ -489,8 +620,6 @@ Several factors may contribute to this discrepancy. First, the inherent flexibil
   \caption{Three-dimensional previews of the ZOCXOH (CCDC: 1892128) \cite{CCDC1892128} supramolecular cage and associated features in AtomPacker. Images were generated using \texttt{plotly.express.scatter\_3d} \cite{plotly}.}
   \label{sfig:3dviews}
 \end{figure}
-
-\clearpage
 
 % Structuring elements figure
 \begin{figure}[H]
@@ -663,30 +792,7 @@ Several factors may contribute to this discrepancy. First, the inherent flexibil
   \end{subfigure}
 
   \caption{Visual representation of the detected openings for the benchmark set of supramolecular cages. Openings are colored in red.}
-  \label{sfig:cavities}
+  \label{sfig:openings}
 \end{figure}
-
-
-% \begin{table}[h]
-%     \centering
-%     \caption{Packing parameters.}
-%     \scalebox{0.85}{
-%         \begin{tabular}{ccccccc}
-%             \hline
-%             \textbf{Supramolecular cage} & \textbf{Atom type} & \textbf{Lattice type} & \textbf{Clashing tolerance ($\text{\AA}$)} & \textbf{Rotation steps (°)} & \textbf{Translation steps ($\text{\AA}$)} \\ \hline
-%             \textbf{CIAC-121}       & Pt  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{Cu-MOC}         & Pt  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{MTC1}           & Pd  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{OB4$^R$}        & Ag  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{PCC-2a}         & Co  & hcp & 0.5 & 30 & 0.5 \\
-%             \textbf{Phos-cage}      & Pd  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{PIC-1}          & Au  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{PIC-2}          & Au  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{PIC-3}          & Au  & fcc & 0.0 & 30 & 0.5 \\
-%             \textbf{PIC-T}          & Pd  & fcc & 0.0 & 30 & 0.5 \\ \hline
-%         \end{tabular}
-%     }
-%     \label{stab:packing-parameters}
-% \end{table}
 
 \end{document}
