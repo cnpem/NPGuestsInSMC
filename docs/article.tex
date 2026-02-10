@@ -286,18 +286,18 @@ Following these criteria, we identified 10 systems suitable for evaluation (Figu
   \end{subfigure}
 
   \vspace{0.0em}
-  \hfill
+
   \begin{subfigure}[b]{0.24\textwidth}
     \centering
     \includegraphics[width=\textwidth]{./images/cages/PIC-3.png}
     \caption{PIC-3}
   \end{subfigure}
+  \hspace{0.5em}
   \begin{subfigure}[b]{0.24\textwidth}
     \centering
     \includegraphics[width=\textwidth]{./images/cages/PIC-T.png}
     \caption{PIC-T}
   \end{subfigure}
-  \hfill
 
   \caption{Supramolecular cages for the benchmark set of uNP@Cage systems. Cage atoms are colored by atom type. Images were generated using PyMOL \cite{pymol}.}
   \label{fig:cages}
@@ -462,13 +462,13 @@ The calculated average RMSF values for the cage atoms are reported in Supplement
   \label{fig:packed-nanoclusters}
 \end{figure}
 
-Figure~\ref{fig:packed-nanoclusters} illustrates the nanoclusters packed within their respective supramolecular cages for the uNP@Cages benchmark dataset. The visualizations demonstrate that AtomPacker consistently generates realistic representations of nanoclusters confined within a wide range of cage architectures. In all cases, nanoclusters were successfully packed within the cavities detected in the previous step, highlighting the robustness of the cavity identification and packing workflow. The figure further emphasizes the versatility of AtomPacker in accommodating diverse cage geometries and nanoparticle compositions. However, systems in which the cavity size is comparable to the atomic radii of the selected metal atoms (\eg, Pd in Phos-cage) require an additional grid-search optimization step to identify feasible packing configurations. A similar limitation is observed for cages with narrow cavities that will encapsulate a nanocluster with few atomic layers (\eg, Pd in MTC1). In these constrained environments, the initial nanocluster placement may result in steric clashes that hinder successful packing. The grid-search strategy systematically explores alternative initial positions, enabling the identification of sterically viable configurations. Consequently, this feature is particularly important for accurately modeling nanocluster encapsulation in highly confined supramolecular systems.
+Figure~\ref{fig:packed-nanoclusters} illustrates the nanoclusters packed within their respective supramolecular cages for the uNP@Cages benchmark dataset. The visualizations demonstrate that AtomPacker consistently generates realistic representations of nanoclusters confined within a broad range of cage architectures. In all cases, nanoclusters were successfully packed within the cavities detected in the previous step, highlighting the robustness of the cavity identification and packing workflows.
 
-% Furthermore, analyzing the Cu-MOC system relevead that the predicted clusters are noncontigous, which explains why the predicted diameter is larger than the experimental value. By manually filtering out noncontiguous arrangements, we found that the maximum diameter of the largest contiguous cluster is \hl{11.5} \AA, which is much closer to the experimental value (11.1 \AA).
+The figure further emphasizes the versatility of AtomPacker in accommodating diverse cage geometries and nanoparticle compositions. However, systems in which the cavity size is comparable to the atomic radii of the selected metal atoms (\eg, Pd in Phos-cage) require an additional grid-search optimization step to identify feasible packing configurations. A similar limitation is observed for cages with narrow cavities that will encapsulate a nanocluster with few atomic layers (\eg, Pd in MTC1). In such constrained environments, the initial nanocluster placement may lead to steric clashes that prevent successful packing. The grid-search strategy systematically explores alternative initial positions, enabling the identification of sterically viable configurations. Consequently, this feature is particularly important for accurately modeling nanocluster encapsulation in highly confined supramolecular systems.
 
-\hl{We could enforce the continuity of the cluster by applying a clustering algorithm to the generated configurations, which would filter out noncontiguous arrangements and potentially yield a more accurate estimation of the cluster diameter.}
+Additionally, inspection of the Cu-MOC systems revealed that the generated nanoclusters do not always form a single contiguous aggregate. Instead, atoms may be distributed across multiple disconnected regions within the cavity, likely due to restrictions imposed by some narrow cavity openings. These observations suggest that nanocluster formation preferentially occurs in the innermost region of the cavity, rather than uniformly across the entire volume defined by the cavity-detection step. \todo{Preliminary tests indicate that defining a coarser region focused on the innermost cavity volume leads to diameter estimates that more closely match experimental values.}
 
-Table~\ref{tab:nanocluster-characterization} \todo{Check $D_{\mathrm{exp}}$ values and references to be included here. I just updated values for MCT1.} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters ($D_{\mathrm{max}}$) were systematically compared with experimental values ($D_{\mathrm{exp}}$) obtained from DLS and TEM measurements. We observed an average relative error (RE) of $-18\%$, indicating that AtomPacker tends to underestimate the size of confined nanoclusters.
+Table~\ref{tab:nanocluster-characterization} \todo{Check $D_{\mathrm{exp}}$ values and references to be included here. I just updated values for MCT1.} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters ($D_{\mathrm{max}}$) were systematically compared with experimental values ($D_{\mathrm{exp}}$) obtained from DLS and TEM measurements. We observed an average relative error (RE) of $-18\%$, indicating that AtomPacker tends to underestimate the size of confined nanoclusters. \todo{If we further explore the optimizations, we may be able to reduce this error, but it will take longer to run.}
 
 \begin{table}[htbp]
   \centering
@@ -513,6 +513,25 @@ Table~\ref{tab:nanocluster-characterization} \todo{Check $D_{\mathrm{exp}}$ valu
 \end{table}
 
 Several factors may contribute to this discrepancy. First, the inherent flexibility of supramolecular cages, which allow them to undergo conformational adjustments, enabling the encapsulation of nanoparticles larger than those predicted by static models, even when limited steric tolerance is considered. Second, experimental measurements often include contributions from solvation layers or aggregation effects that are not accounted for in our geometric packing model. Finally, accurately defining the cavity boundary remains challenging, particularly for cages with highly irregular geometries; in such cases, conservative cavity definitions may restrict the effective target region and underestimate the achievable packing density. Despite these limitations, the predicted nanocluster diameters generally fall within the expected experimental range, demonstrating the robustness and practical utility of AtomPacker for modeling confined nanoparticle systems.
+
+\subsection{Suitability for further molecular dynamics analysis}
+
+The modeled uNP@Cage systems are suitable as input structures for molecular dynamics (MD) simulations. We assessed this suitability by performing quantum mechanical molecular dynamics (QMMD) simulations using the GFN1-xTB Hamiltonian, as implemented in the xtb program. GFN1-xTB is a widely validated semiempirical tight-binding method designed to provide reliable geometries and energetics across the periodic table, including transition metals and noncovalent interactions~\cite{Bannwarth2020,Grimme2017}. The method has been successfully applied to molecular cages, supramolecular assemblies, and metallic as well as metal-ligand clusters, demonstrating robust performance for large and structurally complex systems~\cite{Bursch2017,Pokora2025,Li2025}.
+
+Organometallic cages were excluded from this analysis, as convergence issues were observed for uNP@Cage systems containing organometallic frameworks. Moreover, the use of higher-level quantum mechanical approaches, such as density functional theory (DFT), would require additional methodological considerations, including the definition of Hubbard parameters (DFT+U), systematic evaluation of multiple total spin states, and significantly higher computational cost, particularly for QMMD simulations. Importantly, the primary objective of this assessment was not high-accuracy energetics, but rather to determine whether AtomPacker-generated models are sufficiently robust to serve as general-purpose starting structures for MD simulations.
+
+Based on these criteria, we simulated the following systems: Ag@OB4r, Au@PIC-1, Au@PIC-2, Au@PIC-3, and Pd@PIC-T. For each initial structure, the total spin state was evaluated using the spin-polarized version of GFN1-xTB, with the lowest-energy spin state selected in all cases (see Supplementary Material \todo{Describe in Supplementary}). Following an initial energy minimization, 50 ps QMMD simulations were performed. During the simulations, all systems underwent global structural relaxation, including rearrangements within the metallic nanoclusters, without convergence issues or evidence of trapping in metastable states.
+
+Figure~\ref{fig:rmsd-md} shows the root-mean-square deviation (RMSD) profiles of the cage, the metallic nanocluster, and the complete uNP@Cage assembly as a function of time. The results indicate stable dynamical behavior after initial relaxation, confirming the structural integrity of both the host and guest components throughout the simulations.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\textwidth]{./images/example-md-rmsd.png}
+  \caption{Example QMMD analysis of a uNP@Cage system. Top: RMSD of the cage (black) and nanocluster (red) as a function of time; structures were aligned using the cage prior to RMSD calculation. Bottom: Potential energy profile during the energy minimization step.}
+  \label{fig:rmsd-md}
+\end{figure}
+
+Collectively, these findings demonstrate that AtomPacker-generated models constitute reliable starting structures for classical molecular mechanics (MM), hybrid QM/MM, and fully quantum mechanical MD simulations. For classical MD, appropriate force-field parameterization is required for both the cage and the metallic nanocluster. In fully quantum mechanical simulations, careful definition of the total charge and spin state of the system is essential to ensure physically meaningful results.
 
 \section{Conclusion}
 
