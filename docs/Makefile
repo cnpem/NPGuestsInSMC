@@ -1,6 +1,6 @@
 BUILD=./scripts/build.sh
 CLEANUP=./scripts/cleanup.sh
-TEXFILE=report.tex
+TEXFILE=article.tex
 MAKEINDEX=no
 
 .PHONY: build cleanup

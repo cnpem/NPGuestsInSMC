@@ -1,4 +1,8 @@
 # Files to ignore
+predictions/*/optimization.csv
+predictions/*/optimization/
+predictions/*/optimization.zip
+etc/
 
 # Debbuging
 .vscode/
