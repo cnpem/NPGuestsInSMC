@@ -17,6 +17,9 @@
 \usepackage{threeparttable}
 \usepackage{siunitx}
 
+% Para adicionar comentários:
+\usepackage[colorinlistoftodos]{todonotes}
+
 % Para destacar partes do texto:
 \usepackage{xcolor}
 \usepackage{soul}
@@ -226,25 +229,97 @@ We performed a comprehensive literature survey to identify suitable cage-confine
     \item sufficient experimental evidence of nanoparticle encapsulation, supported by heteronuclear and/or DOSY NMR, XPS, UV--Vis spectroscopy, gas adsorption/desorption analysis, or related methods.
 \end{enumerate}
 
-Following these criteria, we identified 10 systems suitable for evaluation (\hl{Figure 1}) and benchmarking of AtomPacker.
+Following these criteria, we identified 10 systems suitable for evaluation (Figure~\ref{fig:cages}) and benchmarking of AtomPacker.
+
+% Cages
+\begin{figure}[H]
+  \centering
+
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/CIAC-121.png}
+    \caption{CIAC-121}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/Cu-MOC.png}
+    \caption{Cu-MOC}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/MTC1.png}
+    \caption{MTC1}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/OB4r.png}
+    \caption{OB4r}
+  \end{subfigure}
+
+  \vspace{0.0em}
+
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/PCC-2a.png}
+    \caption{PCC-2a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/Phos-cage.png}
+    \caption{Phos-cage}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/PIC-1.png}
+    \caption{PIC-1}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/PIC-2.png}
+    \caption{PIC-2}
+  \end{subfigure}
+
+  \vspace{0.0em}
+  \hfill
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/PIC-3.png}
+    \caption{PIC-3}
+  \end{subfigure}
+  \begin{subfigure}[b]{0.24\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{./images/cages/PIC-T.png}
+    \caption{PIC-T}
+  \end{subfigure}
+  \hfill
+
+  \caption{Supramolecular cages for the benchmark set of uNP@Cage systems. Cage atoms are colored by atom type. Images were generated using PyMOL \cite{pymol}.}
+  \label{fig:cages}
+\end{figure}
 
 \subsection{Data collection}
 
-The \textbf{PCC-2a} \hl{(Figure 1A)} is a highly negatively charged (30$^-$) cage with a large internal cavity.\hl{(Chem. Commun. 2012)} Zhou and coworkers demonstrated that this host can be used to prepare Co uNPs with a narrow size distribution (2.5~$\pm$~0.5 nm) in good agreement with the approximate dimension of the cavity ($\sim$~2.5 nm).\hl{(Angew. Chem. Int. Ed. 2018)} The authors proposed that Co$^{2+}$ ions are encapsulated in the cavity due to favorable electrostatic interactions with the highly anionic cage, such that nucleation and growth of the NPs occur predominantly inside PCC-2a. The critical role of PCC-2a's high charge density was underscored by comparison with PCC-2b, which carries only a $-$6 charge, which unlike PCC-2a, was unable to confine particle growth to its cavity. The confined nature of the uNP was further supported by XPS analysis. In addition, HRTEM images revealed a 2.01~$\text{\AA}$ lattice spacing, corresponding to a fcc crystal face of the formed uNPs. Of note, Co NPs are usually ordered in a hcp type lattice, but fcc type becomes more favorable below 20 nm. Therefore, this work has clearly demonstrated the ability of PCC-2a to control the size and shape of Co uNPs. Finally, the as-synthesized Co@PCC-2a showed improved catalytic activity in the hydrolysis of ammonia-borane, when compared to Co/PCC-2b or other readily available NPs. Subsequent studies expanded this encapsulation strategy to additional transition-metal uNPs.\hl{(Chem 2018, Cat. Today 2021)}
+In 2016, Chen and Liao reported the synthesis of a trigonal prismatic cage \textbf{CIAC-121} (Figure~\ref{fig:cages}A), bearing 12 sulfur atoms designed to promote direct the sequestration of Pt$^{+}$ ions within the cavity.\hl{(J. Am. Chem. Soc. 2016)} Spontaneous reduction by the tiophene units led to the formation of ultrafine Pt NPs (1.4 nm), which were characterized by TEM, ICP--MS and MALDI--TOF. UV--Vis and XPS analyses further supported the conclusion that nanoparticle nucleation and growth occurred inside the cavity. Notably, Pt@CIAC-121 exhibited high electrocatalytic activity toward the hydrogen evolution reaction (HER), surpassing the performance of commercial Pt/C catalysts.
 
-In 2016, Chen and Liao reported the synthesis of a trigonal prismatic cage \textbf{CIAC-121} \hl{(Figure 1B)}, bearing 12 sulfur atoms designed to promote direct the sequestration of Pt$^{+}$ ions within the cavity.\hl{(J. Am. Chem. Soc. 2016)} Spontaneous reduction by the tiophene units led to the formation of ultrafine Pt NPs (1.4 nm), which were characterized by TEM, ICP--MS and MALDI--TOF. UV--Vis and XPS analyses further supported the conclusion that nanoparticle nucleation and growth occurred inside the cavity. Notably, Pt@CIAC-121 exhibited high electrocatalytic activity toward the hydrogen evolution reaction (HER), surpassing the performance of commercial Pt/C catalysts.
+In 2015, Ma reported the synthesis of a supramolecular cage (\textbf{Cu-MOC}; Figure~\ref{fig:cages}B) constructed of 12 copper paddlewheel complexes and 24 isophthalate bridging ligands.\hl{(JACS2015)} Building on this framework, Zhao's group later employed Cu-MOC as a host for platinum nanoparticle formation.\hl{(Chem. Mater. 2020)} UV--Vis titration experiments suggested pre-coordination of Pt$^{+}$ ions within the cage. Subsequent reduction with NaBH$_4$ yielded ultrafine Pt nanoparticles with an average diameter The resulting Pt@Cu-MOC was extensively characterized by XPS, PXRD, HAADF--STEM, and EDS, confirming the encapsulated nature of the nanoparticles. Importantly, it displayed markedly enhanced activity and selectivity in the stereoselective hydrogenation of olefins, outperforming common benchmark catalysts such as Pt/C and Pt@PVP.
 
-More recently, Jiang and co-workers reported the design of a functionalized imine cage, \textbf{MTC1}, assembled through dynamic covalent chemistry.\hl{(Angew. Chem. Int. Ed. 2019)} Incorporation of both imine and benzothiadiazole (BTD) units endowed the cage with strong coordination ability toward a range of transition metals, with particularly high selectivity for Pd$^{2+}$ ions. Pre-coordination was confirmed by DOSY NMR, XPS and fluorescence titration experiments. Subsequent reduction of the Pd$^{2+}$-cage complex with NaBH$_4$ yielded ultrafine Pd nanoparticles Pd$^{2+}$ that were uniformly dispersed. Formation of Pd@MTC1 was strongly supported by HAADF--STEM and EDX--mapping, DOSY NMR and XPS analyses. The cage supported catalyst was tested in a sequential, visible light induced aerobic hydroxylation followed by a reduction, where the second step was significantly accelerated by the confined Pd uNPs.
+More recently, Jiang and co-workers reported the design of a functionalized imine cage, \textbf{MTC1} (Figure~\ref{fig:cages}C), assembled through dynamic covalent chemistry.\hl{(Angew. Chem. Int. Ed. 2019)} Incorporation of both imine and benzothiadiazole (BTD) units endowed the cage with strong coordination ability toward a range of transition metals, with particularly high selectivity for Pd$^{2+}$ ions. Pre-coordination was confirmed by DOSY NMR, XPS and fluorescence titration experiments. Subsequent reduction of the Pd$^{2+}$-cage complex with NaBH$_4$ yielded ultrafine Pd nanoparticles Pd$^{2+}$ that were uniformly dispersed. Formation of Pd@MTC1 was strongly supported by HAADF--STEM and EDX--mapping, DOSY NMR and XPS analyses. The cage supported catalyst was tested in a sequential, visible light induced aerobic hydroxylation followed by a reduction, where the second step was significantly accelerated by the confined Pd uNPs.
 
-In 2015, Ma reported the synthesis of a supramolecular cage (\textbf{Cu-MOC}) constructed of 12 copper paddlewheel complexes and 24 isophthalate bridging ligands.\hl{(JACS2015)} Building on this framework, Zhao's group later employed Cu-MOC as a host for platinum nanoparticle formation.\hl{(Chem. Mater. 2020)} UV--Vis titration experiments suggested pre-coordination of Pt$^{+}$ ions within the cage. Subsequent reduction with NaBH$_4$ yielded ultrafine Pt nanoparticles with an average diameter The resulting Pt@Cu-MOC was extensively characterized by XPS, PXRD, HAADF--STEM, and EDS, confirming the encapsulated nature of the nanoparticles. Importantly, it displayed markedly enhanced activity and selectivity in the stereoselective hydrogenation of olefins, outperforming common benchmark catalysts such as Pt/C and Pt@PVP.
+In 2020, Mukherjee and coworkers reported an organic molecular barrel (\textbf{OB4$^R$}; Figure~\ref{fig:cages}D) bearing 8 diamine moieties, that was used as a template in Ag uNPs synthesis.\hl{(Chem. Eur. J. 2020, 26, 15007)} Indeed, the diamine moieties were capable of coordinating to Ag$^{+}$ ions as evidenced by numerous analytical methods ($^1$H NMR, DOSY, XPS, UV--Vis). After reduction small NPs formed (1.44~$\pm$~0.16~nm), within the cavity of the barrel. The encapsulation was supported by nitrogen adsorption/desorption experiments, that revealed reduced porosity after NP formation. In addition, UV--Vis analysis revealed a broad absorption peak (413 nm), that is generally associated with surface plasmon resonance effect typically observed in Ag uNPs. The PXRD experiment revealed 5 lattice plane signals characteristic of an fcc structure. The Ag@OB4$^R$ exerted an excellent catalytic activity in visible light induced Ullmann type aryl-aminations. The same coupling was not achievable by conventional Ulmann-type conditions.
 
-Han and co-workers developed a family of polycarbene cages (\textbf{PCC-x}) designed to confine gold nanoparticles.\hl{(ACIE2020)} Reduction of AuCl$_3$ in the presence of these hosts afforded a series of Au@PCC-x uNPs, with strong carbene-nanoparticle interactions confirmed by $^1$H/$^{13}$C NMR, DOSY NMR, and XPS analyses. An elegant feature of this system is the tunability of cage size: by varying the methylene linker length ($n = 1, 3, 7$), the authors obtained \textbf{PCC-1}, \textbf{PCC-2}, and \textbf{PCC-3}, which in turn directed the formation of gold nanoparticles of distinct sizes: 1.98~$\pm$~0.3~nm, 2.55~$\pm$~0.3~nm, and 3.31~$\pm$~0.3~nm, respectively. Among these, the smallest member (Au@PCC-1), yielded the most active catalyst, consistent with the general trend of enhanced catalytic performance for smaller nanoparticles. In addition, the confinement effect imparted excellent stability and recyclability, underscoring the utility of carbene-based cages as robust hosts for catalytically active noble metal nanoparticles.
+The \textbf{PCC-2a} (Figure~\ref{fig:cages}E) is a highly negatively charged (30$^-$) cage with a large internal cavity.\hl{(Chem. Commun. 2012)} Zhou and coworkers demonstrated that this host can be used to prepare Co uNPs with a narrow size distribution (2.5~$\pm$~0.5 nm) in good agreement with the approximate dimension of the cavity ($\sim$~2.5 nm).\hl{(Angew. Chem. Int. Ed. 2018)} The authors proposed that Co$^{2+}$ ions are encapsulated in the cavity due to favorable electrostatic interactions with the highly anionic cage, such that nucleation and growth of the NPs occur predominantly inside PCC-2a. The critical role of PCC-2a's high charge density was underscored by comparison with PCC-2b, which carries only a $-$6 charge, which unlike PCC-2a, was unable to confine particle growth to its cavity. The confined nature of the uNP was further supported by XPS analysis. In addition, HRTEM images revealed a 2.01~$\text{\AA}$ lattice spacing, corresponding to a fcc crystal face of the formed uNPs. Of note, Co NPs are usually ordered in a hcp type lattice, but fcc type becomes more favorable below 20 nm. Therefore, this work has clearly demonstrated the ability of PCC-2a to control the size and shape of Co uNPs. Finally, the as-synthesized Co@PCC-2a showed improved catalytic activity in the hydrolysis of ammonia-borane, when compared to Co/PCC-2b or other readily available NPs. Subsequent studies expanded this encapsulation strategy to additional transition-metal uNPs.\hl{(Chem 2018, Cat. Today 2021)}
 
-More recently, Han's group reported the design of an NHC (triazolium)-functionalized organic cage, \textbf{PCC-T}, which was employed to direct the growth of palladium nanoparticles with a mean diameter of 2.06~$\pm$~0.02~nm.\hl{(Nat. Sci. Rev. 2022, 9, 1)} The NHC unit proved essential, as precordination of the Pd$^{2+}$ ions was confirmed by $^1$H NMR and DOSY measurements. Subsequent reduction with NaBH$_4$ afforded Pd@PCC-T, which was thoroughly characterized by ICP-MS, PXRD, and EDS mapping. Moreover, the uNP stabilizing Pd(0)-NHC interaction was further supported by XPS, which showed the negative shift of N 1s binding energy. Finally, HRTEM and PXRD both supported the formation of an fcc lattice structure. The as-synthesized Pd@PCC-T displayed excellent catalytic activity and stability in Sonogashira reactions.
+In 2021, the Zhang group published the phosphine based organic molecular cage (\textbf{Phos-cage}; Figure~\ref{fig:cages}F).\hl{(Inorg. Chem. 2021, 60, 12517)} XRD analysis revealed a structure with inward-oriented amine groups and outward-pointing phosphine moieties, enabling control over nanoparticle stabilization depending on experimental conditions. In particular, the use of less coordinating solvents, such as methanol, favored the formation of ultrafine Pd nanoparticles (0.85~$\pm$~0.16~nm) confined within the cage cavity. DOSY measurements supported this encapsulation, showing comparable hydrodynamic diameters for the empty Phos-cage (8.03~$\pm$~0.16~$\text{\AA}$) and the Pd@Phos-cage (8.55~$\pm$~0.16~$\text{\AA}$). Further characterization by XPS revealed high Pd~3d$_{5/2}$ and Pd~3d$_{3/2}$ binding energies for the confined nanoparticles, indicating weak secondary interactions between the Pd core and the cage, consistent with internal confinement. The P~2p signal showed only a slight positive shift, suggesting negligible electronic interaction with the outward-facing phosphine groups, further supporting encapsulation. The catalytic activity was tested in Suzuki-Miyaura coupling reaction and reduction of \emph{p}-nitrophenol, where Pd@Phos-cage showed the high activity and improved stability compared to commercial Pd sources such as Pd$_2$(dba)$_3$, Pd/C, and Pd(PPh$_3$)$_2$Cl$_2$.
 
-In 2020, Mukherjee and coworkers reported an organic molecular barrel (\textbf{OB4$^R$}) bearing 8 diamine moieties, that was used as a template in Ag uNPs synthesis.\hl{(Chem. Eur. J. 2020, 26, 15007)} Indeed, the diamine moieties were capable of coordinating to Ag$^{+}$ ions as evidenced by numerous analytical methods ($^1$H NMR, DOSY, XPS, UV--Vis). After reduction small NPs formed (1.44~$\pm$~0.16~nm), within the cavity of the barrel. The encapsulation was supported by nitrogen adsorption/desorption experiments, that revealed reduced porosity after NP formation. In addition, UV--Vis analysis revealed a broad absorption peak (413 nm), that is generally associated with surface plasmon resonance effect typically observed in Ag uNPs. The PXRD experiment revealed 5 lattice plane signals characteristic of an fcc structure. The Ag@OB4$^R$ exerted an excellent catalytic activity in visible light induced Ullmann type aryl-aminations. The same coupling was not achievable by conventional Ulmann-type conditions.
+Han and co-workers developed a family of polycarbene cages (\textbf{PCC-x}) designed to confine gold nanoparticles.\hl{(ACIE2020)} Reduction of AuCl$_3$ in the presence of these hosts afforded a series of Au@PCC-x uNPs, with strong carbene-nanoparticle interactions confirmed by $^1$H/$^{13}$C NMR, DOSY NMR, and XPS analyses. An elegant feature of this system is the tunability of cage size: by varying the methylene linker length ($n = 1, 3, 7$), the authors obtained \textbf{PCC-1} (Figure~\ref{fig:cages}G), \textbf{PCC-2} (Figure~\ref{fig:cages}H), and \textbf{PCC-3} (Figure~\ref{fig:cages}I), which in turn directed the formation of gold nanoparticles of distinct sizes: 1.98~$\pm$~0.3~nm, 2.55~$\pm$~0.3~nm, and 3.31~$\pm$~0.3~nm, respectively. Among these, the smallest member (Au@PCC-1), yielded the most active catalyst, consistent with the general trend of enhanced catalytic performance for smaller nanoparticles. In addition, the confinement effect imparted excellent stability and recyclability, underscoring the utility of carbene-based cages as robust hosts for catalytically active noble metal nanoparticles.
 
-In 2021, the Zhang group published the phosphine based organic molecular cage (\textbf{Phos-cage}).\hl{(Inorg. Chem. 2021, 60, 12517)} XRD analysis revealed a structure with inward-oriented amine groups and outward-pointing phosphine moieties, enabling control over nanoparticle stabilization depending on experimental conditions. In particular, the use of less coordinating solvents, such as methanol, favored the formation of ultrafine Pd nanoparticles (0.85~$\pm$~0.16~nm) confined within the cage cavity. DOSY measurements supported this encapsulation, showing comparable hydrodynamic diameters for the empty Phos-cage (8.03~$\pm$~0.16~$\text{\AA}$) and the Pd@Phos-cage (8.55~$\pm$~0.16~$\text{\AA}$). Further characterization by XPS revealed high Pd~3d$_{5/2}$ and Pd~3d$_{3/2}$ binding energies for the confined nanoparticles, indicating weak secondary interactions between the Pd core and the cage, consistent with internal confinement. The P~2p signal showed only a slight positive shift, suggesting negligible electronic interaction with the outward-facing phosphine groups, further supporting encapsulation. The catalytic activity was tested in Suzuki-Miyaura coupling reaction and reduction of \emph{p}-nitrophenol, where Pd@Phos-cage showed the high activity and improved stability compared to commercial Pd sources such as Pd$_2$(dba)$_3$, Pd/C, and Pd(PPh$_3$)$_2$Cl$_2$.
+More recently, Han's group reported the design of an NHC (triazolium)-functionalized organic cage, \textbf{PCC-T} (Figure~\ref{fig:cages}J), which was employed to direct the growth of palladium nanoparticles with a mean diameter of 2.06~$\pm$~0.02~nm.\hl{(Nat. Sci. Rev. 2022, 9, 1)} The NHC unit proved essential, as precordination of the Pd$^{2+}$ ions was confirmed by $^1$H NMR and DOSY measurements. Subsequent reduction with NaBH$_4$ afforded Pd@PCC-T, which was thoroughly characterized by ICP-MS, PXRD, and EDS mapping. Moreover, the uNP stabilizing Pd(0)-NHC interaction was further supported by XPS, which showed the negative shift of N 1s binding energy. Finally, HRTEM and PXRD both supported the formation of an fcc lattice structure. The as-synthesized Pd@PCC-T displayed excellent catalytic activity and stability in Sonogashira reactions.
 
 \subsection{Nanocluster packing and characterization}
 
@@ -295,7 +370,7 @@ To account for host dynamics in crystallographic cages, structural flexibility w
 
 \noindent where $\text{B}$ is the isotropic B-factor.
 
-The calculated average RMSF values for the cage atoms are reported in Supplementary Table \ref{stab:rmsf} \hl{(VALIDATE VALUES)}. Based on this flexibility metric, a uniform clashing tolerance of 0.5~$\text{\AA}$ was adopted for all crystallographic cages. This threshold assumes that thermal vibrations and local rearrangements of the cage framework can accommodate slightly larger nanoclusters than those allowed by strictly rigid models. The comprehensive set of packing parameters is provided in Supplementary Table \ref{stab:packing-parameters}.
+The calculated average RMSF values for the cage atoms are reported in Supplementary Table~\ref{stab:rmsf} \todo{(Use precise values for B-factor based on correct experimental data. It requires clean PDB for the crystallographic cages with B-values. Here is currently an estimate.)}. Based on this flexibility metric, a uniform clashing tolerance of 0.5~$\text{\AA}$ was adopted for all crystallographic cages. This threshold assumes that thermal vibrations and local rearrangements of the cage framework can accommodate slightly larger nanoclusters than those allowed by strictly rigid models. The comprehensive set of packing parameters is provided in Supplementary Table \ref{stab:packing-parameters}.
 
 % Packed nanoclusters visualization
 \begin{figure}[H]
@@ -371,16 +446,16 @@ The calculated average RMSF values for the cage atoms are reported in Supplement
   \hfill
   \begin{subfigure}[b]{0.24\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{./images/predictions/PIC-3-Au-fcc-257.png}
-    \caption{Au@PIC-3 (fcc-257s)}
+    \includegraphics[width=\textwidth]{./images/predictions/PIC-3-Au-fcc-263.png}
+    \caption{Au@PIC-3 (fcc-263)}
   \end{subfigure}
 
   \vspace{0.0em}
 
   \begin{subfigure}[b]{0.24\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{./images/predictions/PIC-T-Pd-fcc-45.png}
-    \caption{Pd@PIC-T (fcc-45)}
+    \includegraphics[width=\textwidth]{./images/predictions/PIC-T-Pd-fcc-56.png}
+    \caption{Pd@PIC-T (fcc-56)}
   \end{subfigure}
 
   \caption{Visual representation of the packed nanoclusters within their respective supramolecular cages for the benchmark set of uNP@Cage systems. Cage atoms are colored by atom type, while nanocluster atoms are colored by element type. Images were generated using PyMOL \cite{pymol}.}
@@ -389,12 +464,16 @@ The calculated average RMSF values for the cage atoms are reported in Supplement
 
 Figure~\ref{fig:packed-nanoclusters} illustrates the nanoclusters packed within their respective supramolecular cages for the uNP@Cages benchmark dataset. The visualizations demonstrate that AtomPacker consistently generates realistic representations of nanoclusters confined within a wide range of cage architectures. In all cases, nanoclusters were successfully packed within the cavities detected in the previous step, highlighting the robustness of the cavity identification and packing workflow. The figure further emphasizes the versatility of AtomPacker in accommodating diverse cage geometries and nanoparticle compositions. However, systems in which the cavity size is comparable to the atomic radii of the selected metal atoms (\eg, Pd in Phos-cage) require an additional grid-search optimization step to identify feasible packing configurations. A similar limitation is observed for cages with narrow cavities that will encapsulate a nanocluster with few atomic layers (\eg, Pd in MTC1). In these constrained environments, the initial nanocluster placement may result in steric clashes that hinder successful packing. The grid-search strategy systematically explores alternative initial positions, enabling the identification of sterically viable configurations. Consequently, this feature is particularly important for accurately modeling nanocluster encapsulation in highly confined supramolecular systems.
 
-Table~\ref{tab:nanocluster-characterization} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters ($D_{\mathrm{max}}$) were systematically compared with experimental values ($D_{\mathrm{exp}}$) obtained from DLS and TEM measurements. We observed an average relative error (RE) of $-17\%$, indicating that AtomPacker tends to underestimate the size of confined nanoclusters.
+% Furthermore, analyzing the Cu-MOC system relevead that the predicted clusters are noncontigous, which explains why the predicted diameter is larger than the experimental value. By manually filtering out noncontiguous arrangements, we found that the maximum diameter of the largest contiguous cluster is \hl{11.5} \AA, which is much closer to the experimental value (11.1 \AA).
+
+\hl{We could enforce the continuity of the cluster by applying a clustering algorithm to the generated configurations, which would filter out noncontiguous arrangements and potentially yield a more accurate estimation of the cluster diameter.}
+
+Table~\ref{tab:nanocluster-characterization} \todo{Check $D_{\mathrm{exp}}$ values and references to be included here. I just updated values for MCT1.} summarizes the encapsulation capacity and size characteristics of nanoclusters within the supramolecular cages. Predicted nanocluster diameters ($D_{\mathrm{max}}$) were systematically compared with experimental values ($D_{\mathrm{exp}}$) obtained from DLS and TEM measurements. We observed an average relative error (RE) of $-18\%$, indicating that AtomPacker tends to underestimate the size of confined nanoclusters.
 
 \begin{table}[htbp]
   \centering
   \begin{threeparttable}
-    \caption{Nanocluster packing characterization within supramolecular cages. \hl{CHECK $D_{\mathrm{exp}}$ VALUES AND REFERENCES}}
+    \caption{Nanocluster packing characterization within supramolecular cages.}
 
     \setlength{\tabcolsep}{8pt}
     \renewcommand{\arraystretch}{1.15}
@@ -421,7 +500,7 @@ Table~\ref{tab:nanocluster-characterization} summarizes the encapsulation capaci
       PIC-1                       & Au                  & fcc & 1.442                    & 88  & 40  & 19.8                         & 14.4 (-27) \\ \addlinespace
       PIC-2                       & Au                  & fcc & 1.442                    & 183 & 105 & 25.5                         & 18.2 (-29) \\ \addlinespace
       PIC-3                       & Au                  & fcc & 1.442                    & 429 & 263 & 33.1                         & 24.6 (-26) \\ \addlinespace
-      PIC-T                       & Pd                  & fcc & 1.375                    & 97  & 54  & 20.6                         & 15.3 (-26) \\ \bottomrule
+      PIC-T                       & Pd                  & fcc & 1.375                    & 113 & 56  & 20.6                         & 14.6 (-29) \\ \bottomrule
     \end{tabular}\label{tab:nanocluster-characterization}
 
     \begin{tablenotes}
