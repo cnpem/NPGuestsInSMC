@@ -13,6 +13,7 @@
       "atom": "Pt",
       "lattice": "fcc",
       "optimization": {
+        "clashing_tolerance": 0.5,
         "optsave": false
       }
     }
