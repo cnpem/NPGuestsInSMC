@@ -33,6 +33,7 @@
       "c": 4.32,
       "lattice": "hcp",
       "optimization": {
+        "clashing_tolerance": 0.5,
         "optsave": false
       }
     }
