@@ -9,8 +9,8 @@ The project investigates the encapsulation of nanoparticles within supramolecula
 
 For each supramolecular cage (`data/*`), the study involves:
 
-- Detecting and characterizing cavities in supramolecular cages, using the [pyKVFinder](https://pypi.org/project/pyKVFinder/) (`>=v0.8.3`) package;
-- Fitting [nanoclusters](https://wiki.fysik.dtu.dk/ase/ase/cluster/cluster.html) within supramolecular cages and characterizing their properties, using [AtomPacker](https://pypi.org/project/AtomPacker/) (`>=v0.5.2`) package;
+- Detecting and characterizing cavities in supramolecular cages, using the [pyKVFinder](https://pypi.org/project/pyKVFinder/) (`>=v0.9.0`) package;
+- Fitting [nanoclusters](https://wiki.fysik.dtu.dk/ase/ase/cluster/cluster.html) within supramolecular cages and characterizing their properties, using [AtomPacker](https://pypi.org/project/AtomPacker/) (`>=v0.6.0`) package;
 - Comparing computational predictions with experimental data.
 
 For further details on the methodology, please to the detailed report provided in `docs/article.pdf`.

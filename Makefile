@@ -20,14 +20,6 @@ predictions: ## Run predictions
 	@echo "🚀 Running predictions"
 	@uv run main.py --config config.json --basedir predictions/
 
-.PHONY: experiments
-experiments: experiment1 ## Run all experiments
-
-.PHONY: experiment1
-experiment1: ## Run experiment 1: Grid spacing (steps)
-	@echo "🚀 Running experiment 1"
-	@uv run main.py --config experiments/steps.json --basedir experiments/steps/
-
 .PHONY: clean
 clean: ## Remove all untracked files (except .venv and data/)
 	@echo "🚀 Removing untracked files"
