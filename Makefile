@@ -20,6 +20,18 @@ predictions: ## Run predictions
 	@echo "🚀 Running predictions"
 	@uv run main.py --config config.json --basedir predictions/
 
+.PHONY: experiments
+experiments: ## Run experiments
+	@echo "🚀 Running experiments"
+	@echo "[1] Base parameters"
+	@uv run main.py --config experiments/parameters/base/config.json --basedir experiments/parameters/base
+	@echo "[2] Clashing tolerance"
+	@uv run main.py --config experiments/parameters/clash/config.json --basedir experiments/parameters/clash
+	@echo "[3] Optimization"
+	@uv run main.py --config experiments/parameters/opt/config.json --basedir experiments/parameters/opt
+	@echo "[4] Optimization with clashing tolerance"
+	@uv run main.py --config experiments/parameters/optclash/config.json --basedir experiments/parameters/optclash
+
 .PHONY: clean
 clean: ## Remove all untracked files (except .venv and data/)
 	@echo "🚀 Removing untracked files"
