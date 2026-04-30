@@ -1,0 +1,37 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[margin=2cm]{geometry}
+
+% Uppercase panel labels (A–J)
+\renewcommand\thesubfigure{\textbf{\Alph{subfigure}}}
+
+\begin{document}
+
+\pagestyle{empty}
+
+% Structuring elements figure
+\begin{figure}
+  \centering
+
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{r3c1.png}
+    \caption{\texttt{Rank = 3}\\\texttt{Connectivity = 1}.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{r3c2.png}
+    \caption{\texttt{Rank = 3}\\\texttt{Connectivity = 2}.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{r3c3.png}
+    \caption{\texttt{Rank = 3}\\\texttt{Connectivity = 3}.}
+  \end{subfigure}
+\end{figure}
+
+\end{document}

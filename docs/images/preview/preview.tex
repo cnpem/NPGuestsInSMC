@@ -1,0 +1,50 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[margin=2cm]{geometry}
+
+% Uppercase panel labels (A–J)
+\renewcommand\thesubfigure{\textbf{\Alph{subfigure}}}
+
+\begin{document}
+
+\pagestyle{empty}
+
+\begin{figure}[htbp]
+  \centering
+
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{cage-preview.png}
+    \caption{Molecular structure.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{cavity-preview.png}
+    \caption{Cavity colored by depth.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{openings-preview.png}
+    \caption{Openings.}
+  \end{subfigure}
+
+  \vspace{1ex}
+
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{cluster-preview.png}
+    \caption{Confined Pt uNP.}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[t]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{combined-preview.png}
+    \caption{Combined view.}
+  \end{subfigure}
+\end{figure}
+
+\end{document}
