@@ -1,0 +1,170 @@
+\documentclass[10pt]{article}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[margin=1.2cm]{geometry}
+
+\begin{document}
+
+\pagestyle{empty}
+
+\begin{figure}[p]
+\centering
+
+% Compact spacing
+\setlength{\textfloatsep}{2pt}
+\setlength{\floatsep}{2pt}
+\setlength{\intextsep}{2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
+
+% Three-column layout
+\newcommand{\entrywidth}{0.155\textwidth}
+
+\captionsetup[subfigure]{justification=centering}
+
+% ==================================================
+% Helper macro (3 columns)
+% ==================================================
+
+\newcommand{\triplerow}[9]{
+
+% ---------- Titles ----------
+\makebox[0.32\textwidth][c]{\scriptsize\textbf{#1}}
+\hfill
+\makebox[0.32\textwidth][c]{\scriptsize\textbf{#2}}
+\hfill
+\makebox[0.32\textwidth][c]{\scriptsize\textbf{#3}}
+
+\vspace{-0.5em}
+
+% ---------- Images ----------
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{#4}
+\end{subfigure}
+\hspace{0.003\textwidth}
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{#5}
+\end{subfigure}
+\hfill
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{#6}
+\end{subfigure}
+\hspace{0.003\textwidth}
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{#7}
+\end{subfigure}
+\hfill
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{#8}
+\end{subfigure}
+\hspace{0.003\textwidth}
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{#9}
+\end{subfigure}
+
+\vspace{-1em}
+
+% ---------- Labels ----------
+\makebox[\entrywidth][c]{\tiny no opt.}
+\hspace{0.003\textwidth}
+\makebox[\entrywidth][c]{\tiny opt.}
+\hfill
+\makebox[\entrywidth][c]{\tiny no opt.}
+\hspace{0.003\textwidth}
+\makebox[\entrywidth][c]{\tiny opt.}
+\hfill
+\makebox[\entrywidth][c]{\tiny no opt.}
+\hspace{0.003\textwidth}
+\makebox[\entrywidth][c]{\tiny opt.}
+
+\vspace{0.0em}
+}
+
+% ==================================================
+% ROW 1
+% ==================================================
+
+\triplerow
+{PCC-2a$\subset$Co(fcc)}
+{PCC-2a$\subset$Co(hcp)}
+{CIAC-121$\subset$Pt(fcc)}
+{png/PCC-2a-Co-fcc-175-base.png}
+{png/PCC-2a-Co-fcc-196-opt.png}
+{png/PCC-2a-Co-hcp-176-base.png}
+{png/PCC-2a-Co-hcp-194-opt.png}
+{png/CIAC-121-Pt-fcc-29-base.png}
+{png/CIAC-121-Pt-fcc-35-opt.png}
+
+% ==================================================
+% ROW 2
+% ==================================================
+
+\triplerow
+{CIAC-121$\subset$Pt(hcp)}
+{MTC1$\subset$Pd(fcc)}
+{Cu-MOC$\subset$Pt(fcc)}
+{png/CIAC-121-Pt-hcp-31-base.png}
+{png/CIAC-121-Pt-hcp-34-opt.png}
+{png/MTC1-Pd-fcc-1-base.png}
+{png/MTC1-Pd-fcc-7-opt.png}
+{png/Cu-MOC-Pt-fcc-36-base.png}
+{png/Cu-MOC-Pt-fcc-47-opt.png}
+
+% ==================================================
+% ROW 3
+% ==================================================
+
+\triplerow
+{Cu-MOC$\subset$Ru(hcp)}
+{PCC-1$\subset$Au(fcc)}
+{PCC-2$\subset$Au(fcc)}
+{png/Cu-MOC-Ru-hcp-47-base.png}
+{png/Cu-MOC-Ru-hcp-54-opt.png}
+{png/PCC-1-Au-fcc-40-base.png}
+{png/PCC-1-Au-fcc-50-opt.png}
+{png/PCC-2-Au-fcc-105-base.png}
+{png/PCC-2-Au-fcc-122-opt.png}
+
+% ==================================================
+% ROW 4
+% ==================================================
+
+\triplerow
+{PCC-3$\subset$Au(fcc)}
+{PCC-T$\subset$Pd(fcc)}
+{OB4r$\subset$Ag(fcc)}
+{png/PCC-3-Au-fcc-263-base.png}
+{png/PCC-3-Au-fcc-290-opt.png}
+{png/PCC-T-Pd-fcc-56-base.png}
+{png/PCC-T-Pd-fcc-67-opt.png}
+{png/OB4r-Ag-fcc-46-base.png}
+{png/OB4r-Ag-fcc-59-opt.png}
+
+% ==================================================
+% FINAL ROW
+% ==================================================
+
+\makebox[\textwidth][c]{\scriptsize\textbf{Phos-cage$\subset$Pd(fcc)}}
+
+\vspace{-0.5em}
+
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{png/Phos-cage-Pd-fcc-0-base.png}
+\end{subfigure}
+\hspace{0.003\textwidth}
+\begin{subfigure}{\entrywidth}
+    \includegraphics[width=\linewidth]{png/Phos-cage-Pd-fcc-3-opt.png}
+\end{subfigure}
+
+\vspace{-1em}
+
+\makebox[\entrywidth][c]{\tiny no opt.}
+\hspace{0.003\textwidth}
+\makebox[\entrywidth][c]{\tiny opt.}
+
+\vspace{0.0em}
+
+\end{figure}
+
+\end{document}
