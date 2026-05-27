@@ -1,6 +1,6 @@
 [project]
 name = "NPGuestsInSMC"
-version = "1.0.0a"
+version = "1.0.0a0"
 authors = [
   {name = "João V. S. Guerra", email = "joao.guerra@lnbio.cnpem.br"},
   {name = "Gabriel E. Jara"},
