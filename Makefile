@@ -15,11 +15,6 @@ check: ## Run code quality tools.
 	@echo "🚀 Static type checking: Running mypy"
 	@uv run mypy
 
-.PHONY: predictions
-predictions: ## Run predictions
-	@echo "🚀 Running predictions"
-	@uv run main.py --config config.json --basedir predictions/
-
 .PHONY: experiments
 experiments: ## Run experiments
 	@echo "🚀 Running experiments"
