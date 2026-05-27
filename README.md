@@ -33,23 +33,26 @@ make install
 
 ## Usage
 
-To perform the analysis, run:
+To reproduce the benchmarking analysis, run:
 
 ```bash
 make experiments
 ```
 
-To perform your own analysis, run:
+To perform a custom analysis, run:
 
 ```bash
 uv run main.py --config config.json --verbose
 ```
 
+> [!IMPORTANT]
+> Configuration files are located in `NPGuestsInSMC/experiments/parameters/` (e.g., under the `/base` directory). These `config.json` files are provided as examples and **must be adapted** for your specific directory structure, supramolecular cage system, and analysis conditions of each experiment.
+
 ## Citation
 
 - Guerra, J. V. S., Ribeiro-Filho, H. V., Jara, G. E., Bortot, L. O., Pereira, J. G. C., & Lopes-de-Oliveira, P. S. (2021). pyKVFinder: an efficient and integrable Python package for biomolecular cavity detection and characterization in data science. BMC bioinformatics, 22(1), 607. <https://doi.org/10.1186/s12859-021-04519-4>.
 
-- (manuscript in preparation) Guerra, J. V. S., Jara, G. E. & Szalóki, G. (2025) AtomPacker: a Python Package for the Modellization of Confined Nanoparticles.
+- (manuscript in preparation) Guerra, J. V. S., Jara, G. E., Hokama, R. H., Bourissou, D. & Szalóki, G. (2026) AtomPacker: a Python Package for the Modellization of Confined Nanoparticles.
 
 ## License
 
