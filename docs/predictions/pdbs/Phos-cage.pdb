@@ -1,0 +1,282 @@
+HEADER    Phos-cage
+HETATM    1  P1  RES     3       5.219   4.231  14.669  0.00  0.00           P
+HETATM    5  P2  RES     3      -0.301   9.752   9.149  0.00  0.00           P
+HETATM    2  C1  RES     3       4.770   3.547  13.037  0.00  0.00           C
+HETATM   49  C1  RES     3       5.903   5.863  14.220  0.00  0.00           C
+HETATM   95  C1  RES     3       3.587   4.680  15.353  0.00  0.00           C
+HETATM    3  N1  RES     3       2.812   1.863   8.550  0.00  0.00           N
+HETATM   50  N1  RES     3       7.587  10.350  12.262  0.00  0.00           N
+HETATM   96  N1  RES     3      -0.900   6.638  17.037  0.00  0.00           N
+HETATM    6  C2  RES     3       5.781   2.888  12.338  0.00  0.00           C
+HETATM   52  C2  RES     3       6.562   6.562  15.232  0.00  0.00           C
+HETATM   98  C2  RES     3       2.888   3.668  16.012  0.00  0.00           C
+HETATM    8  N2  RES     3       1.300   3.555   6.927  0.00  0.00           N
+HETATM   54  N2  RES     3       5.895  11.973  10.750  0.00  0.00           N
+HETATM  100  N2  RES     3      -2.523   8.150  15.345  0.00  0.00           N
+HETATM   11  C3  RES     3       5.562   2.353  11.087  0.00  0.00           C
+HETATM   57  C3  RES     3       7.097   7.813  15.012  0.00  0.00           C
+HETATM  103  C3  RES     3       1.637   3.888  16.547  0.00  0.00           C
+HETATM   10  C4  RES     3       4.315   2.459  10.474  0.00  0.00           C
+HETATM   56  C4  RES     3       6.991   8.426  13.765  0.00  0.00           C
+HETATM  102  C4  RES     3       1.024   5.135  16.441  0.00  0.00           C
+HETATM   23  C5  RES     3       3.275   3.081  11.185  0.00  0.00           C
+HETATM   69  C5  RES     3       6.369   7.715  12.725  0.00  0.00           C
+HETATM  115  C5  RES     3       1.735   6.175  15.819  0.00  0.00           C
+HETATM   21  C6  RES     3       3.513   3.621  12.442  0.00  0.00           C
+HETATM   67  C6  RES     3       5.829   6.458  12.964  0.00  0.00           C
+HETATM  113  C6  RES     3       2.992   5.937  15.279  0.00  0.00           C
+HETATM   18  C7  RES     3       4.143   1.924   9.059  0.00  0.00           C
+HETATM   64  C7  RES     3       7.526   9.841  13.593  0.00  0.00           C
+HETATM  110  C7  RES     3      -0.391   5.307  16.976  0.00  0.00           C
+HETATM   16  C8  RES     3       2.776   1.639   7.097  0.00  0.00           C
+HETATM   62  C8  RES     3       7.811  11.803  12.226  0.00  0.00           C
+HETATM  108  C8  RES     3      -2.353   6.674  17.261  0.00  0.00           C
+HETATM   13  C9  RES     3       2.999   0.172   6.713  0.00  0.00           C
+HETATM   59  C9  RES     3       9.278  12.187  12.450  0.00  0.00           C
+HETATM  105  C9  RES     3      -2.737   6.451  18.728  0.00  0.00           C
+HETATM   25  C10 RES     3       3.060   0.053   5.194  0.00  0.00           C
+HETATM   71  C10 RES     3       9.397  13.706  12.510  0.00  0.00           C
+HETATM  117  C10 RES     3      -4.256   6.390  18.847  0.00  0.00           C
+HETATM   28  C11 RES     3       1.803   0.580   4.553  0.00  0.00           C
+HETATM   74  C11 RES     3       8.870  14.347  11.253  0.00  0.00           C
+HETATM  120  C11 RES     3      -4.897   7.647  18.320  0.00  0.00           C
+HETATM   31  C12 RES     3       1.484   2.003   4.999  0.00  0.00           C
+HETATM   77  C12 RES     3       7.447  13.901  10.934  0.00  0.00           C
+HETATM  123  C12 RES     3      -4.451   7.966  16.897  0.00  0.00           C
+HETATM   34  C13 RES     3       1.465   2.153   6.511  0.00  0.00           C
+HETATM   80  C13 RES     3       7.297  12.389  10.915  0.00  0.00           C
+HETATM  126  C13 RES     3      -2.939   7.985  16.747  0.00  0.00           C
+HETATM   36  C14 RES     3      -0.108   4.003   6.969  0.00  0.00           C
+HETATM   82  C14 RES     3       5.447  11.932   9.342  0.00  0.00           C
+HETATM  128  C14 RES     3      -2.482   9.558  14.897  0.00  0.00           C
+HETATM   39  C15 RES     3      -0.153   5.381   7.562  0.00  0.00           C
+HETATM   85  C15 RES     3       4.069  11.338   9.297  0.00  0.00           C
+HETATM  131  C15 RES     3      -1.888   9.603  13.519  0.00  0.00           C
+HETATM   40  C16 RES     3       0.130   6.522   6.793  0.00  0.00           C
+HETATM   86  C16 RES     3       2.928  12.107   9.580  0.00  0.00           C
+HETATM  132  C16 RES     3      -2.657   9.320  12.378  0.00  0.00           C
+HETATM   42  C17 RES     3       0.078   7.779   7.316  0.00  0.00           C
+HETATM   88  C17 RES     3       1.671  11.584   9.528  0.00  0.00           C
+HETATM  134  C17 RES     3      -2.134   9.373  11.121  0.00  0.00           C
+HETATM   44  C18 RES     3      -0.197   7.991   8.618  0.00  0.00           C
+HETATM   90  C18 RES     3       1.459  10.282   9.253  0.00  0.00           C
+HETATM  136  C18 RES     3      -0.832   9.647  10.909  0.00  0.00           C
+HETATM   45  C19 RES     3      -0.452   6.908   9.435  0.00  0.00           C
+HETATM   91  C19 RES     3       2.542   9.465   8.998  0.00  0.00           C
+HETATM  137  C19 RES     3      -0.015   9.902  11.992  0.00  0.00           C
+HETATM   47  C20 RES     3      -0.474   5.621   8.887  0.00  0.00           C
+HETATM   93  C20 RES     3       3.829  10.013   8.976  0.00  0.00           C
+HETATM  139  C20 RES     3      -0.563   9.924  13.279  0.00  0.00           C
+HETATM    4  H1  RES     3       2.094   1.952   9.051  0.00  0.00           H
+HETATM   51  H1  RES     3       7.497   9.849  11.544  0.00  0.00           H
+HETATM   97  H1  RES     3      -0.399   7.356  16.948  0.00  0.00           H
+HETATM    7  H2  RES     3       6.642   2.806  12.733  0.00  0.00           H
+HETATM   53  H2  RES     3       6.644   6.167  16.092  0.00  0.00           H
+HETATM   99  H2  RES     3       3.283   2.808  16.094  0.00  0.00           H
+HETATM   12  H3  RES     3       6.270   1.908  10.636  0.00  0.00           H
+HETATM   58  H3  RES     3       7.542   8.264  15.720  0.00  0.00           H
+HETATM  104  H3  RES     3       1.186   3.180  16.992  0.00  0.00           H
+HETATM   24  H5  RES     3       2.407   3.134  10.806  0.00  0.00           H
+HETATM   70  H5  RES     3       6.316   8.094  11.857  0.00  0.00           H
+HETATM  116  H5  RES     3       1.355   7.043  15.766  0.00  0.00           H
+HETATM   22  H6  RES     3       2.804   4.048  12.907  0.00  0.00           H
+HETATM   68  H6  RES     3       5.402   5.993  12.254  0.00  0.00           H
+HETATM  114  H6  RES     3       3.457   6.646  14.852  0.00  0.00           H
+HETATM   17  H8  RES     3       3.518   2.172   6.690  0.00  0.00           H
+HETATM   63  H8  RES     3       7.278  12.210  12.968  0.00  0.00           H
+HETATM  109  H8  RES     3      -2.760   5.932  16.728  0.00  0.00           H
+HETATM   35  H13 RES     3       0.709   1.613   6.882  0.00  0.00           H
+HETATM   81  H13 RES     3       7.837  12.018  10.159  0.00  0.00           H
+HETATM  127  H13 RES     3      -2.568   8.741  17.287  0.00  0.00           H
+HETATM   41  H16 RES     3       0.368   6.415   5.878  0.00  0.00           H
+HETATM   87  H16 RES     3       3.036  13.022   9.818  0.00  0.00           H
+HETATM  133  H16 RES     3      -3.572   9.082  12.486  0.00  0.00           H
+HETATM   43  H17 RES     3       0.238   8.524   6.750  0.00  0.00           H
+HETATM   89  H17 RES     3       0.925  12.150   9.688  0.00  0.00           H
+HETATM  135  H17 RES     3      -2.700   9.212  10.376  0.00  0.00           H
+HETATM   46  H19 RES     3      -0.612   7.036  10.363  0.00  0.00           H
+HETATM   92  H19 RES     3       2.414   8.537   8.838  0.00  0.00           H
+HETATM  138  H19 RES     3       0.914  10.062  11.865  0.00  0.00           H
+HETATM   48  H20 RES     3      -0.717   4.890   9.442  0.00  0.00           H
+HETATM   94  H20 RES     3       4.561   9.458   8.733  0.00  0.00           H
+HETATM  140  H20 RES     3      -0.008  10.167  14.011  0.00  0.00           H
+HETATM    9  H2A RES     3       1.978   4.078   7.132  0.00  0.00           H
+HETATM   55  H2A RES     3       5.372  11.768  11.428  0.00  0.00           H
+HETATM  101  H2A RES     3      -2.318   7.472  14.822  0.00  0.00           H
+HETATM   19  H7A RES     3       4.680   2.490   8.448  0.00  0.00           H
+HETATM   65  H7A RES     3       6.960  10.452  14.130  0.00  0.00           H
+HETATM  111  H7A RES     3      -1.002   4.770  16.410  0.00  0.00           H
+HETATM   14  H9A RES     3       3.846  -0.153   7.111  0.00  0.00           H
+HETATM   60  H9A RES     3       9.604  11.790  13.296  0.00  0.00           H
+HETATM  106  H9A RES     3      -2.339   5.604  19.053  0.00  0.00           H
+HETATM   26 H10A RES     3       3.840   0.559   4.856  0.00  0.00           H
+HETATM   72 H10A RES     3       8.891  14.044  13.290  0.00  0.00           H
+HETATM  118 H10A RES     3      -4.594   5.610  18.341  0.00  0.00           H
+HETATM   27 H10B RES     3       3.182  -0.898   4.945  0.00  0.00           H
+HETATM   73 H10B RES     3      10.348  13.955  12.632  0.00  0.00           H
+HETATM  119 H10B RES     3      -4.505   6.268  19.798  0.00  0.00           H
+HETATM   29 H11A RES     3       1.045  -0.011   4.786  0.00  0.00           H
+HETATM   75 H11A RES     3       9.461  14.114  10.495  0.00  0.00           H
+HETATM  121 H11A RES     3      -4.664   8.405  18.911  0.00  0.00           H
+HETATM   30 H11B RES     3       1.909   0.565   3.568  0.00  0.00           H
+HETATM   76 H11B RES     3       8.885  15.332  11.359  0.00  0.00           H
+HETATM  122 H11B RES     3      -5.882   7.541  18.335  0.00  0.00           H
+HETATM   32 H12A RES     3       2.160   2.620   4.621  0.00  0.00           H
+HETATM   78 H12A RES     3       6.831  14.279  11.610  0.00  0.00           H
+HETATM  124 H12A RES     3      -4.829   7.290  16.281  0.00  0.00           H
+HETATM   33 H12B RES     3       0.600   2.264   4.636  0.00  0.00           H
+HETATM   79 H12B RES     3       7.186  14.264  10.050  0.00  0.00           H
+HETATM  125 H12B RES     3      -4.814   8.850  16.636  0.00  0.00           H
+HETATM   37 H14A RES     3      -0.645   3.379   7.520  0.00  0.00           H
+HETATM   83 H14A RES     3       6.071  11.380   8.805  0.00  0.00           H
+HETATM  129 H14A RES     3      -1.930  10.095  15.521  0.00  0.00           H
+HETATM   38 H14B RES     3      -0.487   4.015   6.054  0.00  0.00           H
+HETATM   84 H14B RES     3       5.435  12.846   8.963  0.00  0.00           H
+HETATM  130 H14B RES     3      -3.396   9.937  14.885  0.00  0.00           H
+HETATM   20 H7AB RES     3       4.526   1.011   9.026  0.00  0.00           H
+HETATM   66 H7AB RES     3       8.439   9.875  13.976  0.00  0.00           H
+HETATM  112 H7AB RES     3      -0.425   4.924  17.889  0.00  0.00           H
+HETATM   15 H9AB RES     3       2.258  -0.383   7.065  0.00  0.00           H
+HETATM   61 H9AB RES     3       9.833  11.835  11.708  0.00  0.00           H
+HETATM  107 H9AB RES     3      -2.385   7.192  19.283  0.00  0.00           H
+CONECT    1    2   49   95
+CONECT    2    1    6   21   21
+CONECT    3   18   16    4
+CONECT    4    3
+CONECT    5   44   90  136
+CONECT    6    2   11   11    7
+CONECT    7    6
+CONECT    8   34   36    9
+CONECT    9    8
+CONECT   10   11   23   23   18
+CONECT   11    6    6   12   10
+CONECT   12   11
+CONECT   13   16   25   14   15
+CONECT   14   13
+CONECT   15   13
+CONECT   16    3   34   17   13
+CONECT   17   16
+CONECT   18    3   10   19   20
+CONECT   19   18
+CONECT   20   18
+CONECT   21    2    2   23   22
+CONECT   22   21
+CONECT   23   10   10   24   21
+CONECT   24   23
+CONECT   25   13   28   26   27
+CONECT   26   25
+CONECT   27   25
+CONECT   28   25   31   29   30
+CONECT   29   28
+CONECT   30   28
+CONECT   31   28   34   32   33
+CONECT   32   31
+CONECT   33   31
+CONECT   34    8   16   31   35
+CONECT   35   34
+CONECT   36    8   39   37   38
+CONECT   37   36
+CONECT   38   36
+CONECT   39   36   40   40   47
+CONECT   40   39   39   42   41
+CONECT   41   40
+CONECT   42   40   44   44   43
+CONECT   43   42
+CONECT   44    5   42   42   45
+CONECT   45   44   47   47   46
+CONECT   46   45
+CONECT   47   39   45   45   48
+CONECT   48   47
+CONECT   49    1   52   67   67
+CONECT   50   64   62   51
+CONECT   51   50
+CONECT   52   49   57   57   53
+CONECT   53   52
+CONECT   54   80   82   55
+CONECT   55   54
+CONECT   56   57   69   69   64
+CONECT   57   52   52   58   56
+CONECT   58   57
+CONECT   59   62   71   60   61
+CONECT   60   59
+CONECT   61   59
+CONECT   62   50   80   63   59
+CONECT   63   62
+CONECT   64   50   56   65   66
+CONECT   65   64
+CONECT   66   64
+CONECT   67   49   49   69   68
+CONECT   68   67
+CONECT   69   56   56   70   67
+CONECT   70   69
+CONECT   71   59   74   72   73
+CONECT   72   71
+CONECT   73   71
+CONECT   74   71   77   75   76
+CONECT   75   74
+CONECT   76   74
+CONECT   77   74   80   78   79
+CONECT   78   77
+CONECT   79   77
+CONECT   80   54   62   77   81
+CONECT   81   80
+CONECT   82   54   85   83   84
+CONECT   83   82
+CONECT   84   82
+CONECT   85   82   86   86   93
+CONECT   86   85   85   88   87
+CONECT   87   86
+CONECT   88   86   90   90   89
+CONECT   89   88
+CONECT   90    5   88   88   91
+CONECT   91   90   93   93   92
+CONECT   92   91
+CONECT   93   85   91   91   94
+CONECT   94   93
+CONECT   95    1   98  113  113
+CONECT   96  110  108   97
+CONECT   97   96
+CONECT   98   95  103  103   99
+CONECT   99   98
+CONECT  100  126  128  101
+CONECT  101  100
+CONECT  102  103  115  115  110
+CONECT  103   98   98  104  102
+CONECT  104  103
+CONECT  105  108  117  106  107
+CONECT  106  105
+CONECT  107  105
+CONECT  108   96  126  109  105
+CONECT  109  108
+CONECT  110   96  102  111  112
+CONECT  111  110
+CONECT  112  110
+CONECT  113   95   95  115  114
+CONECT  114  113
+CONECT  115  102  102  116  113
+CONECT  116  115
+CONECT  117  105  120  118  119
+CONECT  118  117
+CONECT  119  117
+CONECT  120  117  123  121  122
+CONECT  121  120
+CONECT  122  120
+CONECT  123  120  126  124  125
+CONECT  124  123
+CONECT  125  123
+CONECT  126  100  108  123  127
+CONECT  127  126
+CONECT  128  100  131  129  130
+CONECT  129  128
+CONECT  130  128
+CONECT  131  128  132  132  139
+CONECT  132  131  131  134  133
+CONECT  133  132
+CONECT  134  132  136  136  135
+CONECT  135  134
+CONECT  136    5  134  134  137
+CONECT  137  136  139  139  138
+CONECT  138  137
+CONECT  139  131  137  137  140
+CONECT  140  139
+END

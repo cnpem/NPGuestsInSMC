@@ -1,0 +1,89 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[margin=2cm]{geometry}
+
+% Uppercase panel labels (A–J)
+\renewcommand\thesubfigure{\textbf{\Alph{subfigure}}}
+
+\begin{document}
+
+\pagestyle{empty}
+
+\begin{figure}[htbp]
+\centering
+
+% Reduce spacing between panels
+\setlength{\tabcolsep}{0pt}
+\captionsetup[subfigure]{justification=centering}
+
+% -------- Row 1 --------
+\begin{subfigure}{0.24\textwidth}
+	\includegraphics[width=\linewidth]{png/PCC-2a-cavity.png}
+    \caption{PCC-2a}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.24\textwidth}
+    \includegraphics[width=\linewidth]{png/CIAC-121-cavity.png}
+    \caption{CIAC-121}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.24\textwidth}
+    \includegraphics[width=\linewidth]{png/MTC1-cavity.png}
+    \caption{MTC1}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.24\textwidth}
+	\includegraphics[width=\linewidth]{png/Cu-MOC-cavity.png}
+    \caption{Cu-MOC}
+\end{subfigure}
+
+\vspace{0.0em}
+
+% -------- Row 2 --------
+\begin{subfigure}{0.24\textwidth}
+	\includegraphics[width=\linewidth]{png/PCC-1-cavity.png}
+    \caption{PCC-1}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.24\textwidth}
+	\includegraphics[width=\linewidth]{png/PCC-2-cavity.png}
+
+    \caption{PCC-2}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.24\textwidth}
+	\includegraphics[width=\linewidth]{png/PCC-3-cavity.png}
+    \caption{PCC-3}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.24\textwidth}
+    \includegraphics[width=\linewidth]{png/PCC-T-cavity.png}
+    \caption{PCC-T}
+\end{subfigure}
+
+\vspace{0.0em}
+
+% -------- Row 3 --------
+\begin{subfigure}{0.24\textwidth}
+    \includegraphics[width=\linewidth]{png/OB4r-cavity.png}
+    \caption{OB4r}
+\end{subfigure}
+\hspace{0.5em}
+\begin{subfigure}{0.24\textwidth}
+    \includegraphics[width=\linewidth]{png/Phos-cage-cavity.png}
+    \caption{Phos-cage}
+\end{subfigure}
+
+\vspace{0.2em}
+
+\begin{center}
+    \includegraphics[width=0.3\linewidth]{png/spectrum.png}
+    \vspace{0.2em}
+    {\small Cavity depth (\AA)}
+\end{center}
+
+\end{figure}
+
+\end{document}
