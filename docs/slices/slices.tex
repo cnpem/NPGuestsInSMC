@@ -1,0 +1,46 @@
+\documentclass{article}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[margin=2cm]{geometry}
+
+\renewcommand\thesubfigure{\textbf{\Alph{subfigure}}}
+
+\begin{document}
+\pagestyle{empty}
+
+\begin{figure}[htbp]
+\centering
+\captionsetup[subfigure]{justification=centering}
+
+% -------- Row 1: overview + PyMOL cut-away views --------
+\begin{subfigure}[b]{0.245\textwidth}
+    \includegraphics[width=\linewidth]{png/CIAC-121-overview.png}
+    \caption{Overview}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.235\textwidth}
+    \includegraphics[width=\linewidth]{png/CIAC-121-slice-xy.png}
+    \caption{xy plane}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.235\textwidth}
+    \includegraphics[width=\linewidth]{png/CIAC-121-slice-xz.png}
+    \caption{xz plane}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.235\textwidth}
+    \includegraphics[width=\linewidth]{png/CIAC-121-slice-yz.png}
+    \caption{yz plane}
+\end{subfigure}
+
+\vspace{0.8em}
+
+% -------- Row 2: 2D depth maps --------
+\begin{subfigure}{\textwidth}
+    \includegraphics[width=\linewidth]{png/CIAC-121-slices-2d.png}
+    \caption{2D depth maps of the same planes; opening points outlined in black}
+\end{subfigure}
+
+\end{figure}
+\end{document}
