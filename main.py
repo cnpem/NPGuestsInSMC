@@ -1,7 +1,9 @@
 import os
+import sys
 import time
 
-from src import cli, predict, summarize
+from src import cli, collect_performance, predict, summarize, validate_config
+from src.parser import write_time
 
 if __name__ == "__main__":
     # Parse command-line arguments
@@ -11,25 +13,34 @@ if __name__ == "__main__":
     # Select conditions to run
     selected_conditions = conditions if args.index == -1 else [conditions[args.index]]
 
+    # Validate every selected condition up front (unknown keys raise ValueError)
+    for condition in selected_conditions:
+        validate_config(condition, args.config[condition])
+
     # Handle dry run
     if args.dry_run:
-        print("Dry run selected. The following conditions would be run:")
+        print("Dry run selected. Configuration is valid. The following conditions would be run:")
         for condition in selected_conditions:
-            print(f"> {condition}")
-        exit(0)
+            done = os.path.exists(os.path.join(args.basedir, condition, "properties.csv"))
+            print(f"> {condition}{' (skip: properties.csv exists)' if done else ''}")
+        sys.exit(0)
 
     os.makedirs(args.basedir, exist_ok=True)
-    perf_file = os.path.join(args.basedir, "performance.csv")
-    with open(perf_file, "w") as f:
-        f.write("Condition,Time(s)\n")
 
     # Run simulations
     for condition in selected_conditions:
+        # Resume support: skip conditions that already completed
+        if os.path.exists(os.path.join(args.basedir, condition, "properties.csv")):
+            print(f"Skipping {condition}: properties.csv already exists.")
+            continue
         start_time = time.perf_counter()
-        predict(condition, args.config[condition], args.basedir, args.verbose)
-        end_time = time.perf_counter()
-        with open(perf_file, "a+") as f:
-            f.write(f"{condition},{end_time - start_time:.4f}\n")
+        _, stages = predict(condition, args.config[condition], args.basedir, args.verbose)
+        total = time.perf_counter() - start_time
+        nthreads = args.config[condition].get(
+            "nthreads", int(os.environ.get("SLURM_CPUS_PER_TASK", str(os.cpu_count() or 1)))
+        )
+        write_time(os.path.join(args.basedir, condition, "time.csv"), condition, total, stages, nthreads)
 
-    # Summarize all results into a single file
+    # Rebuild performance.csv and summary.csv from all condition folders
+    collect_performance(args.basedir)
     summarize(args.basedir)

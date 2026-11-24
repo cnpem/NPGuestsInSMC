@@ -1,11 +1,44 @@
 import os
 import shutil
+import time
 import zipfile
 
 from AtomPacker import Cage
 
+__all__ = ["predict", "validate_config"]
 
-def predict(condition: str, config: dict, basedir: str = "results", verbose: bool = False) -> Cage:
+# Allowed keys per configuration section. Unknown keys raise ValueError so
+# misplaced parameters (e.g. clashing_tolerance under packing.optimization)
+# fail loudly instead of silently falling back to defaults.
+_ALLOWED_KEYS: dict[str, set[str]] = {
+    "<root>": {"filename", "cavity_detection", "packing", "nthreads"},
+    "cavity_detection": {"step", "probe_in", "probe_out", "removal_distance", "volume_cutoff"},
+    "packing": {"atom", "lattice", "a", "b", "c", "clashing_tolerance", "optimization"},
+    "packing.optimization": {"angles", "translations", "optsave"},
+}
+
+
+def _check_keys(section: str, values: dict, condition: str) -> None:
+    unknown = set(values) - _ALLOWED_KEYS[section]
+    if unknown:
+        msg = (
+            f"Condition '{condition}': unknown key(s) {sorted(unknown)} in '{section}'. "
+            f"Allowed: {sorted(_ALLOWED_KEYS[section])}."
+        )
+        raise ValueError(msg)
+
+
+def validate_config(condition: str, config: dict) -> None:
+    """Raise ValueError if any section of a condition has unknown keys."""
+    _check_keys("<root>", config, condition)
+    _check_keys("cavity_detection", config["cavity_detection"], condition)
+    _check_keys("packing", config["packing"], condition)
+    _check_keys("packing.optimization", config["packing"].get("optimization", {}), condition)
+
+
+def predict(
+    condition: str, config: dict, basedir: str = "results", verbose: bool = False
+) -> tuple[Cage, dict[str, float]]:
     """Run the packing simulation for a given configuration.
 
     Parameters
@@ -21,22 +54,28 @@ def predict(condition: str, config: dict, basedir: str = "results", verbose: boo
 
     Returns
     -------
-    Cage
-        The Cage object after packing simulation.
+    tuple[Cage, dict[str, float]]
+        The Cage object after packing simulation and the wall-clock time (s)
+        of each stage: load, cavity_detection, openings, packing.
     """
+    validate_config(condition, config)
     print(f"Running prediction: {condition}")
+    timings: dict[str, float] = {}
 
     # Create results directory
     os.makedirs(f"{basedir}/{condition}", exist_ok=True)
 
     # Get nthreads
-    nthreads = config.get("nthreads", int(os.environ.get("SLURM_CPUS_PER_TASK", os.cpu_count())))
+    nthreads = config.get("nthreads", int(os.environ.get("SLURM_CPUS_PER_TASK", str(os.cpu_count() or 1))))
 
     # Load supramolecular cage structure
+    t0 = time.perf_counter()
     cage = Cage()
     cage.load(config["filename"])
+    timings["load"] = time.perf_counter() - t0
 
     # Detect cavities
+    t0 = time.perf_counter()
     cage.detect_cavity(
         step=config["cavity_detection"]["step"],
         probe_in=config["cavity_detection"]["probe_in"],
@@ -46,6 +85,7 @@ def predict(condition: str, config: dict, basedir: str = "results", verbose: boo
         nthreads=nthreads,
         verbose=verbose,
     )
+    timings["cavity_detection"] = time.perf_counter() - t0
 
     # Save cavity grid to file
     cage.cavity.save(os.path.join(f"{basedir}/{condition}", "cavity.pdb"))
@@ -55,7 +95,9 @@ def predict(condition: str, config: dict, basedir: str = "results", verbose: boo
         print(f"> Cavity volume: {cage.cavity.volume} A^3")
 
     # Estimate cavity openings and calculate properties
+    t0 = time.perf_counter()
     cage.cavity.detect_openings(openings_cutoff=10, nthreads=nthreads, verbose=verbose)
+    timings["openings"] = time.perf_counter() - t0
 
     # Save the openings grid to a file
     cage.cavity.openings.save(os.path.join(f"{basedir}/{condition}", "openings.pdb"))
@@ -67,6 +109,8 @@ def predict(condition: str, config: dict, basedir: str = "results", verbose: boo
         print(f"> Cavity openings diameter: {cage.cavity.openings.diameters} A")
 
     # Pack nanocluster inside the cavity
+    optimization = config["packing"].get("optimization", {})
+    t0 = time.perf_counter()
     cage.pack(
         atom_type=config["packing"]["atom"],
         lattice_type=config["packing"]["lattice"],
@@ -74,13 +118,14 @@ def predict(condition: str, config: dict, basedir: str = "results", verbose: boo
         b=config["packing"].get("b", None),
         c=config["packing"].get("c", None),
         clashing_tolerance=config["packing"].get("clashing_tolerance", 0.0),
-        angles=config["packing"]["optimization"].get("angles", [0.0]),
-        translations=config["packing"]["optimization"].get("translations", [0.0]),
-        optsave=config["packing"]["optimization"].get("optsave", False),
+        angles=optimization.get("angles", [0.0]),
+        translations=optimization.get("translations", [0.0]),
+        optsave=optimization.get("optsave", False),
         optdir=f"{basedir}/{condition}/optimization",
         nthreads=nthreads,
         verbose=verbose,
     )
+    timings["packing"] = time.perf_counter() - t0
 
     # If exists, compress optimization folder to save space
     opt_dir = os.path.join(basedir, condition, "optimization")
@@ -114,4 +159,4 @@ def predict(condition: str, config: dict, basedir: str = "results", verbose: boo
         if verbose:
             print(cage.cluster.summary)
 
-    return cage
+    return cage, timings
