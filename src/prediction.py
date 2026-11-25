@@ -5,14 +5,31 @@ import zipfile
 
 from AtomPacker import Cage
 
-__all__ = ["predict", "validate_config"]
+__all__ = ["OUTPUT_FILES", "predict", "resolve_nthreads", "validate_config"]
+
+# Files predict() writes into <basedir>/<condition>/ (plus time.csv from main.py)
+OUTPUT_FILES = (
+    "cavity.pdb",
+    "openings.pdb",
+    "cluster.pdb",
+    "optimization.csv",
+    "optimization.zip",
+    "properties.csv",
+    "time.csv",
+)
 
 # Allowed keys per configuration section. Unknown keys raise ValueError so
 # misplaced parameters (e.g. clashing_tolerance under packing.optimization)
 # fail loudly instead of silently falling back to defaults.
 _ALLOWED_KEYS: dict[str, set[str]] = {
     "<root>": {"filename", "cavity_detection", "packing", "nthreads"},
-    "cavity_detection": {"step", "probe_in", "probe_out", "removal_distance", "volume_cutoff"},
+    "cavity_detection": {
+        "step",
+        "probe_in",
+        "probe_out",
+        "removal_distance",
+        "volume_cutoff",
+    },
     "packing": {"atom", "lattice", "a", "b", "c", "clashing_tolerance", "optimization"},
     "packing.optimization": {"angles", "translations", "optsave"},
 }
@@ -36,8 +53,21 @@ def validate_config(condition: str, config: dict) -> None:
     _check_keys("packing.optimization", config["packing"].get("optimization", {}), condition)
 
 
+def resolve_nthreads(config: dict, nthreads: int | None = None) -> int:
+    """Thread count: config 'nthreads' > nthreads argument > $SLURM_CPUS_PER_TASK > all CPUs."""
+    if "nthreads" in config:
+        return int(config["nthreads"])
+    if nthreads is not None:
+        return nthreads
+    return int(os.environ.get("SLURM_CPUS_PER_TASK", str(os.cpu_count() or 1)))
+
+
 def predict(
-    condition: str, config: dict, basedir: str = "results", verbose: bool = False
+    condition: str,
+    config: dict,
+    basedir: str = "results",
+    verbose: bool = False,
+    nthreads: int | None = None,
 ) -> tuple[Cage, dict[str, float]]:
     """Run the packing simulation for a given configuration.
 
@@ -51,6 +81,8 @@ def predict(
         The base directory to save results, by default "results".
     verbose : bool, optional
         Whether to print detailed information, by default False.
+    nthreads : int | None, optional
+        Number of threads; see resolve_nthreads() for the precedence.
 
     Returns
     -------
@@ -66,7 +98,7 @@ def predict(
     os.makedirs(f"{basedir}/{condition}", exist_ok=True)
 
     # Get nthreads
-    nthreads = config.get("nthreads", int(os.environ.get("SLURM_CPUS_PER_TASK", str(os.cpu_count() or 1))))
+    nthreads = resolve_nthreads(config, nthreads)
 
     # Load supramolecular cage structure
     t0 = time.perf_counter()

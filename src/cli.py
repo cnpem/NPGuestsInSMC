@@ -19,6 +19,8 @@ def cli() -> argparse.Namespace:
         packing simulations.
         - basedir (str): Base directory to save results.
         - verbose (bool): Whether to print detailed information.
+        - resume (bool): Skip conditions that already have properties.csv.
+        - nthreads (int | None): Number of threads (None: auto).
 
     Raises
     ------
@@ -40,6 +42,7 @@ def cli() -> argparse.Namespace:
     uv run main.py --config config.json --all
     uv run main.py --index 2
     uv run main.py --all --verbose
+    uv run main.py --config config.json --nthreads 16 --resume
     """
     parser = argparse.ArgumentParser(description="Pack nanoparticles into a given supramolecular cage in config.json.")
     parser.add_argument("--config", required=True, type=str, help="Path to the configuration file.")
@@ -61,6 +64,18 @@ def cli() -> argparse.Namespace:
         default="results",
     )
     parser.add_argument(
+        "--resume",
+        action="store_true",
+        help="Skip conditions that already have properties.csv (resume an interrupted run). "
+        "Without it, each selected condition is re-run and its previous outputs are replaced.",
+    )
+    parser.add_argument(
+        "--nthreads",
+        type=int,
+        default=None,
+        help="Number of threads. Default: 'nthreads' in the config, else $SLURM_CPUS_PER_TASK, else all CPUs.",
+    )
+    parser.add_argument(
         "--verbose",
         action="store_true",
         help="Print detailed information about the selected configuration.",
@@ -76,5 +91,8 @@ def cli() -> argparse.Namespace:
     # Check index validity
     if args.index < -1 or args.index >= len(args.config):
         parser.error(f"Index {args.index} is out of range (0-{len(args.config.keys()) - 1}).")
+
+    if args.nthreads is not None and args.nthreads < 1:
+        parser.error("--nthreads must be >= 1.")
 
     return args

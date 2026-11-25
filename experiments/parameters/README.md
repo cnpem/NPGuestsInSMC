@@ -5,7 +5,7 @@ This directory contains the parameters used for the experiments in the paper. Ea
 - `base`: no optimization, no steric clashing tolerance
 - `clash`: no optimization, with steric clashing tolerance
 - `opt`: with optimization, no steric clashing tolerance
-- `opt_clash`: with optimization, with steric clashing tolerance
+- `optclash`: with optimization, with steric clashing tolerance
 
 Parameters are set in the `config.json` files within each subdirectory.
 
