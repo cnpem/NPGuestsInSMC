@@ -11,6 +11,7 @@ Date: 2026-11-25. All numbers in this report come from this branch, re-run on th
 | clash MRAE ≈ 32.8% | **pass**: 32.78% |
 | clash ≠ base, optclash ≠ opt | **pass** (every system packs more atoms with the 0.5 Å tolerance) |
 | All 4 × 13 conditions finished | **pass** |
+| AtomPacker 0.7.0 reproduces the 0.6.2 results | **pass** (base 13/13, clash 13/13, opt 4/13, optclash 4/13) |
 
 `make analyze` (`experiments/analyze.py`) runs these checks and writes `experiments/table2.csv`.
 
@@ -20,7 +21,9 @@ Date: 2026-11-25. All numbers in this report come from this branch, re-run on th
   `packing.optimization`, but the code reads it from `packing`. It silently defaulted to 0.0 Å, so the published
   clash results equal base and the optclash results equal opt. The configs are fixed, and unknown config keys
   now raise a `ValueError` (`validate_config`).
-- AtomPacker ≥ 0.6.2 (fixes an out-of-memory error for large cages), `.python-version` = 3.13, and an updated `uv.lock`.
+- AtomPacker ≥ 0.7.0 (0.6.2 fixes an out-of-memory error for large cages; 0.7.0 renames the `Cage.pack` keyword
+  `clashing_tolerance` to `clash_tolerance`, while the config key stays `clashing_tolerance`), `.python-version` = 3.13,
+  and an updated `uv.lock`.
 - Each condition writes a `time.csv` with per-stage timings (load / cavity_detection / openings / packing) and
   metadata (threads, CPU, host, Slurm job, Python and package versions, timestamp). These are collected into each
   strategy's `performance.csv`.
@@ -108,6 +111,27 @@ opt = opt re-run, volume = benchmark cavity volume.
 | PIC-T-Pd-fcc     |               1226 |             11.02 |                 2.97 |              0.03 |              0.65 |          2.04 |           2516 |      2563 |           0.0598 |           2542 |                0.0593 |
 | Phos-cage-Pd-fcc |                 71 |              1.49 |                 0.5  |              0.01 |              0.19 |          0.22 |            132 |       161 |           0.0038 |            172 |                0.004  |
 
+## AtomPacker 0.7.0 check
+
+The results above were computed with AtomPacker 0.6.2. After the requirement was raised to 0.7.0 (from PyPI), the
+pipeline was re-run into a scratch folder and every output was compared with the committed 0.6.2 results
+(`properties.csv` columns with tolerance 1e-6, plus the structure files).
+
+| Strategy | Systems re-run | Result |
+|---|---|---|
+| base | 13/13 | identical |
+| clash | 13/13 | identical |
+| opt | 4/13 (CIAC-121-Pt-hcp, Cu-MOC-Ru-hcp, MTC1-Pd-fcc, Phos-cage-Pd-fcc) | identical |
+| optclash | 4/13 (same systems) | identical |
+
+- **Code changes 0.6.2 → 0.7.0** (`git diff 0.6.2 0.7.0`): in `AtomPacker/`, only the keyword rename
+  (`clashing_tolerance` → `clash_tolerance`) and docstrings changed. The filtering code (`Cage._filter_clashing_atoms`)
+  is unchanged. `pyproject.toml` adds `joblib` as a declared dependency and allows plotly 7, which is only used by `preview()`.
+- **Not re-run:** the other 9 opt and 9 optclash systems (~7 h on three nodes). They go through the same `pack()` code
+  path as the 4 systems that were checked.
+- AtomPacker 0.7.0 from PyPI passes its own test suite (42 tests).
+- The `AtomPacker` column of `time.csv`/`performance.csv` still reads 0.6.2, the version that produced the committed results.
+
 ## Deviations, caveats and things not done
 
 - **Slurm instead of nohup/workstation.** Runs used `lbc-preempt` (`--exclusive`, 120G, `--requeue`) because
@@ -127,8 +151,9 @@ opt = opt re-run, volume = benchmark cavity volume.
   were ruled out. The likely cause is the old run's Python version (AtomPacker 0.5.4 does not build on 3.13) or its
   unrecorded machine/thread count, which cannot be reproduced. Profiling showed that ~91% of each configuration's time is
   ~1,900 `ase.Atoms.pop()` calls (≈ 39 of 43 ms). A vectorized deletion in AtomPacker would be a large speed-up (not done).
-- **AtomPacker version.** The benchmark used 0.6.2. The paper will cite v1.0.0; re-run `make experiments` and `make analyze`
-  with 1.0.0 before bumping the requirement.
+- **AtomPacker version.** The benchmark used 0.6.2; 0.7.0 gives identical results (see "AtomPacker 0.7.0 check"), but
+  9 opt and 9 optclash systems were not re-run with it. The paper will cite v1.0.0; re-run `make experiments` and
+  `make analyze` with 1.0.0 before bumping the requirement.
 - **Not rendered.** The tracked-change Word files (outside this repository) were validated against the OOXML
   schema but not rendered, because LibreOffice and pandoc are not available on the cluster.
 - `experiments/logs/` (Slurm logs) is ignored by git (`*.log`).
