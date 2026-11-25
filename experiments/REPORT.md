@@ -83,6 +83,7 @@ is from opt. For Phos-cage, base finds no feasible configuration (N_max is empty
 | Optimization time vs cavity volume | not reported | Pearson r = 0.72 (opt and optclash) |
 | Static time split (median full pass) | not reported | packing 30.2 s (54%), cavity detection 19.4 s (34%; 13.5 s of it is PCC-3), openings 5.5 s, load 0.45 s |
 | Figure 4 | old timings | regenerated: `docs/performance/performance_plot.png` (averages 4.3 s and 0.07 s/step) |
+| Figure 3 | base and opt structures only | clash and optclash structures added (4 panels per system): `docs/predictions/render_packings.py` (PyMOL) and `compose_packings.py`; base/opt structures unchanged |
 | Figure S7 | old timings | regenerated: `docs/performance/runtime_vs_volume.png` (13 points, r = 0.89) |
 
 Both figures were built with the unchanged plotting scripts from `docs/performance/experiments_performance.csv`.
