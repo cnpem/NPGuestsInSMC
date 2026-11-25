@@ -149,7 +149,7 @@ def predict(
         a=config["packing"].get("a", None),
         b=config["packing"].get("b", None),
         c=config["packing"].get("c", None),
-        clashing_tolerance=config["packing"].get("clashing_tolerance", 0.0),
+        clash_tolerance=config["packing"].get("clashing_tolerance", 0.0),
         angles=optimization.get("angles", [0.0]),
         translations=optimization.get("translations", [0.0]),
         optsave=optimization.get("optsave", False),

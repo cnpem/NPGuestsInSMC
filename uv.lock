@@ -19,11 +19,12 @@ wheels = [
 
 [[package]]
 name = "atompacker"
-version = "0.6.2"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ase" },
     { name = "biopython" },
+    { name = "joblib" },
     { name = "mdanalysis" },
     { name = "numpy" },
     { name = "pandas" },
@@ -32,9 +33,9 @@ dependencies = [
     { name = "scikit-learn" },
     { name = "tqdm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/b1/da/ea52fd5625db3575ef19d896e9ed3de6217d1b4b10515a66227fb93f83d9/atompacker-0.6.2.tar.gz", hash = "sha256:a73a7202af955724e48fe831cbb8d6f5806d743c4a3de4749274dadf97fbb321", size = 42939, upload-time = "2026-11-24T19:58:42.597Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/24/e0/f2df49865420a1671fa9dbe0e68a6dc09e383ea048df635c306114fbc303/atompacker-0.7.0.tar.gz", hash = "sha256:d4788f0d6d7431a20bc050d429171fcb5ecbc3ba9a03656fbc8594c474eaacb3", size = 43232, upload-time = "2026-11-25T17:20:59.865Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/6f/14/fec758306a213cf878b0b2751ed79547210405664e2164825d1215433cf7/atompacker-0.6.2-py3-none-any.whl", hash = "sha256:f8b52d4bf3655c6b20750969a1a2bd5358dcefc1e874937c5118468f135209be", size = 48487, upload-time = "2026-11-24T19:58:41.703Z" },
+    { url = "https://files.pythonhosted.org/packages/56/1d/0574c52a1951a3684a240dafd38764993fd1976177d46eccdca4b82f70f5/atompacker-0.7.0-py3-none-any.whl", hash = "sha256:3d5b187ac74b6e52416d65c7de1782715affa16ea5d724bde30e9e847cb24ab4", size = 48700, upload-time = "2026-11-25T17:20:58.752Z" },
 ]
 
 [[package]]
@@ -474,7 +475,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "atompacker", specifier = ">=0.6.2" },
+    { name = "atompacker", specifier = ">=0.7.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.15.0" },
     { name = "numpy", specifier = ">=2.2.6" },
     { name = "pandas", specifier = ">=2.3.2" },
