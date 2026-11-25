@@ -1,8 +1,11 @@
-"""Compose Figure 3 (packings.pdf / packings-1.png) from the rendered panels without LaTeX.
+"""Compose the packing figures from the rendered panels (render_packings.py) without LaTeX.
 
-Same layout as packings.tex (2 systems per row, 4 panels per system), Computer Modern fonts.
-Use this where pdflatex is not available; otherwise `pdflatex packings.tex` (build.sh) gives the
-same figure.
+- packings-main.pdf/.png (Figure 3, main text): Co-PCC-2a, Pt-CIAC-121, Au-PCC-2 and Pd-Phos-cage (fcc),
+  one system per row, each row cropped to its structures (the scale differs between rows).
+- packings.pdf / packings-1.png (Supporting Information): all 13 systems, 2 per row, common scale; same
+  layout as packings.tex (`pdflatex packings.tex` gives the same figure where LaTeX is available).
+
+Computer Modern fonts, as in the other figures.
 
 Usage (from docs/predictions/): python compose_packings.py
 """
@@ -48,7 +51,7 @@ ROW_H = TITLE_H + PANEL + LABEL_H + ROW_GAP
 CROP = 0.05  # trim of empty margin per side (smallest margin over all panels is 5.8%, PCC-3)
 
 
-def main() -> None:
+def setup_fonts() -> None:
     mpl_ttf = os.path.join(matplotlib.get_data_path(), "fonts", "ttf")
     for name in ("cmr10.ttf", "cmb10.ttf"):  # Computer Modern, shipped with matplotlib
         font_manager.fontManager.addfont(os.path.join(mpl_ttf, name))
@@ -61,6 +64,9 @@ def main() -> None:
         }
     )
 
+
+def compose_full() -> None:
+    """All 13 systems (Supporting Information): 2 systems per row, common scale."""
     nrows = 7
     height = nrows * ROW_H
     fig = plt.figure(figsize=(TEXTW * CM, height * CM))
@@ -107,6 +113,66 @@ def main() -> None:
     fig.savefig(os.path.join(HERE, "packings.pdf"), bbox_inches="tight", pad_inches=0.02)
     fig.savefig(os.path.join(HERE, "packings-1.png"), dpi=600, bbox_inches="tight", pad_inches=0.02)
     print("wrote packings.pdf, packings-1.png")
+
+
+MAIN_SYSTEMS = [ROWS[0], ROWS[2], ROWS[8], ROWS[12]]  # Co-PCC-2a, Pt-CIAC-121, Au-PCC-2, Pd-Phos-cage (fcc)
+MAIN_HEADERS = ("no opt.", "opt.", f"no opt. (0.5 {ANG})", f"opt. (0.5 {ANG})")
+
+
+def union_bbox(images: list) -> tuple[int, int, int, int]:
+    boxes = [im.getbbox() for im in images]
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def compose_main() -> None:
+    """Figure 3 (main text): 4 systems, one per row, each row cropped to its structures (scale differs per row)."""
+    gap, pad, title_h, head_h = 0.15, 0.02, 0.38, 0.38
+    panel_w = (TEXTW - 3 * gap) / 4
+    rows = []
+    for title, prefix, counts in MAIN_SYSTEMS:
+        ims = [
+            Image.open(os.path.join(HERE, "png", f"{prefix}-{n}-{s}.png")).convert("RGBA")
+            for n, s in zip(counts, STRATEGIES, strict=True)
+        ]
+        x0, y0, x1, y1 = union_bbox(ims)
+        m = int(pad * max(x1 - x0, y1 - y0))
+        box = (max(x0 - m, 0), max(y0 - m, 0), min(x1 + m, ims[0].width), min(y1 + m, ims[0].height))
+        crops = [Image.alpha_composite(Image.new("RGBA", im.size, "white"), im).convert("RGB").crop(box) for im in ims]
+        h = panel_w * (box[3] - box[1]) / (box[2] - box[0])
+        rows.append((title, crops, h))
+    height = head_h + sum(title_h + h for _, _, h in rows)
+    fig = plt.figure(figsize=(TEXTW * CM, height * CM))
+
+    def frac(x, y, w, h):
+        return [x / TEXTW, 1 - (y + h) / height, w / TEXTW, h / height]
+
+    for i, label in enumerate(MAIN_HEADERS):
+        fig.text(
+            (i * (panel_w + gap) + panel_w / 2) / TEXTW,
+            1 - (head_h * 0.5) / height,
+            label,
+            ha="center",
+            va="center",
+            fontsize=8,
+        )
+    y = head_h
+    for title, crops, h in rows:
+        fig.text(0.5, 1 - (y + title_h * 0.5) / height, title, ha="center", va="center", family="cmb10", fontsize=9)
+        y += title_h
+        for i, im in enumerate(crops):
+            ax = fig.add_axes(frac(i * (panel_w + gap), y, panel_w, h))
+            ax.imshow(im, interpolation="lanczos")
+            ax.axis("off")
+        y += h
+    fig.savefig(os.path.join(HERE, "packings-main.pdf"), bbox_inches="tight", pad_inches=0.02)
+    fig.savefig(os.path.join(HERE, "packings-main.png"), dpi=600, bbox_inches="tight", pad_inches=0.02)
+    print("wrote packings-main.pdf, packings-main.png")
+
+
+def main() -> None:
+    setup_fonts()
+    compose_full()
+    compose_main()
 
 
 main()
