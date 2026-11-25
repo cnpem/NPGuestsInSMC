@@ -1,0 +1,2 @@
+Condition,Time(s),load(s),cavity_detection(s),openings(s),packing(s),Threads,CPU,Host,SlurmJobID,Python,AtomPacker,pyKVFinder,numpy,pandas,ase,Timestamp
+PIC-3-Au-fcc,8819.4936,0.0253,13.8118,2.852,8802.1247,32,AMD Ryzen 9 3950X 16-Core Processor,dgpu01,467924,3.13.5,0.6.2,0.9.4,2.2.6,2.3.2,3.29.0,2026-11-25T04:07:58

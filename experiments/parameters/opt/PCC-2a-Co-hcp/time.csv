@@ -1,0 +1,2 @@
+Condition,Time(s),load(s),cavity_detection(s),openings(s),packing(s),Threads,CPU,Host,SlurmJobID,Python,AtomPacker,pyKVFinder,numpy,pandas,ase,Timestamp
+PCC-2a-Co-hcp,1869.6879,0.0335,0.6676,0.4527,1868.017,32,AMD Ryzen 9 3950X 16-Core Processor,dgpu01,467917,3.13.5,0.6.2,0.9.4,2.2.6,2.3.2,3.29.0,2026-11-24T23:40:44

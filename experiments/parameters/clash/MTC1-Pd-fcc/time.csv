@@ -1,0 +1,2 @@
+Condition,Time(s),load(s),cavity_detection(s),openings(s),packing(s),Threads,CPU,Host,SlurmJobID,Python,AtomPacker,pyKVFinder,numpy,pandas,ase,Timestamp
+MTC1-Pd-fcc,5.7358,0.0256,0.2488,0.0741,5.3466,32,AMD Ryzen 9 3950X 16-Core Processor,dgpu02,467880,3.13.5,0.6.2,0.9.4,2.2.6,2.3.2,3.29.0,2026-11-24T18:22:19

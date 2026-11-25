@@ -1,0 +1,7 @@
+Per system: n = 13
+Pearson r = 0.8918
+Spearman rho = 0.7835
+
+Per cage (fcc/hcp twins averaged): n = 10
+Pearson r = 0.9421
+Spearman rho = 0.8667
