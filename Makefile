@@ -15,22 +15,33 @@ check: ## Run code quality tools.
 	@echo "🚀 Static type checking: Running mypy"
 	@uv run mypy
 
+# Optional variables for the experiment targets:
+#   NTHREADS=<n>  fixed thread count (default: $SLURM_CPUS_PER_TASK, else all CPUs)
+#   RESUME=1      skip conditions that already have properties.csv
+RUN_ARGS := $(if $(NTHREADS),--nthreads $(NTHREADS)) $(if $(RESUME),--resume)
+STRATEGIES := base clash opt optclash
+
 .PHONY: experiments
-experiments: ## Run experiments
+experiments: ## Run all experiments (base, clash, opt, optclash) on this machine
 	@echo "🚀 Running experiments"
-	@echo "[1] Base parameters"
-	@uv run main.py --config experiments/parameters/base/config.json --basedir experiments/parameters/base
-	@echo "[2] Clashing tolerance"
-	@uv run main.py --config experiments/parameters/clash/config.json --basedir experiments/parameters/clash
-	@echo "[3] Optimization"
-	@uv run main.py --config experiments/parameters/opt/config.json --basedir experiments/parameters/opt
-	@echo "[4] Optimization with clashing tolerance"
-	@uv run main.py --config experiments/parameters/optclash/config.json --basedir experiments/parameters/optclash
+	@for s in $(STRATEGIES); do \
+		echo "[$$s]"; \
+		uv run main.py --config experiments/parameters/$$s/config.json --basedir experiments/parameters/$$s $(RUN_ARGS) || exit 1; \
+	done
+
+.PHONY: benchmark
+benchmark: ## Time static packing (base): 3 warm-up passes + 5 timed repeats
+	@echo "🚀 Running static-packing benchmark"
+	@uv run experiments/benchmark.py --warmups 3 --repeats 5 --outdir experiments/benchmark $(if $(NTHREADS),--nthreads $(NTHREADS))
+
+.PHONY: analyze
+analyze: ## Build Table 2 data and check results against the committed main branch
+	@uv run experiments/analyze.py
 
 .PHONY: clean
-clean: ## Remove all untracked files (except .venv and data/)
+clean: ## Remove all untracked files (except .venv, data/ and experiments/logs/)
 	@echo "🚀 Removing untracked files"
-	@git clean -fdx -e .venv -e data/ -e results/ -e etc/ .
+	@git clean -fdx -e .venv -e data/ -e experiments/logs/ .
 
 help:
 	@uv run python -c "import re; \

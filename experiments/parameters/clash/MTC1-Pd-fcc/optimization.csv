@@ -1,2 +1,2 @@
 ,x,y,z,phi,theta,psi,Atom Type,Atom Radius,Cavity Volume (Å³),Maximum diameter (Å),Shape diameter (Å),Volume diameter (Å),Lattice Constants,Lattice Type,Maximum Number of Atoms,Number of Atoms
-0,0.0,0.0,0.0,0.0,0.0,0.0,Pd,1.3753580347718894,212.33,2.750716069543779,0.0,3.040473535853623,3.8901,fcc,12,1
+0,0.0,0.0,0.0,0.0,0.0,0.0,Pd,1.3753580347718894,212.33,7.78019994292143,5.065123606215284,6.324439816346545,3.8901,fcc,20,9

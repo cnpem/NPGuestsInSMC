@@ -22,7 +22,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -31,7 +30,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "CIAC-121-Pt-hcp": {
@@ -58,7 +58,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -67,7 +66,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "Cu-MOC-Pt-fcc": {
@@ -93,7 +93,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -102,7 +101,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "Cu-MOC-Ru-hcp": {
@@ -129,7 +129,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -138,7 +137,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "MTC1-Pd-fcc": {
@@ -164,7 +164,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -173,7 +172,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "OB4r-Ag-fcc": {
@@ -199,7 +199,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -208,7 +207,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "PCC-2a-Co-fcc": {
@@ -234,7 +234,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -243,7 +242,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "PCC-2a-Co-hcp": {
@@ -270,7 +270,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -279,7 +278,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "PIC-1-Au-fcc": {
@@ -305,7 +305,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -314,7 +313,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "PIC-2-Au-fcc": {
@@ -340,7 +340,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -349,7 +348,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "PIC-3-Au-fcc": {
@@ -375,7 +375,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -384,7 +383,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "PIC-T-Pd-fcc": {
@@ -410,7 +410,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -419,7 +418,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   },
   "Phos-cage-Pd-fcc": {
@@ -445,7 +445,6 @@
           50,
           75
         ],
-        "clashing_tolerance": 0.5,
         "optsave": false,
         "translations": [
           -0.2,
@@ -454,7 +453,8 @@
           0.1,
           0.2
         ]
-      }
+      },
+      "clashing_tolerance": 0.5
     }
   }
 }
